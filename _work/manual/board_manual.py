@@ -498,7 +498,9 @@ def md(parts, nums):
       "below -25 °C | Some parts are rated only from -20 to -35 °C by their makers: the DAC output baluns `T701`, `T801`, "
       "`T802` (ADT2-1T+, -20 °C), `FL1301` (TA1090EC, -30 °C `[E]`), the JST PH `J1002` and the FPC `J1502` (-25 °C) and "
       "the KV260's BM20 connectors `J101` to `J103` (-35 °C). A parked car's cabin reaches -40 °C. The hold stays until the "
-      "makers confirm a lower rating; the warm-up time comes with the thermal simulation `[E]` |")
+      "makers confirm a lower rating; the warm-up time comes with the thermal simulation `[E]`. The FPGA is to enforce "
+      "the hold itself (engage below -23 °C, release at -20 °C), and the screen to show it; until that gateware is "
+      "in, it is the operator's duty |")
     w("")
     w("`J1501` (USB-C, -25 °C) is for the bench only. The CH340X console `U1502` and the PROG button `SW1101` (both "
       "-20 to +70 °C) are not fitted in the vehicle build.")
