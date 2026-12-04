@@ -16,4 +16,5 @@
 	(fp_line (start -10.000 -1.800) (end 10.000 -1.800) (stroke (width 0.12) (type dash)) (layer "Dwgs.User") (uuid "e5fbb259-7411-4b52-ba07-952606450e66"))
 	(fp_rect (start -10.000 -1.800) (end 10.000 9.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "2b20a481-c46f-4139-88f4-d752ee010506"))
 	(fp_rect (start -10.250 -2.050) (end 10.250 9.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "8e860293-784e-4528-abcb-686ef28def86"))
+	(model "${KIPRJMOD}/mech/models3d/HMTD_Rosenberger_E6S24A_RA.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

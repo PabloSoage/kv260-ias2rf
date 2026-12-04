@@ -373028,6 +373028,17 @@
 		)
 		(fp_rect (start -1.600 -1.250) (end 1.600 1.250) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "7fe349b2-dd4a-4596-82d6-99fc7a54e13d"))
 		(fp_rect (start -2.300 -1.500) (end 2.300 1.500) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "1561ef15-3373-4497-8995-f2a837d522e5"))
+		(model "${KIPRJMOD}/mech/models3d/L_CMC_Murata_DLW32MH_3225.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -373956,6 +373967,17 @@
 		(fp_line (start -10.000 -1.800) (end 10.000 -1.800) (stroke (width 0.12) (type dash)) (layer "Dwgs.User") (uuid "5c60d5c8-b9e4-4e86-89dc-31f6c0a4a787"))
 		(fp_rect (start -10.000 -1.800) (end 10.000 9.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "e8357bcc-5aa0-487a-bec2-0dc2aa6eaced"))
 		(fp_rect (start -10.250 -2.050) (end 10.250 9.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "b672b77c-b81f-4a96-a5bf-749289922034"))
+		(model "${KIPRJMOD}/mech/models3d/HMTD_Rosenberger_E6S24A_RA.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -379522,6 +379544,17 @@
 		(fp_rect (start -4.000 -1.660) (end 4.000 1.660) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "a40e470e-6a2a-4585-87b5-a6048ead2c4e"))
 		(fp_rect (start -2.250 -2.930) (end 2.250 -1.660) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "eabccd11-6535-4ded-8071-e3b618346493"))
 		(fp_rect (start -4.650 -3.200) (end 4.650 2.800) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "6a9fd17e-df0f-495c-9edd-0a02045ccc09"))
+		(model "${KIPRJMOD}/mech/models3d/Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(segment
 		(start 192.25 114.6)
@@ -379644,6 +379677,17 @@
 		(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "db358759-4d62-4259-9d63-497d11c6fb9a"))
 		(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "e5efc25c-3e9e-448c-afc5-035fb906fc70"))
 		(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "18861713-bb94-440c-b325-8609d3db1716"))
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 		(layer "F.Cu")
@@ -379750,6 +379794,17 @@
 		(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "f07a0620-5b86-4556-9281-38ca13e8df6d"))
 		(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "57ffc129-7b37-4627-bfaf-eff6a6b7683f"))
 		(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "5a10fdae-6c82-4e4b-a10d-c51abf5f88b0"))
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 		(layer "F.Cu")
@@ -379856,6 +379911,17 @@
 		(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "93731319-05f5-46e7-8183-32e3d95b414e"))
 		(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "664223d4-4d8a-4857-acee-755caeebe8b4"))
 		(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "30fdfc65-f089-411a-a6a5-76c1a7cb50ed"))
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "kv260-ias2rf:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 		(layer "F.Cu")
@@ -382584,6 +382650,17 @@
 		(fp_line (start -6.000 -2.300) (end 6.000 -2.300) (stroke (width 0.12) (type dash)) (layer "Dwgs.User") (uuid "cc321911-e5e7-41e4-ae58-4b9079ac7c53"))
 		(fp_rect (start -6.000 -2.300) (end 6.000 9.500) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "f66eca04-e9d7-4515-993d-27673a83f8bf"))
 		(fp_rect (start -6.250 -2.550) (end 6.250 9.750) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "ecefc484-5315-44af-85cc-342519a6e60d"))
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24A_Single_RA.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-882"
 		(layer "B.Cu")
@@ -385647,6 +385724,17 @@
 		(fp_rect (start 3.125 -14.050) (end 3.875 -1.900) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "ceaf0a64-779d-4445-a460-0bd9b092e5e8"))
 		(fp_rect (start -2.000 -14.300) (end 5.500 2.550) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "d10072f4-e803-415e-85df-360d536d39d9"))
 		(fp_rect (start -1.870 -2.020) (end 5.370 2.420) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "fc63b8c7-c752-446c-8208-64da42b17fef"))
+		(model "${KIPRJMOD}/mech/models3d/Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(segment
 		(start 103 153.5)

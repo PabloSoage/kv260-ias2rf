@@ -20,4 +20,5 @@
 	(fp_line (start -6.000 -2.300) (end 6.000 -2.300) (stroke (width 0.12) (type dash)) (layer "Dwgs.User") (uuid "872a2c46-5296-41ee-bf41-904affd9dc6b"))
 	(fp_rect (start -6.000 -2.300) (end 6.000 9.500) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "87135f04-f20d-46e2-be65-78b5413f98cc"))
 	(fp_rect (start -6.250 -2.550) (end 6.250 9.750) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "38fce9fd-749b-4d44-8ada-89d5ad74d251"))
+	(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24A_Single_RA.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

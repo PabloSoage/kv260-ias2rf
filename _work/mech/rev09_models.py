@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Parametric 3-D STEP models of the six footprints Rev09 added (G3), for the renders and the case check.
+
+Envelope models from the makers' drawings: the outline, the height, the pins and the parts that matter for
+interference (housings over the board edge, flanges, blades). Fine detail (latches, coding ribs, contact
+springs) is left out. Each model sits on its footprint's origin, KiCad's 3-D convention: STEP X = footprint
+x, STEP Y = -footprint y (the board edge, at footprint -y, is at STEP +y), Z up from the board's top face.
+
+  HFM_Rosenberger_AMS24D_Quad_RA     AMS24D-40MZ5-Y rev 500: 32.1 long, 17.85 high, 28.84 across the ears;
+                                     body over the board -7..7 x the 14 mm from the edge to the rear
+  HFM_Rosenberger_AMS24A_Single_RA   AMS24A-40MZ5-Y: 28 long, 15.1 high, flange 26 x 17.55
+  HMTD_Rosenberger_E6S24A_RA         E6S24A-40MT5-Y: 23.5 long, axis 8.2 above the board, flange dia 20
+  Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal
+                                     SD-75900-002 / AS-75900-102: housing 7.0 x 4.2, blades at 4.5 above the
+                                     board to 14.05 in front of the tails [E: housing height]
+  Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical
+                                     5013310000-SD sheet 1: 8.0 x 3.32 outline, 5.41 high, open top
+  L_CMC_Murata_DLW32MH_3225          DLW32MH: 3.2 x 2.5, 2.3 high [E: height]
+
+Colours follow the render rules: dark housings (the HFM coding colour is chosen at ordering), satin tin metal,
+never white.
+
+Usage (WSL CadQuery/OCP environment):
+    /home/varuna/micromamba/envs/cq/bin/python _work/mech/rev09_models.py
+"""
+import os
+
+import cadquery as cq
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "mech", "models3d")
+
+HOUSING = cq.Color(0.10, 0.10, 0.11)      # HTN / PA, dark
+METAL = cq.Color(0.62, 0.63, 0.65)        # tin over nickel, satin
+FERRITE = cq.Color(0.16, 0.16, 0.17)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def pin(x, y, d, z0, z1):
+    return cq.Workplane("XY").circle(d / 2).extrude(z1 - z0).translate((x, y, z0))
+
+
+def save(name, parts):
+    a = cq.Assembly(name=name)
+    for i, (shape, colour) in enumerate(parts):
+        a.add(shape, name=f"{name}_{i}", color=colour)
+    path = os.path.join(OUT, name + ".step")
+    a.save(path, exportType="STEP")
+    print("written", path)
+
+
+def metal_pins(spec):
+    """[(x, fp_y, dia, depth below the board)] -> one solid."""
+    s = None
+    for x, fy, d, depth in spec:
+        p = pin(x, -fy, d, -depth, 1.0)
+        s = p if s is None else s.union(p)
+    return s
+
+
+def hfm_quad():
+    edge = 3.0                                                     # STEP y of the board edge
+    body = box(-7.0, 7.0, -11.0, edge, 0.3, 12.0)                  # over the board, behind the edge
+    head = box(-12.0, 12.0, edge, edge + 18.4, 0.3, 17.85)         # mating housing past the edge
+    head = head.union(box(-14.42, 14.42, edge + 4.0, edge + 10.0, 9.0, 13.0))   # latch ears
+    for x in (-2.25, 2.25):
+        for z in (6.9, 11.4):
+            head = head.cut(cq.Workplane("XZ").center(x, z).circle(1.6).extrude(-8.0)
+                            .translate((0, edge + 18.4 + 0.01, 0)))
+    pins = metal_pins([(sx * 4.825, fy, 1.44, 2.4) for sx in (-1, 1) for fy in (0.0, 8.1)]
+                      + [(sx * 2.25, fy, 0.4, 2.2) for sx in (-1, 1) for fy in (2.51, 6.51)])
+    save("HFM_Rosenberger_AMS24D_Quad_RA", [(body.union(head), HOUSING), (pins, METAL)])
+
+
+def hfm_single():
+    edge = 2.3
+    body = box(-4.5, 4.5, -7.0, edge, 0.3, 10.0)
+    core = box(-6.0, 6.0, edge, 21.0, 0.3, 15.1)
+    core = core.cut(cq.Workplane("XZ").center(0, 7.7).circle(2.0).extrude(-8.0).translate((0, 21.01, 0)))
+    flange = (cq.Workplane("XZ").polyline([(-13.0, 0.0), (13.0, 0.0), (7.0, 17.55), (-7.0, 17.55)]).close()
+              .extrude(-2.0).translate((0, edge + 4.0, 0)))
+    pins = metal_pins([(sx * 2.575, fy, 1.44, 2.4) for sx in (-1, 1) for fy in (0.0, 5.5)]
+                      + [(0.0, 2.51, 0.4, 2.2)])
+    save("HFM_Rosenberger_AMS24A_Single_RA", [(body.union(core).union(flange), HOUSING), (pins, METAL)])
+
+
+def hmtd():
+    edge, axis = 1.8, 8.2
+    body = box(-4.6, 4.6, -8.5, edge, 0.3, 9.5)
+    barrel = cq.Workplane("XZ").center(0, axis).circle(7.0).extrude(-(15.0 - edge)).translate((0, edge, 0))
+    barrel = barrel.cut(cq.Workplane("XZ").center(0, axis).rect(5.0, 2.6).extrude(-8.0).translate((0, 15.01, 0)))
+    flange = cq.Workplane("XZ").center(0, axis).circle(10.0).extrude(-1.2).translate((0, 4.7, 0))
+    pins = metal_pins([(sx * 3.5, fy, 1.44, 2.4) for sx in (-1, 1) for fy in (0.0, 7.5)]
+                      + [(sx * 1.0, 1.87, 0.4, 2.1) for sx in (-1, 1)])
+    save("HMTD_Rosenberger_E6S24A_RA", [(body.union(barrel).union(flange), HOUSING), (pins, METAL)])
+
+
+def mx150():
+    body = box(-1.75, 5.25, -2.3, 1.9, 0.0, 6.5)
+    blades = None
+    for x in (0.0, 3.5):
+        b = box(x - 0.32, x + 0.32, -0.32, 14.05, 4.18, 4.82)        # 0.64 square blade at 4.5 above the board
+        t = pin(x, 0.0, 0.9, -3.0, 4.5)                               # tail into the hole
+        b = b.union(t)
+        blades = b if blades is None else blades.union(b)
+    save("Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal", [(body, HOUSING), (blades, METAL)])
+
+
+def pico_clasp():
+    body = box(-4.0, 4.0, -1.66, 1.66, 0.05, 5.41)
+    body = body.cut(box(-3.4, 3.4, -1.1, 1.1, 1.2, 5.5))             # the plug's cavity, open on top
+    metal = None
+    for n in range(6):
+        x = -2.5 + n
+        t = box(x - 0.15, x + 0.15, -2.4, -1.3, 0.0, 0.2)            # tail on the pad (+fp y = -STEP y)
+        metal = t if metal is None else metal.union(t)
+    for sx in (-1, 1):
+        metal = metal.union(box(sx * 3.8 - 0.5, sx * 3.8 + 0.5, -0.1, 1.5, 0.0, 1.8))   # fitting nails
+    save("Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical", [(body, HOUSING), (metal, METAL)])
+
+
+def dlw32mh():
+    core = box(-1.6, 1.6, -1.25, 1.25, 0.0, 2.3)
+    caps = None
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x0, x1 = (1.15, 1.62) if sx > 0 else (-1.62, -1.15)
+            c = box(x0, x1, sy * 0.5 - 0.3, sy * 0.5 + 0.3, 0.0, 0.6)
+            caps = c if caps is None else caps.union(c)
+    save("L_CMC_Murata_DLW32MH_3225", [(core, FERRITE), (caps, METAL)])
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    for f in (hfm_quad, hfm_single, hmtd, mx150, pico_clasp, dlw32mh):
+        f()

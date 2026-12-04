@@ -19,4 +19,5 @@
 	(fp_rect (start -4.000 -1.660) (end 4.000 1.660) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "0d44d483-5f53-4952-9bec-f929ddd6d33f"))
 	(fp_rect (start -2.250 -2.930) (end 2.250 -1.660) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "8cd4f5b3-c4a0-4421-a7b2-c1e72ba45442"))
 	(fp_rect (start -4.650 -3.200) (end 4.650 2.800) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "f3fdb795-984c-4922-a2e2-87e24334bb13"))
+	(model "${KIPRJMOD}/mech/models3d/Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

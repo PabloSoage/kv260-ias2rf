@@ -14,4 +14,5 @@
 	(fp_rect (start 3.125 -14.050) (end 3.875 -1.900) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "f4816a6c-706e-4d74-9506-a47b622ab57c"))
 	(fp_rect (start -2.000 -14.300) (end 5.500 2.550) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "eb586358-4507-4897-8b3e-37190e1b624c"))
 	(fp_rect (start -1.870 -2.020) (end 5.370 2.420) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "5ad8b573-cefa-4816-82e8-e69ca594b1b9"))
+	(model "${KIPRJMOD}/mech/models3d/Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

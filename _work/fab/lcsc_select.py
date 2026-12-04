@@ -138,6 +138,24 @@ RULES = {
     ("Pmod", "PinHeader_2x06_P2.54mm_Vertical"): ("P", "HX PZ2.54-2x6P ZZ", r"^HX PZ2\.54-2x6P ZZ$"),
     ("AERIS ADAR", "IDC-Header_2x20_P2.54mm_Vertical"): ("P", "IDC 40P 2.54mm", r".", r"2x20P.*IDC Header Through Hole"),
     ("PROG", "SW_SPST_TL3342"): ("P", "TL3342", r"^TL3342"),
+    # Rev09 G3: automotive connectors, 1000BASE-T1 PHY and its buck (the part itself, not a value match)
+    ("2.2u", "C_0603_1608Metric"): ("C", "2.2u", "0603", 10, XR),
+    ("100n 1%", "C_0402_1005Metric"): ("C", "100n", "0402", 50, XR),      # MDI DC blocking
+    ("4.7n", "C_0603_1608Metric"): ("C", "4.7n", "0603", 50, XR),
+    ("10u 6.3V X7T", "C_0603_1608Metric"): ("P", "GCM188D70J106M", r"^GCM188D70J106M"),
+    ("BLM18KG601SH1", "L_0603_1608Metric"): ("P", "BLM18KG601SH1", r"^BLM18KG601SH1"),
+    ("BLM18HE102SN1", "L_0603_1608Metric"): ("P", "BLM18HE102SN1", r"^BLM18HE102SN1"),
+    ("U.FL", "U.FL_Hirose_U.FL-R-SMT-1_Vertical"): ("P", "U.FL-R-SMT-1", r"^U\.FL-R-SMT-1"),
+    ("HFM AMS24D-40MZ5", "HFM_Rosenberger_AMS24D_Quad_RA"): ("P", "AMS24D-40MZ5", r"^AMS24D-40MZ5"),
+    ("HFM AMS24A-40MZ5", "HFM_Rosenberger_AMS24A_Single_RA"): ("P", "AMS24A-40MZ5", r"^AMS24A-40MZ5"),
+    ("H-MTD E6S24A-40MT5", "HMTD_Rosenberger_E6S24A_RA"): ("P", "E6S24A-40MT5", r"^E6S24A-40MT5"),
+    ("75900-0421", "Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal"): ("P", "759000421", r"^0?75900-?0421"),
+    ("Micro-Fit 43650-0200", "Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal"): ("P", "436500200", r"^0?43650-?0200"),
+    ("501331-0607", "Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical"): ("P", "5013310607", r"^501331-?0607"),
+    ("DLW32MH101XT2L", "L_CMC_Murata_DLW32MH_3225"): ("P", "DLW32MH101XT2L", r"^DLW32MH101XT2L"),
+    ("0.47u DFE201612PD-R47M=P2", "L_Murata_DFE201610P"): ("P", "DFE201612PD-R47M", r"^DFE201612PD-R47M"),
+    ("DP83TG720S-Q1", "QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_ThermalVias"): ("P", "DP83TG720S", r"^DP83TG720S[A-Z]*Q1"),
+    ("TPS628501-Q1", "SOT-583-8"): ("P", "TPS628501", r"^TPS628501Q"),
     ("ADT2-1T+", "Mini-Circuits_CD542_H2.84mm"): ("P", "ADT2-1T+", r"^ADT2-1T"),
     ("ADCLK948BCPZ", "LFCSP-32-1EP_5x5mm_P0.5mm_EP2.7x2.7mm"): ("P", "ADCLK948", r"^ADCLK948BCPZ"),
     ("AD9484BCPZ-500", "LFCSP-56-1EP_8x8mm_P0.5mm_EP5.1x5.1mm"): ("P", "AD9484", r"^AD9484BCPZ-500"),
@@ -246,12 +264,14 @@ def rule_for(comment, fp):
         return ("LED", comment.split()[-1], "0402")      # STATUS sheet: "<name> <colour>"
     if fp == "C_0402_1005Metric" and re.match(r"^[\d.]+p$", comment) and (comment, fp) not in RULES:
         return ("C", comment, "0402", 25, C0G)            # any small capacitor: C0G
-    if comment == "0" and fp.startswith("R_0402"):
+    if comment in ("0", "0R") and fp.startswith("R_0402"):
         return ("J", "0402")
     if fp.startswith("R_0402") and comment != "4x22":
         return ("R", comment.split()[0], "0402")
     if fp.startswith("R_0603"):
         return ("R", comment.split()[0], "0603")
+    if fp.startswith("R_1206"):
+        return ("R", comment.split()[0], "1206")
     return RULES.get((comment, fp))
 
 
