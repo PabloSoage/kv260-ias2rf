@@ -16818,7 +16818,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "501331-0607"
+		(property "Value" "504449-0607"
 			(at 633.73 83.82 0)
 			(effects
 				(font
@@ -16845,7 +16845,7 @@
 				)
 			)
 		)
-		(property "Description" "CAN board header, latched 6-way (Molex Pico-Clasp, inner positive lock); mates with 501330"
+		(property "Description" "CAN board header, latched 6-way (Molex Pico-Clasp, inner positive lock, gold); mates with 501330, gold crimps"
 			(at 636.27 58.42 0)
 			(hide yes)
 			(effects

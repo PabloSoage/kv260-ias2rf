@@ -32,7 +32,7 @@ The RF ports are automotive HFM (FAKRA Mini) plugs: three quads on the south edg
 | 16 | `J1201` | top | H-MTD E6S24A-40MT5 | Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF |
 | 17 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off |
 | 18 | `J1502` | top | FPC-1.0FX-15PWCR-H20 | GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1) |
-| 19 | `J1503` | top | 501331-0607 | GPS receiver and vehicle CAN, Molex Pico-Clasp 6-way 1.0 mm vertical with an inner positive lock (the cable takes the 501330 housing), the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
+| 19 | `J1503` | top | 504449-0607 | GPS receiver and vehicle CAN, Molex Pico-Clasp 6-way 1.0 mm vertical with an inner positive lock, gold-plated (the cable takes the 501330 housing with gold 501334 crimps, tied down within 20 mm of the header), the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
 
 ### 1.1 Pmod `J1102`
 

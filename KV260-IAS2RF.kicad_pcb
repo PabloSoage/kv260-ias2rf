@@ -379483,7 +379483,7 @@
 		(attr smd)
 		(property "Reference" "J1503" (at 0 -4 0) (layer "F.SilkS")
 			(hide yes) (uuid "c71945c3-f680-447b-86e0-b9efa77f92fd") (effects (font (size 1 1) (thickness 0.15))))
-		(property "Value" "501331-0607" (at 0 12 0) (layer "F.Fab") (uuid "99251fed-795d-4ee7-acca-eccc4c155460") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Value" "504449-0607" (at 0 12 0) (layer "F.Fab") (uuid "99251fed-795d-4ee7-acca-eccc4c155460") (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -379496,7 +379496,7 @@
 				)
 			)
 		)
-		(property "Description" "CAN board header, latched 6-way (Molex Pico-Clasp, inner positive lock); mates with 501330"
+		(property "Description" "CAN board header, latched 6-way (Molex Pico-Clasp, inner positive lock, gold); mates with 501330, gold crimps"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
