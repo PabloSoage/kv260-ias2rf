@@ -15373,6 +15373,15 @@
 				)
 			)
 		)
+		(property "Vehicle build" "DNP: bench console only (CH340X rated -20 to +70 C)"
+			(at 483.87 93.98 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f44773fd-e556-5b39-81c3-aa2e70682694")
 		)

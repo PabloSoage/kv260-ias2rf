@@ -30,7 +30,7 @@ The RF ports are automotive HFM (FAKRA Mini) plugs: three quads on the south edg
 | 14 | `J1102` | top | Pmod | Pmod from the KV260's `J2` (cable): SPI to the FPGA's register file, beam strobe, PPS and the debug UART. Pin by pin below |
 | 15 | `J1103` | top | AERIS ADAR | AERIS-10 beam-steering ribbon (2x20 IDC): the ADAR1000 SPI and its control lines |
 | 16 | `J1201` | top | H-MTD E6S24A-40MT5 | Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF |
-| 17 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off |
+| 17 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off, bench only: in the vehicle build the bridge `U1502` is not fitted |
 | 18 | `J1502` | top | FPC-1.0FX-15PWCR-H20 | GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1) |
 | 19 | `J1503` | top | G125-MS10605L3P | GPS receiver and vehicle CAN, Harwin Gecko 2 x 3 1.25 mm vertical, latched, gold, -65 to +150 C (the cable takes the latched female housing G125-2040696L0 with G125-0010005 crimps, tied down within 20 mm of the header), the plug from above; facing pairs 1/4, 2/5, 3/6: 1 CANH, 4 CANL (twisted pair), 2 GND, 5 GND, 3 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
 
@@ -65,7 +65,7 @@ A Pmod cable from the KV260's `J2`. 3.3 V signals into the FPGA's bank 15, ESD-p
 
 | No. | Ref | Side | Name | What it does |
 |---|---|---|---|---|
-| 20 | `SW1101` | top | PROG | Pulls the FPGA's PROG_B: reloads the bitstream from the flash |
+| 20 | `SW1101` | top | PROG | Pulls the FPGA's PROG_B: reloads the bitstream from the flash. The TL3342 is rated -20 to +70 C (E-Switch); a -40 to +85 C part (C&K PTS810) needs another footprint [open] |
 | 21 | `JP1101` | top | WC | Solder jumper, open as built: close it to allow writing the board-ID EEPROM `U1105` |
 | 22 | `JP1301` | bottom | BIAS 5V0 | 3V3 | Solder jumper, bias-tee voltage for `J961`: 1-2 (as built) +5 V, 2-3 +3.3 V. The bias itself is off until the gateware turns it on |
 
@@ -171,7 +171,7 @@ The nine status LEDs stand in a column beside `J961`, seen through a window in t
 | 72 | `U1314` | bottom | AP22652W6-7 | RX_VU | Bias-tee current limiter for `J961` (125 mA) |
 | 73 | `U1315` | bottom | LP5907MFX-2.8 | RX_VU | +2V8_RF LDO for the front end (Rev08 audit, P8) |
 | 74 | `U1501` | bottom | TCA6416ARTWR | STATUS | I/O expander 0x21: the status LEDs |
-| 75 | `U1502` | top | CH340X | STATUS | USB to UART bridge for the debug console |
+| 75 | `U1502` | top | CH340X | STATUS | USB to UART bridge for the debug console. Rated -20 to +70 C (WCH data sheet 6.1): fitted for the bench, **not fitted in the vehicle build** (field `Vehicle build` on the symbol) |
 | 76 | `U1503` | top | USBLC6-2SC6 | STATUS | ESD on the USB data lines |
 | 77 | `U1504` | top | LP5907MFX-3.3 | STATUS | 3.3 V LDO for the USB bridge, from the cable |
 | 78 | `U1505` | bottom | SN74LVC1G17DCKR | STATUS | GPS PPS Schmitt buffer, drives `J1502` pins 12 and 4 |

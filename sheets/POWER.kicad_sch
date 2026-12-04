@@ -6915,7 +6915,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u 25V"
+		(property "Value" "22u 25V"
 			(at 132.08 81.28 0)
 			(effects
 				(font
@@ -7347,7 +7347,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 25V"
+		(property "Value" "22u 25V"
 			(at 167.64 81.28 0)
 			(effects
 				(font
@@ -9710,7 +9710,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 133.35 175.26 0)
 			(effects
 				(font
@@ -9848,7 +9848,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 146.05 175.26 0)
 			(effects
 				(font
@@ -11034,7 +11034,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 293.37 175.26 0)
 			(effects
 				(font
@@ -11172,7 +11172,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 306.07 175.26 0)
 			(effects
 				(font
@@ -12358,7 +12358,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 453.39 175.26 0)
 			(effects
 				(font
@@ -12496,7 +12496,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 466.09 175.26 0)
 			(effects
 				(font
@@ -13378,7 +13378,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 125.73 259.08 0)
 			(effects
 				(font
@@ -14192,7 +14192,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 285.75 259.08 0)
 			(effects
 				(font
@@ -15006,7 +15006,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 445.77 259.08 0)
 			(effects
 				(font

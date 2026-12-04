@@ -10663,7 +10663,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "0c6c062d-9ca3-4e95-b7d5-208b649487a5")
@@ -32545,7 +32545,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "ad96c0a0-7da9-4821-aede-d92e952b8e3a")
@@ -34577,7 +34577,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "17b0d418-a596-457c-89fd-f53da96e93db")
@@ -36207,7 +36207,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "f2c317cc-9e15-4e3e-ba74-9591c6e755fb")
@@ -38906,7 +38906,7 @@
 				)
 			)
 		)
-		(property "Value" "47u 25V"
+		(property "Value" "22u 25V"
 			(at 0 2.3 90)
 			(layer "F.Fab")
 			(uuid "d887107d-45f6-470a-8eed-a18b9c2076b0")
@@ -47411,7 +47411,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "062c5d05-87a8-486c-b1d2-c56a94db016e")
@@ -54155,7 +54155,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 25V"
+		(property "Value" "22u 25V"
 			(at 0 1.85 90)
 			(layer "F.Fab")
 			(uuid "7721bb33-015d-4a4f-b552-04ba7301a6fe")
@@ -57825,7 +57825,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "734c65e6-7509-4b92-84c8-745612dd711f")
@@ -87407,7 +87407,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "298c2cff-8c77-433c-8fcc-8890bce6a65e")
@@ -95491,7 +95491,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "0ee80f84-0bb8-4b39-b81c-cf268af96231")
@@ -100891,7 +100891,8 @@
 				)
 			)
 		)
-		(property "Value" "CH340X"
+	
+		(property "Vehicle build" "DNP: bench console only (CH340X rated -20 to +70 C)" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "077664fd-8e2d-4f0a-b109-2b92b39cb26a") (effects (font (size 1.27 1.27) (thickness 0.15))))	(property "Value" "CH340X"
 			(at 0 6.11 0)
 			(layer "F.Fab")
 			(uuid "781062a0-b59f-48c9-91e8-cbcdf6deb0ce")
@@ -107346,7 +107347,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "c7cbcab6-e356-4523-8119-39ecf6cd576e")

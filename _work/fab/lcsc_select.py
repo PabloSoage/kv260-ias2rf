@@ -10,7 +10,8 @@ choice to _work/fab/lcsc_parts.csv, which make_fab.py reads to fill the BOM's
 
 The rules, in order of importance:
   * the part must BE the part: value, package, and for a chip the exact model;
-  * capacitors: C0G below 1 nF, X7R or X5R above, never Y5V; a voltage rating
+  * capacitors: C0G below 1 nF, X7R, X7S or X6S above (Rev09 automotive: no X5R, it stops at 85 C),
+    never Y5V; a voltage rating
     of at least RULES' min_v (from the highest rail the line's nets touch);
   * resistors: 1 %;
   * among parts that qualify: JLCPCB "basic" before "extended" (no loading
@@ -64,11 +65,13 @@ def close(a, b, rel=0.005):
 #   FB  impedance at 100 MHz, package code, min current (A)
 #   P   keyword, regex the manufacturer part number must match
 #   X   no part: the reason
-C0G, XR = ("C0G", "NP0", "C0G(NP0)"), ("X7R", "X5R", "X7S", "X6S")
+C0G, XR = ("C0G", "NP0", "C0G(NP0)"), ("X7R", "X7S", "X6S")
 RULES = {
     ("100n", "C_0402_1005Metric"): ("C", "100n", "0402", 16, XR),
-    ("10u", "C_0805_2012Metric"): ("C", "10u", "0805", 16, XR),      # up to +5V0
-    ("1u", "C_0402_1005Metric"): ("C", "1u", "0402", 10, XR),
+    # Rev09 G2: the former X5R lines take named X7R/X7S/X6S parts whose DC-bias curves were read from Samsung's
+    # pages (_work/ansys/cap_curves.py of the docs repository), same case and value unless stated
+    ("10u", "C_0805_2012Metric"): ("P", "CL21B106KOQNNNE", r"^CL21B106KOQNNNE"),      # X7R 16 V, up to +5V0
+    ("1u", "C_0402_1005Metric"): ("P", "CL05X105KA5NQNC", r"^CL05X105KA5NQNC"),      # X6S 25 V, the X5R curve
     ("1n", "C_0402_1005Metric"): ("C", "1n", "0402", 25, XR),
     ("100p", "C_0402_1005Metric"): ("C", "100p", "0402", 25, C0G),
     ("0.6p", "C_0402_1005Metric"): ("C", "0.6p", "0402", 25, C0G),
@@ -96,17 +99,21 @@ RULES = {
     ("1u", "L_0805_2012Metric"): ("P", "LQW2BAS1R0J", r"^LQW2BAS1R0J"),
     ("1u", "L_0603_1608Metric"): ("P", "AHW1608F-1R0KTF", r"^AHW1608F-1R0KTF"),   # L1303, L1305: SRF 400 MHz, 330 mA (C6364703)
     ("22n", "C_0402_1005Metric"): ("C", "22n", "0402", 16, XR),
-    ("47u 25V", "C_1210_3225Metric"): ("C", "47u", "1210", 25, XR),
-    ("10u 25V", "C_1206_3216Metric"): ("C", "10u", "1206", 25, XR),
+    ("22u 25V", "C_1210_3225Metric"): ("P", "CL32B226KAJNNNE", r"^CL32B226KAJNNNE"),   # X7R 25 V, C1001 (+12V)
+    ("22u 25V", "C_1206_3216Metric"): ("P", "CL31X226KAHN3NE", r"^CL31X226KAHN3NE"),   # X6S 25 V, C1002 (+12V)
+    ("10u 25V", "C_1206_3216Metric"): ("P", "CL31B106KAHNNNE", r"^CL31B106KAHNNNE"),  # X7R 25 V
     ("220n 25V", "C_0603_1608Metric"): ("C", "220n", "0603", 25, XR),
-    ("22u 10V", "C_0805_2012Metric"): ("C", "22u", "0805", 10, XR),
-    ("10u 10V", "C_0805_2012Metric"): ("C", "10u", "0805", 10, XR),
+    # C1006 to C1009 (+5V0): no X7R/X6S 22u 0805 at 10 V from the makers with curves; still the X5R part until
+    # the 1206 layout change (rev09_g2_parts.py) is decided [open]
+    ("22u 10V", "C_0805_2012Metric"): ("P", "CL21A226MAQNNNE", r"^CL21A226MAQNNNE"),
+    ("22u 6.3V", "C_0805_2012Metric"): ("P", "CL21X226MQQNNNE", r"^CL21X226MQQNNNE"),  # X6S 6.3 V, rails <= 3.3 V
+    ("10u 10V", "C_0805_2012Metric"): ("P", "CL21B106KOQNNNE", r"^CL21B106KOQNNNE"),  # X7R 16 V, +5V0
     ("10n", "C_0402_1005Metric"): ("C", "10n", "0402", 16, XR),
-    ("47u", "C_1206_3216Metric"): ("C", "47u", "1206", 6.3, XR),     # -3V3 pump
-    ("4.7u", "C_0805_2012Metric"): ("C", "4.7u", "0805", 10, XR),
+    ("47u", "C_1206_3216Metric"): ("P", "GRM31CC81A476ME44L", r"^GRM31CC81A476ME44"),  # X6S 10 V, -3V3 pump
+    ("4.7u", "C_0805_2012Metric"): ("P", "CL21B475KOFNNNE", r"^CL21B475KOFNNNE"),    # X7R 16 V
     ("0.47u", "C_0603_1608Metric"): ("C", "470n", "0603", 10, XR),
-    ("100u", "C_1210_3225Metric"): ("C", "100u", "1210", 6.3, XR),   # +1V0
-    ("47u", "C_1210_3225Metric"): ("C", "47u", "1210", 6.3, XR),     # up to +3V3_D
+    ("100u", "C_1210_3225Metric"): ("P", "CL32X107MQVNNNE", r"^CL32X107MQVNNNE"),    # X6S 6.3 V, +1V0
+    ("47u", "C_1210_3225Metric"): ("P", "CL32B476MPJNNNE", r"^CL32B476MPJNNNE"),     # X7R 10 V, up to +3V3_D
     ("470n", "C_0603_1608Metric"): ("C", "470n", "0603", 10, XR),
     ("330u", "CP_EIA-7343-20_Kemet-V"): ("P", "T520V337M006ATE", r"^T520V337M\d+ATE"),
     ("4x22", "R_Array_Convex_4x0402"): ("P", "22Ω 0402x4 resistor array", r"4D02|0402.?4|CRA04|YC124|EXB28V220|CAY16"),
@@ -139,7 +146,7 @@ RULES = {
     ("AERIS ADAR", "IDC-Header_2x20_P2.54mm_Vertical"): ("P", "IDC 40P 2.54mm", r".", r"2x20P.*IDC Header Through Hole"),
     ("PROG", "SW_SPST_TL3342"): ("P", "TL3342", r"^TL3342"),
     # Rev09 G3: automotive connectors, 1000BASE-T1 PHY and its buck (the part itself, not a value match)
-    ("2.2u", "C_0603_1608Metric"): ("C", "2.2u", "0603", 10, XR),
+    ("2.2u", "C_0603_1608Metric"): ("P", "CL10B225KP8NNNC", r"^CL10B225KP8NNNC"),    # X7R 10 V
     ("100n 1%", "C_0402_1005Metric"): ("C", "100n", "0402", 50, XR),      # MDI DC blocking
     ("4.7n", "C_0603_1608Metric"): ("C", "4.7n", "0603", 50, XR),
     ("10u 6.3V X7T", "C_0603_1608Metric"): ("P", "GCM188D70J106M", r"^GCM188D70J106M"),
@@ -180,7 +187,7 @@ RULES = {
     ("25MHz", "Crystal_SMD_3225-4Pin_3.2x2.5mm"): ("P", "X322525MOB4SI", r"^X322525MOB4SI"),
     # the PHY's 1.0 V buck (< 0.3 A): a power inductor by name; the L rule picked a 50 mA signal part
     ("2.2u", "L_0805_2012Metric"): ("P", "DFE201210U-2R2M", r"^DFE201210U-2R2M"),
-    ("4.7u", "C_0402_1005Metric"): ("C", "4.7u", "0402", 6.3, XR),    # PHYRSTB delay, +3V3_D
+    ("4.7u", "C_0402_1005Metric"): ("P", "CL05X475MQ5NUNC", r"^CL05X475MQ5NUNC"),    # X6S 6.3 V, PHYRSTB delay
     # Rev08 (17 Nov 2026): the VHF/UHF receiver (RX_VU_SPEC) and the STATUS sheet.
     # The filters' inductors are Murata LQW wirewounds, 2 % (Q 40-45, what rev08_filters_mc.py assumed).
     ("16n", "L_0402_1005Metric"): ("P", "LQW15AN16NG", r"^LQW15AN16NG"),
@@ -193,7 +200,7 @@ RULES = {
     ("75n", "L_0402_1005Metric"): ("P", "LQW15AN75NG", r"^LQW15AN75NG"),
     ("82n", "L_0402_1005Metric"): ("P", "LQW15AN82NG", r"^LQW15AN82NG"),
     ("100n", "L_0402_1005Metric"): ("P", "LQW15ANR10J", r"^LQW15ANR10J00D"),   # the 2 % part is not stocked
-    ("0.47u", "C_0402_1005Metric"): ("C", "470n", "0402", 10, XR),
+    ("0.47u", "C_0402_1005Metric"): ("P", "CL05B474KP5NNNC", r"^CL05B474KP5NNNC"),   # X7R 10 V
     ("PESD5V0F1BL", "D_SOD-882"): ("P", "PESD5V0F1BL", r"^PESD5V0F1BL"),
     ("TPD4E05U06DQAR", "USON-10_2.5x1.0mm_P0.5mm"): ("P", "TPD4E05U06DQAR", r"^TPD4E05U06DQAR"),
     ("220n", "L_0603_1608Metric"): ("P", "LQW18ANR22G", r"^LQW18ANR22G"),
