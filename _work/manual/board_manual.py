@@ -49,7 +49,7 @@ CONNECTORS = [
     ("J1201", "H-MTD E6S24A-40MT5", "Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF"),
     ("J1501", "TYPE-C-31-E-17", "Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off"),
     ("J1502", "FPC-1.0FX-15PWCR-H20", "GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1)"),
-    ("J1503", "504449-0607", "GPS receiver and vehicle CAN, Molex Pico-Clasp 6-way 1.0 mm vertical with an inner positive lock, gold-plated (the cable takes the 501330 housing with gold 501334 crimps, tied down within 20 mm of the header), the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus)"),
+    ("J1503", "G125-MS10605L3P", "GPS receiver and vehicle CAN, Harwin Gecko 2 x 3 1.25 mm vertical, latched, gold, -65 to +150 C (the cable takes the latched female housing G125-2040696L0 with G125-0010005 crimps, tied down within 20 mm of the header), the plug from above; facing pairs 1/4, 2/5, 3/6: 1 CANH, 4 CANL (twisted pair), 2 GND, 5 GND, 3 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus)"),
 ]
 SWITCHES = [
     ("SW1101", "PROG", "Pulls the FPGA's PROG_B: reloads the bitstream from the flash"),
@@ -129,7 +129,7 @@ ICS = [
     ("U1503", "USBLC6-2SC6", "STATUS", "ESD on the USB data lines"),
     ("U1504", "LP5907MFX-3.3", "STATUS", "3.3 V LDO for the USB bridge, from the cable"),
     ("U1505", "SN74LVC1G17DCKR", "STATUS", "GPS PPS Schmitt buffer, drives `J1502` pins 12 and 4"),
-    ("U1506", "TCAN3403DDFRQ1", "STATUS", "Vehicle CAN transceiver on `J1503` pins 3 and 2, listen-only by default; TXD from the NOR pair `Q1530`/`Q1531`, RXD divided to 1.2 V for `J9` pin 8"),
+    ("U1506", "TCAN3403DDFRQ1", "STATUS", "Vehicle CAN transceiver on `J1503` pins 1 and 4, listen-only by default; TXD from the NOR pair `Q1530`/`Q1531`, RXD divided to 1.2 V for `J9` pin 8"),
 ]
 OTHER = [   # oscillators, filters, transformers: in the chip table, one line each
     ("Y401", "Si549 LVPECL 3V3 pinout C", "CLOCK", "Programmable master oscillator, 400 or 500 MHz"),
@@ -445,8 +445,8 @@ def md(parts, nums):
       "converter (12.0 V, under 13.2 V, 60 W) with a 36 V surge limiter ahead of it on `J1001`: never a 13.6 V stabiliser, "
       "which trips the KV260's `MP5016H` OVP (`POWER_SPEC` §1.4).")
     w("  - **Never run a second chassis ground wire to the KV260** (by wire, mounting strap or shield): its only ground is its "
-      "supply cable, from the PSU board's `J3` or the adapter's `J1004`. Return the CAN/GPS cable ground (`J1503` pins 1 "
-      "and 4) from the same chassis ground point as the supply's negative lead.")
+      "supply cable, from the PSU board's `J3` or the adapter's `J1004`. Return the CAN/GPS cable ground (`J1503` pins 2 "
+      "and 5) from the same chassis ground point as the supply's negative lead.")
     w("- At home / on a bench:")
     w("  - Use one 12 V / 5 A wall adapter on `J1001`, preferably a two-prong (Class II, double-insulated) brick with no mains "
       "earth pin.")

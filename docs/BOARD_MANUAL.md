@@ -32,7 +32,7 @@ The RF ports are automotive HFM (FAKRA Mini) plugs: three quads on the south edg
 | 16 | `J1201` | top | H-MTD E6S24A-40MT5 | Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF |
 | 17 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off |
 | 18 | `J1502` | top | FPC-1.0FX-15PWCR-H20 | GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1) |
-| 19 | `J1503` | top | 504449-0607 | GPS receiver and vehicle CAN, Molex Pico-Clasp 6-way 1.0 mm vertical with an inner positive lock, gold-plated (the cable takes the 501330 housing with gold 501334 crimps, tied down within 20 mm of the header), the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
+| 19 | `J1503` | top | G125-MS10605L3P | GPS receiver and vehicle CAN, Harwin Gecko 2 x 3 1.25 mm vertical, latched, gold, -65 to +150 C (the cable takes the latched female housing G125-2040696L0 with G125-0010005 crimps, tied down within 20 mm of the header), the plug from above; facing pairs 1/4, 2/5, 3/6: 1 CANH, 4 CANL (twisted pair), 2 GND, 5 GND, 3 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
 
 ### 1.1 Pmod `J1102`
 
@@ -175,7 +175,7 @@ The nine status LEDs stand in a column beside `J961`, seen through a window in t
 | 76 | `U1503` | top | USBLC6-2SC6 | STATUS | ESD on the USB data lines |
 | 77 | `U1504` | top | LP5907MFX-3.3 | STATUS | 3.3 V LDO for the USB bridge, from the cable |
 | 78 | `U1505` | bottom | SN74LVC1G17DCKR | STATUS | GPS PPS Schmitt buffer, drives `J1502` pins 12 and 4 |
-| 79 | `U1506` | bottom | TCAN3403DDFRQ1 | STATUS | Vehicle CAN transceiver on `J1503` pins 3 and 2, listen-only by default; TXD from the NOR pair `Q1530`/`Q1531`, RXD divided to 1.2 V for `J9` pin 8 |
+| 79 | `U1506` | bottom | TCAN3403DDFRQ1 | STATUS | Vehicle CAN transceiver on `J1503` pins 1 and 4, listen-only by default; TXD from the NOR pair `Q1530`/`Q1531`, RXD divided to 1.2 V for `J9` pin 8 |
 | 80 | `Y401` | top | Si549 LVPECL 3V3 pinout C | CLOCK | Programmable master oscillator, 400 or 500 MHz |
 | 81 | `Y1201` | top | 25MHz | CONTROL | Crystal for the Ethernet PHY |
 | 82 | `Y1301` | top | 26MHz 1XXD26000MAA | RX_VU | TCXO, the RFFC5072's reference |
@@ -225,7 +225,7 @@ With this single entry, **the KV260's own DC return runs through the BM20 ground
 
 - In a vehicle:
   - **The PSU board on the battery** (16 AWG, a 20 A fuse at the battery), or, without it, a 4.3 to 36 V buck-boost converter (12.0 V, under 13.2 V, 60 W) with a 36 V surge limiter ahead of it on `J1001`: never a 13.6 V stabiliser, which trips the KV260's `MP5016H` OVP (`POWER_SPEC` §1.4).
-  - **Never run a second chassis ground wire to the KV260** (by wire, mounting strap or shield): its only ground is its supply cable, from the PSU board's `J3` or the adapter's `J1004`. Return the CAN/GPS cable ground (`J1503` pins 1 and 4) from the same chassis ground point as the supply's negative lead.
+  - **Never run a second chassis ground wire to the KV260** (by wire, mounting strap or shield): its only ground is its supply cable, from the PSU board's `J3` or the adapter's `J1004`. Return the CAN/GPS cable ground (`J1503` pins 2 and 5) from the same chassis ground point as the supply's negative lead.
 - At home / on a bench:
   - Use one 12 V / 5 A wall adapter on `J1001`, preferably a two-prong (Class II, double-insulated) brick with no mains earth pin.
   - Ethernet on `J1201` to an earthed PC or switch no longer closes a DC or 50 Hz earth loop (`J1201`'s shield goes to ground through `R1218` 1 Mohm in parallel with `C1223` 1 nF 2 kV).

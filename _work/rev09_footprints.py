@@ -24,7 +24,16 @@ connector's front row of shield holes on y = 0, the board edge towards -y, the m
                                      the outer terminal pad, body 8.0 x 4.2 mm. The drawing's no-pattern area under
                                      the body (sheet 3's restricted area: outline 8.0 wide less the nail-pad boxes) is
                                      an F.Cu rule area, no tracks, vias, pads or pour [E]. Terminal pads on +y,
-                                     pin 1 at -x (the drawing turned 180 degrees).
+                                     pin 1 at -x (the drawing turned 180 degrees). Kept in the library; no longer
+                                     on the board (J1503 is the Gecko since 4 Dec: the gold Pico-Clasp is rated 85 C).
+  Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical
+                                     Harwin Gecko latched male, vertical SMT, 6 ways (3 + 3), drawing G125-MS1XX05L3P
+                                     issue 9 sheet 4: contact pads 0.70 x 2.50 on 1.25 mm, the two rows 1.20 mm apart
+                                     inside (6.20 outside), latch pads 1.50 x 1.85 with 5.00 mm between their inner
+                                     edges (DIM E), body 7.70 over the latches x 6.3 mm, 6.9 mm high. Contact numbering
+                                     from C125XX appendix 1: 1 to 3 in the row on the contact-1 ident (polarisation)
+                                     side, 4 to 6 facing them, 1 opposite 4. The drawing shows no restricted area
+                                     under the body. Latch pads "MP" (tin, to ground).
   Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal
                                      Molex MX150 right-angle unshrouded header, 2 ways, matte tin (75900-0421),
                                      drawing SD-75900-002 rev G: tails on 3.5 mm, holes 1.35 +-0.05 (pads 2.4 mm),
@@ -35,9 +44,9 @@ connector's front row of shield holes on y = 0, the board edge towards -y, the m
   L_CMC_Murata_DLW32MH_3225          Murata DLW32MH (3.2 x 2.5 mm) land pattern, spec JEFL243C_9125E-01 section 11.1:
                                      a 2.0, b 4.1, c 0.4, d 1.6 mm; pins 1 and 2 top, 4 and 3 bottom.
 
-Usage:  py _work/rev09_footprints.py
+Usage:  py _work/rev09_footprints.py [NAME ...]      (only those footprints; all when none)
 """
-import os, uuid
+import os, sys, uuid
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, "footprints", "kv260-ias2rf.pretty")
 U = lambda: str(uuid.uuid4())
@@ -82,7 +91,7 @@ def keepout(x0, y0, x1, y1):
 # 3-D models from _work/mech/rev09_models.py (envelopes from the makers' drawings)
 MODELS = {"HFM_Rosenberger_AMS24D_Quad_RA", "HFM_Rosenberger_AMS24A_Single_RA", "HMTD_Rosenberger_E6S24A_RA",
           "Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal", "Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical",
-          "L_CMC_Murata_DLW32MH_3225"}
+          "L_CMC_Murata_DLW32MH_3225", "Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical"}
 
 
 def model(name):
@@ -90,7 +99,12 @@ def model(name):
             f'(rotate (xyz 0 0 0)))')
 
 
+ONLY = sys.argv[1:]          # names to write; all when empty (each write renews the uuids)
+
+
 def write(name, lines):
+    if ONLY and name not in ONLY:
+        return
     if name in MODELS:
         lines = lines + [model(name)]
     open(os.path.join(LIB, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write("\n".join(lines + [")"]) + "\n")
@@ -195,14 +209,30 @@ L += [rule_area(PICO_RA),
       rect("F.CrtYd", -4.65, -3.2, 4.65, 2.8, 0.05)]
 write("Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical", L)
 
+# ---- Harwin Gecko G125-MS10605L3P (drawing G125-MS1XX05L3P issue 9): contact 1 row on +y, contact 1 at -x
+L = head("Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical",
+         "Harwin Gecko latched male, vertical SMT, 2 x 3, 1.25 mm, G125-MS10605L3P; drawing G125-MS1XX05L3P issue 9",
+         smd=True)
+for n in range(1, 4):
+    x = -1.25 + 1.25 * (n - 1)
+    L.append(smd(str(n), x - 0.35, 0.6, x + 0.35, 3.1))
+    L.append(smd(str(n + 3), x - 0.35, -3.1, x + 0.35, -0.6))
+for sx in (-1, 1):
+    L.append(smd("MP", sx * 2.5, -0.925, sx * 4.0, 0.925))
+L += [rect("F.Fab", -3.85, -3.15, 3.85, 3.15), line("F.Fab", -1.6, 3.15, -0.9, 2.6, 0.1),
+      rect("F.CrtYd", -4.25, -3.4, 4.25, 3.4, 0.05)]
+L += [line("F.SilkS", -3.3, sy * 3.27, 3.3, sy * 3.27).replace("dash", "solid") for sy in (-1, 1)]   # clear of the latch pads
+L += [line("F.SilkS", sx * 3.3, sy * 1.2, sx * 3.3, sy * 3.27).replace("dash", "solid") for sx in (-1, 1) for sy in (-1, 1)]
+write("Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical", L)
+
 # ---- Hirose U.FL-R-SMT-1: the stock footprint opens the mask between the centre pad and the ground pads (Hirose's
 # layout), which KiCad flags as a bridge between nets; the project copy carries the footprint's permission for it
-import sys                                                         # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from toolpaths import stock_footprints                             # noqa: E402
 UFL = "U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 t = open(os.path.join(stock_footprints(), "Connector_Coaxial.pretty", UFL + ".kicad_mod"), encoding="utf-8").read()
 assert t.count("(attr smd)") == 1
-open(os.path.join(LIB, UFL + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(
-    t.replace("\r", "").replace("(attr smd)", "(attr smd allow_soldermask_bridges)"))
-print("written", UFL)
+if not ONLY or UFL in ONLY:
+    open(os.path.join(LIB, UFL + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(
+        t.replace("\r", "").replace("(attr smd)", "(attr smd allow_soldermask_bridges)"))
+    print("written", UFL)

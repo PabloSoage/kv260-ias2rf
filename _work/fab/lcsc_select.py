@@ -151,7 +151,7 @@ RULES = {
     ("H-MTD E6S24A-40MT5", "HMTD_Rosenberger_E6S24A_RA"): ("P", "E6S24A-40MT5", r"^E6S24A-40MT5"),
     ("75900-0421", "Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal"): ("P", "759000421", r"^0?75900-?0421"),
     ("Micro-Fit 43650-0200", "Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal"): ("P", "436500200", r"^0?43650-?0200"),
-    ("504449-0607", "Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical"): ("P", "5044490607", r"^504449-?0607"),   # gold; same footprint
+    ("G125-MS10605L3P", "Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical"): ("P", "G125-MS10605L3P", r"^G125-MS10605L3"),
     ("DLW32MH101XT2L", "L_CMC_Murata_DLW32MH_3225"): ("P", "DLW32MH101XT2L", r"^DLW32MH101XT2L"),
     ("0.47u DFE201612PD-R47M=P2", "L_Murata_DFE201610P"): ("P", "DFE201612PD-R47M", r"^DFE201612PD-R47M"),
     ("DP83TG720S-Q1", "QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm_ThermalVias"): ("P", "DP83TG720S", r"^DP83TG720S[A-Z]*Q1"),

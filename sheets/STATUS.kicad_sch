@@ -5648,12 +5648,6 @@
 		(uuid "62339b73-17b6-5fd1-97d1-6a192580c468")
 	)
 	(junction
-		(at 626.11 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b51aacee-4373-5247-a8be-3903bdd4238e")
-	)
-	(junction
 		(at 751.84 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7717,76 +7711,6 @@
 	)
 	(wire
 		(pts
-			(xy 631.19 53.34) (xy 626.11 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acb4bf5f-3656-5c6e-9f0e-ede77301dec8")
-	)
-	(wire
-		(pts
-			(xy 631.19 60.96) (xy 626.11 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1405fcd4-6225-535c-a0b2-6792c320f876")
-	)
-	(wire
-		(pts
-			(xy 626.11 53.34) (xy 626.11 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33a481a6-e2bf-537f-a81a-5560242b4201")
-	)
-	(wire
-		(pts
-			(xy 626.11 60.96) (xy 626.11 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10bf278c-5cee-5a3d-9e41-85e337165546")
-	)
-	(wire
-		(pts
-			(xy 631.19 55.88) (xy 628.65 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75c15769-5465-50b6-84f9-3c6ca46aa380")
-	)
-	(wire
-		(pts
-			(xy 631.19 58.42) (xy 628.65 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0cba419d-0d33-5676-980e-1d5be41370c1")
-	)
-	(wire
-		(pts
-			(xy 631.19 63.5) (xy 628.65 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd0c26c4-7bd1-5b00-90f9-0a3d45b5f2c9")
-	)
-	(wire
-		(pts
 			(xy 631.19 66.04) (xy 628.65 66.04)
 		)
 		(stroke
@@ -9501,7 +9425,7 @@
 		(uuid "8658c5e9-19d2-5f51-97e7-58ec528f3fd1")
 	)
 	(label "CAN_L"
-		(at 628.65 55.88 180)
+		(at 628.65 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9511,7 +9435,7 @@
 		(uuid "4ad06c27-851e-5b64-8bce-cc210f82f1ed")
 	)
 	(label "CAN_H"
-		(at 628.65 58.42 180)
+		(at 628.65 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9521,7 +9445,7 @@
 		(uuid "3f6bd36c-3307-5063-85d1-e78a9a547e52")
 	)
 	(label "GPS_PPS_IN"
-		(at 628.65 63.5 180)
+		(at 628.65 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16818,7 +16742,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "504449-0607"
+		(property "Value" "G125-MS10605L3P"
 			(at 633.73 83.82 0)
 			(effects
 				(font
@@ -16827,7 +16751,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "kv260-ias2rf:Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical"
+		(property "Footprint" "kv260-ias2rf:Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical"
 			(at 636.27 58.42 0)
 			(hide yes)
 			(effects
@@ -16845,7 +16769,7 @@
 				)
 			)
 		)
-		(property "Description" "CAN board header, latched 6-way (Molex Pico-Clasp, inner positive lock, gold); mates with 501330, gold crimps"
+		(property "Description" "CAN board header, latched 2 x 3 (Harwin Gecko, gold, -65 to +150 C); mates with the Gecko latched female"
 			(at 636.27 58.42 0)
 			(hide yes)
 			(effects
@@ -16879,73 +16803,6 @@
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
 					(reference "J1503")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 626.11 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "4a7a5f81-e87f-5902-869e-1da83fa13b61")
-		(property "Reference" "#PWR2449"
-			(at 626.11 67.31 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 626.11 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 626.11 63.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 626.11 63.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 626.11 63.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6ebca08-7c9a-52a5-94f3-b62667f2a321")
-		)
-		(instances
-			(project "KV260-IAS2RF"
-				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
-					(reference "#PWR2449")
 					(unit 1)
 				)
 			)
@@ -20338,4 +20195,188 @@
 			)
 		)
 	)
-)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 628.65 63.5 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "4a7a5f81-e87f-5902-869e-1da83fa13b61")
+		(property "Reference" "#PWR2449"
+			(at 624.84 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 624.84 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 628.65 63.5 270)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 628.65 63.5 270)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 628.65 63.5 270)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6ebca08-7c9a-52a5-94f3-b62667f2a321")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "#PWR2449")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 628.65 55.88 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "7d6dbdc8-8475-4163-ac53-39bedb18e9e5")
+		(property "Reference" "#PWR2713"
+			(at 624.84 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 624.84 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 628.65 55.88 270)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 628.65 55.88 270)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 628.65 55.88 270)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6d006f58-3bae-4353-9a55-955f1b11d98f")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "#PWR2713")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 631.19 53.34) (xy 628.65 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84666267-0ec4-4ceb-b1e1-00117fc663c4")
+	)
+	(wire
+		(pts
+			(xy 631.19 55.88) (xy 628.65 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18722b6a-8ccf-4f51-870d-b4bdfa005dea")
+	)
+	(wire
+		(pts
+			(xy 631.19 58.42) (xy 628.65 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3f0b286-b0aa-4613-ab43-ab92ff1c1ec2")
+	)
+	(wire
+		(pts
+			(xy 631.19 60.96) (xy 628.65 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d3f6a2a-b1da-45b3-83ec-2e514ca71a1b")
+	)
+	(wire
+		(pts
+			(xy 631.19 63.5) (xy 628.65 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74f3d425-fa24-45cc-b668-9cdd716bd3ff")
+	))

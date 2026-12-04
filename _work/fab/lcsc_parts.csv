@@ -111,7 +111,7 @@ AERIS ADAR,IDC-Header_2x20_P2.54mm_Vertical,1,C132439,B-3000S40P-0110,Ckmtw(Shen
 H-MTD E6S24A-40MT5,HMTD_Rosenberger_E6S24A_RA,1,,,,,,,2026-12-04,no part matching ^E6S24A-40MT5 for 'E6S24A-40MT5'
 TYPE-C-31-E-17,USB_C_HRO_TYPE-C-31-E-17,1,C7424785,TYPE-C-31-E-17,Korean Hroparts Elec,"-25℃~+85℃ 1 10000 times 16P 5A 5V 6mm Female Surface Mount,Vertical Type-C SMD USB Connectors ROHS",extended,1015,2026-12-04,
 FPC-1.0FX-15PWCR-H20,FPC_1.0_15P_XUNPU_FPC-1.0FX-15PWCR-H20,1,C19269358,FPC-1.0FX-15PWCR-H20,XUNPU,"-25℃~+85℃ 0.3mm 15P 1mm 2mm 500mA 50V Bottom Contact Copper alloy Hinged Lid Surface Mount, Right Angle Tin SMD,P=1mm,卧贴 FFC, FPC (Flat Flexible) Connector Assemblies ROHS",extended,3153,2026-12-04,
-504449-0607,Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical,1,C5350148,5044490607,MOLEX,"-40℃~+85℃ 1 100V 1A 1mm 1x6P 6 6P Gold Phosphor bronze Surface Mount,Vertical UL94V-0 White SMD,P=1mm Wire To Board Connector ROHS",extended,0,2026-12-04,
+G125-MS10605L3P,Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical,1,C17685226,G125-MS10605L3P,Harwin,"-65℃~+150℃ 1.25mm 1.25mm 2 250V 2A 2x3P 3 6P Gold Green Phosphor bronze Surface Mount,Vertical UL94V-0 SMD Wire To Board Connector ROHS",extended,2,2026-12-04,
 270n,L_0603_1608Metric,12,C98092,LQW18ANR27G00D,Murata Electronics,110mA 270nH 3.4Ω Consumer grade Unshielded Inductor ±2% 0603 Inductors (SMD) ROHS,extended,8355,2026-12-04,
 220n,L_0805_2012Metric,1,C337958,LQW2BASR22J00L,Murata Electronics,220nH 400mA 700mΩ Unshielded Inductor ±5% 0805 Power Inductors ROHS,extended,7112,2026-12-04,
 270n,L_0805_2012Metric,1,C370392,SDWL2012CR27GSTF,Sunlord,1Ω 270nH 350mA 38@100MHz 650MHz Wire-wound chip inductor ±2% 0805 Inductors (SMD) ROHS,extended,849,2026-12-04,

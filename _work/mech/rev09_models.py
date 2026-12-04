@@ -16,12 +16,15 @@ x, STEP Y = -footprint y (the board edge, at footprint -y, is at STEP +y), Z up 
   Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical
                                      5013310000-SD sheet 1: 8.0 x 3.32 outline, 5.41 high, open top
   L_CMC_Murata_DLW32MH_3225          DLW32MH: 3.2 x 2.5, 2.3 high [E: height]
+  Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical
+                                     G125-MS1XX05L3P issue 9: shroud 6.30 x 5.8, 4.90 high, latches to 6.9 at
+                                     7.70 across, open top with the two rows of pins
 
 Colours follow the render rules: dark housings (the HFM coding colour is chosen at ordering), satin tin metal,
 never white.
 
 Usage (WSL CadQuery/OCP environment):
-    /home/varuna/micromamba/envs/cq/bin/python _work/mech/rev09_models.py
+    <CadQuery python> _work/mech/rev09_models.py [function ...]     (e.g. gecko; all when none)
 """
 import os
 
@@ -122,6 +125,23 @@ def pico_clasp():
     save("Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical", [(body, HOUSING), (metal, METAL)])
 
 
+def gecko():
+    body = box(-3.15, 3.15, -2.9, 2.9, 0.15, 4.9)
+    body = body.cut(box(-2.45, 2.45, -1.6, 1.6, 1.2, 5.0))           # the mating cavity, open on top
+    metal = None
+    for n in range(3):
+        x = -1.25 + 1.25 * n
+        for sy in (-1, 1):
+            tail = box(x - 0.2, x + 0.2, sy * 2.0, sy * 3.0, 0.0, 0.2) if sy > 0 else box(x - 0.2, x + 0.2, -3.0, -2.0, 0.0, 0.2)
+            post = pin(x, sy * 0.625, 0.4, 1.2, 4.3)                   # contact posts in the cavity
+            m = tail.union(post)
+            metal = m if metal is None else metal.union(m)
+    for sx in (-1, 1):                                                 # latches, tin
+        x0, x1 = (3.15, 3.85) if sx > 0 else (-3.85, -3.15)
+        metal = metal.union(box(x0, x1, -0.9, 0.9, 0.0, 6.9))
+    save("Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical", [(body, HOUSING), (metal, METAL)])
+
+
 def dlw32mh():
     core = box(-1.6, 1.6, -1.25, 1.25, 0.0, 2.3)
     caps = None
@@ -135,5 +155,7 @@ def dlw32mh():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (hfm_quad, hfm_single, hmtd, mx150, pico_clasp, dlw32mh):
-        f()
+    import sys
+    for f in (hfm_quad, hfm_single, hmtd, mx150, pico_clasp, dlw32mh, gecko):
+        if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
+            f()
