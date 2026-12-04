@@ -371,7 +371,7 @@ SGMII core stays.
 | FB1201, FB1203 | Beads from +3V3_D to VDDA3P3 and to VDDIO | Table 8-2 |
 | **U1202** TPS628501-Q1 | The PHY's own 1.0 V core buck (VDD1P0) from +3V3_D, AEC-Q100 grade 1 | TI SLUSDM0N |
 | R1206, R1207 | 21.5 kΩ / 30.1 kΩ 1 %: 0.6 V × (1 + 21.5 / 30.1) = 1.029 V | |
-| L1202 | 0.47 µH (Murata DFE201612PD-R47M) [E: automotive grade to confirm] | SLUSDM0N Table 9-1 |
+| L1202 | 0.47 µH, Murata DFE201612PD-R47M=P2 (AEC-Q200, 3.2 A, 32 mΩ max) | SLUSDM0N Table 9-1 |
 | C1229 to C1232 | 2 × 10 µF in, 2 × 10 µF out | SLUSDM0N Tables 7-1 and 8-1 |
 
 **Straps.** SGMII is the default MAC mode (MAC[2:0] = 000, the internal pull-downs). LED_1 open makes the PHY

@@ -16,7 +16,7 @@ about 1.3 W), so a small buck from +3V3_D.
          resistors at their limits 1.010 to 1.048 V, inside 0.95 to 1.1 V with 60 mV and 52 mV to spare.
   No feed-forward capacitor: optional (section 8.1), the PHY's load is steady; the strip at the tab's root has
          no room for it.
-  L1202  0.47 uH, Murata DFE201612PD-R47M (Table 9-1, 2.0 x 1.6 mm) [E: automotive grade to confirm].
+  L1202  0.47 uH, Murata DFE201612PD-R47M=P2 (Table 9-1, 2.0 x 1.6 mm; AEC-Q200, 3.2 A, 32 mohm max).
   C1229/C1230  CIN 2 x 10 uF 6.3 V 0603 (Table 7-1, GCM188D70J106M); C1231/C1232 COUT 2 x 10 uF (10 uF minimum
          for setting 1 at 1 V and above, Table 8-1), plus the PHY's own pin decoupling.
 The PHY has no supply sequencing constraint (SNLS604G, Figure 5-1 note 2), so the buck starts with +3V3_D.
@@ -35,8 +35,8 @@ from rev09_t1 import pin_points, drop_at                           # noqa: E402
 
 R0402, C0402, C0603 = AE.R0402, AE.C0402, "Capacitor_SMD:C_0603_1608Metric"
 TWO = {
-    "L1202": ("Device:L", "0.47u DFE201612PD-R47M", "Inductor_SMD:L_Murata_DFE201610P", "ETH_BK_SW", "ETH_1V0",
-              "VDD1P0 buck inductor, 0.47 uH (SLUSDM0N Table 9-1) [E: automotive grade to confirm]"),
+    "L1202": ("Device:L", "0.47u DFE201612PD-R47M=P2", "Inductor_SMD:L_Murata_DFE201610P", "ETH_BK_SW", "ETH_1V0",
+              "VDD1P0 buck inductor, 0.47 uH (SLUSDM0N Table 9-1), Murata DFE201612PD-R47M=P2, AEC-Q200, 3.2 A"),
     "C1229": ("Device:C", "10u 6.3V X7T", C0603, "+3V3_D", "GND", "VDD1P0 buck input (GCM188D70J106M, Table 7-1)"),
     "C1230": ("Device:C", "10u 6.3V X7T", C0603, "+3V3_D", "GND", "VDD1P0 buck input (GCM188D70J106M, Table 7-1)"),
     "C1231": ("Device:C", "10u 6.3V X7T", C0603, "ETH_1V0", "GND", "VDD1P0 buck output (10 uF minimum, Table 8-1)"),

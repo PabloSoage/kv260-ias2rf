@@ -378527,7 +378527,7 @@
 				)
 			)
 		)
-		(property "Value" "0.47u DFE201612PD-R47M"
+		(property "Value" "0.47u DFE201612PD-R47M=P2"
 			(at 0 1.75 0)
 			(layer "F.Fab")
 			(effects
@@ -378549,7 +378549,7 @@
 				)
 			)
 		)
-		(property "Description" "VDD1P0 buck inductor, 0.47 uH (SLUSDM0N Table 9-1) [E: automotive grade to confirm]"
+		(property "Description" "VDD1P0 buck inductor, 0.47 uH (SLUSDM0N Table 9-1), Murata DFE201612PD-R47M=P2, AEC-Q200, 3.2 A"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
