@@ -356,6 +356,7 @@ source resistance (pessimistic), computed with a nodal model of the two branches
 - Over 9 to 16 V the worst margin is 10.3 dB, above the 6 dB usually asked. No damper is fitted.
 - It would drop below 6 dB only if the KV260 had under about 15 uF effective input capacitance together with a 2 uH harness.
 - With the adapter alone at 6 V (below the operating range) and a 2 uH harness the margin is 4.2 dB.
+- **The margin relies on the KV260's own input capacitance** (at least about 15 uF effective with a 2 uH harness). The damper below goes in if the KV260 is replaced by a carrier with less input capacitance, or if the adapter runs alone from a long harness.
 
 **Minimum input capacitance:** the LMR33630 asks for at least 10 uF of ceramic at its input [V] (SNVSAN3F 9.2.2.6), and
 16.5 uF meets it.
