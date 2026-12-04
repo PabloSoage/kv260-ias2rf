@@ -4762,7 +4762,8 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 118.11 144.78 0)
+		(at 118.11 147.32 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4807,7 +4808,7 @@
 				)
 			)
 		)
-		(property "Description" "+12V_KV to the KV260, latched 2-way (Micro-Fit 3.0)"
+		(property "Description" "+12V_KV to the KV260, latched 2-way (Micro-Fit 3.0): pin 1 GND, pin 2 +12V_KV"
 			(at 118.11 144.78 0)
 			(hide yes)
 			(effects
