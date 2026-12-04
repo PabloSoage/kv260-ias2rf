@@ -179,11 +179,13 @@ RULES = {
     ("MT25QL128ABA1ESE", "SOIC-8_5.3x5.3mm_P1.27mm"): ("P", "MT25QL128ABA1ESE", r"^MT25QL128ABA1ESE"),
     ("74LVC1G07", "SOT-23-5"): ("P", "SN74LVC1G07DBVR", r"^SN74LVC1G07DBVR$"),   # TI's, not a "-JSM" second source
     ("TMP1075DR", "SOIC-8_3.9x4.9mm_P1.27mm"): ("P", "TMP1075DR", r"^TMP1075DR"),
-    ("M24C02-FMN6TP", "SOIC-8_3.9x4.9mm_P1.27mm"): ("P", "M24C02-FMN6TP", r"^M24C02-FMN6TP"),
+    # Rev09 G2: ST's M24C02-A125 (AEC-Q100 grade 1, -40 to +125 C), same SO-8 and pin-out as the M24C02-FMN6TP
+    ("M24C02-DRMN3TP/K", "SOIC-8_3.9x4.9mm_P1.27mm"): ("P", "M24C02-DRMN3TP/K", r"^M24C02-DRMN3TP/K"),
     # the Ethernet PHY (13 Nov 2026, CONTROL_SPEC section 7)
     ("RTL8211FSI-CG", "QFN-48-1EP_6x6mm_P0.4mm_EP4.4x4.4mm"): ("P", "RTL8211FSI-CG", r"^RTL8211FSI-CG"),
     ("HR911130C", "RJ45_Hanrun_HR911130C"): ("P", "HR911130C", r"^HR911130C"),
-    ("25MHz", "Crystal_SMD_3225-4Pin_3.2x2.5mm"): ("P", "X322525MOB4SI", r"^X322525MOB4SI"),
+    # Rev09 G2: AEC-Q200, -40 to +125 C, CL 12 pF, +-20 ppm, +-50 ppm over temperature (was YXC X322525MOB4SI, to +85 C)
+    ("25MHz", "Crystal_SMD_3225-4Pin_3.2x2.5mm"): ("P", "ABM8AIG-25.000MHZ-12-2Z-T3", r"^ABM8AIG-25\.000MHZ-12-2Z-T3$"),
     # the PHY's 1.0 V buck (< 0.3 A): a power inductor by name; the L rule picked a 50 mA signal part
     ("2.2u", "L_0805_2012Metric"): ("P", "DFE201210U-2R2M", r"^DFE201210U-2R2M"),
     ("4.7u", "C_0402_1005Metric"): ("P", "CL05X475MQ5NUNC", r"^CL05X475MQ5NUNC"),    # X6S 6.3 V, PHYRSTB delay

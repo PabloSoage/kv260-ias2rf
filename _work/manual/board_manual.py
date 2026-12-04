@@ -80,7 +80,7 @@ ICS = [
     ("U1102", "MT25QL128ABA1ESE", "CONTROL", "128 Mbit SPI flash: the FPGA's bitstream"),
     ("U1103", "74LVC1G07", "CONTROL", "Open-drain buffer on the FPGA's PROG_B"),
     ("U1104", "TMP1075DR", "CONTROL", "Board temperature sensor, I2C 0x48"),
-    ("U1105", "M24C02-FMN6TP", "CONTROL", "Board-ID EEPROM (revision, serial), I2C 0x50, write-protected unless `JP1101` is closed"),
+    ("U1105", "M24C02-DRMN3TP/K", "CONTROL", "Board-ID EEPROM (revision, serial), I2C 0x50 (its identification page at 0x58), write-protected unless `JP1101` is closed"),
     ("U1108", "TPD4E05U06DQAR", "CONTROL", "ESD array on the Pmod lines"),
     ("U1109", "TPD4E05U06DQAR", "CONTROL", "ESD array on the Pmod lines"),
     ("U1110", "TPD4E05U06DQAR", "CONTROL", "ESD array on the JTAG lines"),
@@ -485,6 +485,23 @@ def md(parts, nums):
     w("Levels, bands and the register map: [ROUTING_SPEC](ROUTING_SPEC.md), [RX_VU_SPEC](RX_VU_SPEC.md), "
       "[SIGNAL_INTEGRITY](SIGNAL_INTEGRITY.md), [FPGA_GATEWARE](FPGA_GATEWARE.md), "
       "[LINK_PROTOCOL](../fpga/link/LINK_PROTOCOL.md).")
+    w("")
+    w("## 7. Operating temperature")
+    w("")
+    w("| Limit | What to do | Why |")
+    w("|---|---|---|")
+    w("| **Hot: 56 °C** outside ambient `[E]` | Above it, keep the unit off or let the Kria throttle | The KV260 stays commercial "
+      "(K26, Tj 85 °C): its margin runs out first. The figure holds until the thermal simulation runs on the G4 housing "
+      "([ENCLOSURE_G4](ENCLOSURE_G4.md)) |")
+    w("| **Cold: below -20 °C** inside the box | Power the boards, but hold transmit and the RF paths off (warm-up hold) "
+      "until the board sensor `U1104` (TMP1075, I2C 0x48) reads -20 °C or more; do not mate or unmate `J1002` or `J1502` "
+      "below -25 °C | Some parts are rated only from -20 to -35 °C by their makers: the DAC output baluns `T701`, `T801`, "
+      "`T802` (ADT2-1T+, -20 °C), `FL1301` (TA1090EC, -30 °C `[E]`), the JST PH `J1002` and the FPC `J1502` (-25 °C) and "
+      "the KV260's BM20 connectors `J101` to `J103` (-35 °C). A parked car's cabin reaches -40 °C. The hold stays until the "
+      "makers confirm a lower rating; the warm-up time comes with the thermal simulation `[E]` |")
+    w("")
+    w("`J1501` (USB-C, -25 °C) is for the bench only. The CH340X console `U1502` and the PROG button `SW1101` (both "
+      "-20 to +70 °C) are not fitted in the vehicle build.")
     w("")
     open(MD, "w", encoding="utf-8", newline="\n").write("\n".join(L))
 

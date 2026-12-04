@@ -30357,7 +30357,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M24C02-FMN6TP"
+		(property "Value" "M24C02-DRMN3TP/K"
 			(at 485.14 447.04 0)
 			(effects
 				(font
@@ -40947,7 +40947,7 @@
 				)
 			)
 		)
-		(property "Value" "27p"
+		(property "Value" "22p"
 			(at 586.74 539.75 0)
 			(effects
 				(font
@@ -41094,7 +41094,7 @@
 				)
 			)
 		)
-		(property "Value" "27p"
+		(property "Value" "22p"
 			(at 596.90 539.75 0)
 			(effects
 				(font

@@ -16871,7 +16871,7 @@
 				)
 			)
 		)
-		(property "Value" "27p"
+		(property "Value" "22p"
 			(at 0 1.16 90)
 			(layer "F.Fab")
 			(uuid "569ecf87-354d-4cf1-8d72-0612e1502ab8")
@@ -24848,7 +24848,7 @@
 				)
 			)
 		)
-		(property "Value" "27p"
+		(property "Value" "22p"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(uuid "a4abc4ee-118b-4268-b8bc-5caa47433c89")
@@ -42663,7 +42663,7 @@
 				)
 			)
 		)
-		(property "Value" "M24C02-FMN6TP"
+		(property "Value" "M24C02-DRMN3TP/K"
 			(at 0 3.4 0)
 			(layer "F.Fab")
 			(uuid "ed100946-3700-44ad-b059-2d666d8168b4")

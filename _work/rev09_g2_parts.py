@@ -18,6 +18,14 @@ names the X7R/X7S/X6S parts). These need the schematic:
     PROGRAM_B stays pulled up through R1124 and driven by U1103.
   * U1502 (CH340X, -20 to +70 C, WCH data sheet 6.1): fitted for the bench, not fitted in the vehicle build;
     a "Vehicle build" field says so.
+  * U1105 (board-ID EEPROM): M24C02-FMN6TP (-40 to +85 C) becomes M24C02-DRMN3TP/K, ST's M24C02-A125 (AEC-Q100
+    grade 1, -40 to +125 C, 1.7 to 5.5 V), same SO-8 and pin-out, still at 0x50; VOL 0.3 V at 1 mA from 1.7 V, so
+    the 1.8 V housekeeping bus keeps its margin. Its identification page answers at 0x58, free on that bus.
+  * Y1201 (the PHY's 25 MHz crystal) becomes the Abracon ABM8AIG-25.000MHZ-12-2Z-T3 (AEC-Q200, -40 to +125 C,
+    CL 12 pF, +-20 ppm at 25 C, +-50 ppm over temperature); the value "25MHz" stays, lcsc_select.py names the part.
+    Its load capacitors C1201 and C1202 go from 27p to 22p: (22 + 1 pF pin + about 2 pF track) / 2 = 12.5 pF,
+    where 27p gave about 15 pF and pulled the 12 pF crystal by some 25 ppm. Budget against the PHY's +-100 ppm:
+    20 + 50 + about 10 for the load's spread + aging.
 
 Usage:  py _work/rev09_g2_parts.py
 """
@@ -27,7 +35,7 @@ SHEETS = os.path.join(ROOT, "sheets")
 
 FOOT = {r: "Capacitor_SMD:C_1206_3216Metric" for r in ("C1006", "C1007", "C1008", "C1009")}   # board: rev09_pcb_c100x.py
 VALUE = {**{r: "22u 6.3V" for r in ("C1013", "C1014", "C1023", "C1024", "C1033", "C1034", "C1043", "C1053", "C1063")},
-         "C1001": "22u 25V", "C1002": "22u 25V"}
+         "C1001": "22u 25V", "C1002": "22u 25V", "U1105": "M24C02-DRMN3TP/K", "C1201": "22p", "C1202": "22p"}
 FIELD = {"U1502": ("Vehicle build", "DNP: bench console only (CH340X rated -20 to +70 C)"),
          "SW1101": ("Vehicle build", "DNP: bench button only (TL3342 rated -20 to +70 C); PROGRAM_B stays pulled up by R1124")}
 

@@ -367,7 +367,8 @@ SGMII core stays.
 | C1226, C1227 | 100 nF DC blocking on the MDI pair | Table 8-1 |
 | R1203, R1204, C1228, R1205 | 1 kΩ 1 % (1206) from each line to the common-mode node; 4.7 nF and 100 kΩ from it to ground | Table 8-1, TI's simplified schematic |
 | R1218, C1223 | The jack's shield to ground: 1 MΩ and 1 nF 2 kV, as before | |
-| Y1201 | 25 MHz crystal, kept (the PHY asks for ±100 ppm and ESR 100 Ω or less) | section 7 |
+| Y1201, C1201, C1202 | 25 MHz crystal, now the Abracon ABM8AIG-25.000MHZ-12-2Z-T3 (AEC-Q200, −40 to +125 °C, CL 12 pF, ±20 ppm at 25 °C, ±50 ppm over temperature, ESR 40 Ω); its load capacitors go from 27 pF to 22 pF: (22 + 1 pF pin + about 2 pF of track) / 2 = 12.5 pF. The PHY asks for ±100 ppm over temperature and aging and ESR 100 Ω or less: 20 + 50 + about 10 for the load's spread, plus aging | SNLS604G, electrical characteristics (25 MHz crystal requirements); Abracon ABM8AIG |
+| U1105 | Board-ID EEPROM, now M24C02-DRMN3TP/K (ST M24C02-A125: AEC-Q100 grade 1, −40 to +125 °C, 1.7 to 5.5 V), the same SO-8 and pin-out, still at 0x50. Output low 0.3 V at 1 mA from 1.7 V, so the 1.8 V housekeeping bus keeps its margin (section 2). Its identification page answers at 0x58, free on that bus | ST DocID025755 |
 | FB1201, FB1203 | Beads from +3V3_D to VDDA3P3 and to VDDIO | Table 8-2 |
 | **U1202** TPS628501-Q1 | The PHY's own 1.0 V core buck (VDD1P0) from +3V3_D, AEC-Q100 grade 1 | TI SLUSDM0N |
 | R1206, R1207 | 21.5 kΩ / 30.1 kΩ 1 %: 0.6 V × (1 + 21.5 / 30.1) = 1.029 V | |
