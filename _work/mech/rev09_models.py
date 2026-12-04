@@ -6,9 +6,10 @@ interference (housings over the board edge, flanges, blades). Fine detail (latch
 springs) is left out. Each model sits on its footprint's origin, KiCad's 3-D convention: STEP X = footprint
 x, STEP Y = -footprint y (the board edge, at footprint -y, is at STEP +y), Z up from the board's top face.
 
-  HFM_Rosenberger_AMS24D_Quad_RA     AMS24D-40MZ5-Y rev 500: 32.1 long, 17.85 high, 28.84 across the ears;
-                                     body over the board -7..7 x the 14 mm from the edge to the rear
-  HFM_Rosenberger_AMS24A_Single_RA   AMS24A-40MZ5-Y: 28 long, 15.1 high, flange 26 x 17.55
+  HFM_Rosenberger_AMS24D_Quad_RA     AMS24D-40MZ5-Y rev 500: 32.1 long; sealing flange 28.84 x 20.75 (trapezoid)
+                                     11.6 to 13.0 behind the mating face, 3.0 below the board top
+  HFM_Rosenberger_AMS24A_Single_RA   AMS24A-40MZ5-Y: 28 long; sealing flange 26 x 17.55 (trapezoid) 9.0 to
+                                     10.2 behind the mating face, 2.5 below the board top
   HMTD_Rosenberger_E6S24A_RA         E6S24A-40MT5-Y: 23.5 long, axis 8.2 above the board, flange dia 20
   Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal
                                      SD-75900-002 / AS-75900-102: housing 7.0 x 4.2, blades at 4.5 above the
@@ -65,29 +66,40 @@ def metal_pins(spec):
 
 
 def hfm_quad():
-    edge = 3.0                                                     # STEP y of the board edge
-    body = box(-7.0, 7.0, -11.0, edge, 0.3, 12.0)                  # over the board, behind the edge
-    head = box(-12.0, 12.0, edge, edge + 18.4, 0.3, 17.85)         # mating housing past the edge
-    head = head.union(box(-14.42, 14.42, edge + 4.0, edge + 10.0, 9.0, 13.0))   # latch ears
+    # AMS24D-40MZ5-Y page 1, side and front views: mating face 32.1 ahead of the rear; the sealing flange, a
+    # trapezoid 28.84 wide at the base and 20.75 high, 11.6 to 13.0 behind the mating face, its base 3.0 below
+    # the board's top face; the mating head 11.6 long, 17.85 high, from 2.9 below the board top; a collar
+    # (5.3 long) between the flange and the PCB body (12 long, 13.1 high). Widths of head, collar and body
+    # and the flange's top width (14.7) are scaled from the views [E].
+    mate = 21.4                                                    # STEP y of the mating face
+    body = box(-7.0, 7.0, -11.0, mate - 18.3, 0.3, 13.1)           # over the board, the PCB part
+    collar = box(-7.5, 7.5, mate - 18.3, mate - 13.0, 0.3, 15.8)
+    flange = (cq.Workplane("XZ").polyline([(-14.42, -3.0), (14.42, -3.0), (7.35, 17.75), (-7.35, 17.75)]).close()
+              .extrude(-1.4).translate((0, mate - 13.0, 0)))
+    head = box(-9.6, 9.6, mate - 11.6, mate, -2.9, 14.95)
     for x in (-2.25, 2.25):
-        for z in (6.9, 11.4):
-            head = head.cut(cq.Workplane("XZ").center(x, z).circle(1.6).extrude(-8.0)
-                            .translate((0, edge + 18.4 + 0.01, 0)))
+        for z in (4.5, 9.0):
+            head = head.cut(cq.Workplane("XZ").center(x, z).circle(1.6).extrude(-8.0).translate((0, mate + 0.01, 0)))
     pins = metal_pins([(sx * 4.825, fy, 1.44, 2.4) for sx in (-1, 1) for fy in (0.0, 8.1)]
                       + [(sx * 2.25, fy, 0.4, 2.2) for sx in (-1, 1) for fy in (2.51, 6.51)])
-    save("HFM_Rosenberger_AMS24D_Quad_RA", [(body.union(head), HOUSING), (pins, METAL)])
+    save("HFM_Rosenberger_AMS24D_Quad_RA", [(body.union(collar).union(flange).union(head), HOUSING), (pins, METAL)])
 
 
 def hfm_single():
-    edge = 2.3
-    body = box(-4.5, 4.5, -7.0, edge, 0.3, 10.0)
-    core = box(-6.0, 6.0, edge, 21.0, 0.3, 15.1)
-    core = core.cut(cq.Workplane("XZ").center(0, 7.7).circle(2.0).extrude(-8.0).translate((0, 21.01, 0)))
-    flange = (cq.Workplane("XZ").polyline([(-13.0, 0.0), (13.0, 0.0), (7.0, 17.55), (-7.0, 17.55)]).close()
-              .extrude(-2.0).translate((0, edge + 4.0, 0)))
+    # AMS24A-40MZ5-Y page 1: 28 long; the sealing flange, a trapezoid 26 wide at the base and 17.55 high, 9.0 to
+    # 10.2 behind the mating face, its base 2.5 below the board's top face; the head 9.0 long and 13.6 high from
+    # 0.5 below the board top; a collar (5.1 long) and the PCB body (11.5 long, 9.4 high). Widths and the
+    # flange's top width (12) scaled from the views [E].
+    mate = 21.0
+    body = box(-4.5, 4.5, -7.0, mate - 16.5, 0.3, 9.7)
+    collar = box(-6.0, 6.0, mate - 16.5, mate - 10.2, 0.3, 13.1)
+    flange = (cq.Workplane("XZ").polyline([(-13.0, -2.5), (13.0, -2.5), (6.0, 15.05), (-6.0, 15.05)]).close()
+              .extrude(-1.2).translate((0, mate - 10.2, 0)))
+    head = box(-6.0, 6.0, mate - 9.0, mate, -0.5, 13.1)
+    head = head.cut(cq.Workplane("XZ").center(0, 5.0).circle(2.0).extrude(-8.0).translate((0, mate + 0.01, 0)))
     pins = metal_pins([(sx * 2.575, fy, 1.44, 2.4) for sx in (-1, 1) for fy in (0.0, 5.5)]
                       + [(0.0, 2.51, 0.4, 2.2)])
-    save("HFM_Rosenberger_AMS24A_Single_RA", [(body.union(core).union(flange), HOUSING), (pins, METAL)])
+    save("HFM_Rosenberger_AMS24A_Single_RA", [(body.union(collar).union(flange).union(head), HOUSING), (pins, METAL)])
 
 
 def hmtd():
