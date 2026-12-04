@@ -18,7 +18,7 @@ U1314 with R1362 and C1360, then the bias source jumper JP1301), clear of the sh
 The fan header J1002 had the edge where J961 goes. It moves to the free top area by the west edge at y 192 (next to
 the KV power path, far from the RF inputs) with its fuse F1002, C1092 and the new C1096 / C1097 (rev09_fan.py).
 
-Every signal piece in the way goes and its net is routed again (mini_route.py); the RF leg, its fence and the
+Every signal piece in the way goes and its net is routed again afterwards; the RF leg, its fence and the
 bias-tee links are drawn here.
 
 Usage:  python _work/rev09_pcb_j961.py <in.kicad_pcb> <out.kicad_pcb>
@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rev08_pcb as P                                    # noqa: E402
 from rev09_pcb_vdd1p0 import seg, via, pads              # noqa: E402
-from rev09_pcb_rflegs import fence, dseg                 # noqa: E402
+from rev09_pcb_rflegs import fence, dseg, clear_drills, drill_ok                 # noqa: E402
 
 SINGLE = "kv260-ias2rf:HFM_Rosenberger_AMS24A_Single_RA"
 JX, JY = 91.3, 123.2
@@ -216,8 +216,11 @@ def main(src, dst):
     # fence both sides of the bottom leg, away from the pads and the shield holes
     vs = []
     path = leg + bp[1:]
+    holes = clear_drills(t)
     for v in fence(path):
         if min(dseg(v, a, c) for a, c in zip(path, path[1:])) < 0.59:
+            continue
+        if not drill_ok(v, holes):
             continue
         if any(math.dist(v, h) < 1.075 + 0.225 + 0.25 for h in HOLES) or math.dist(v, PIN) < 1.1:
             continue

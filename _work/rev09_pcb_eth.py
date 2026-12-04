@@ -10,7 +10,7 @@ Rev09 G3, board step 1: the 1000BASE-T1 port onto the board (text edit, as rev08
      H-MTD jack J1201 at the tab's end (mating face on the board edge at x = 229). The SGMII capacitors, their
      bias network, the crystal and the shield's R1218/C1223 stay where they are.
   3. Decoupling and the other small parts are packed on the bottom under the pins they serve (rev08_pcb.pack).
-Routing is the next step (mini_route.py, pairlib.py).
+Routing is the next step.
 
 Usage:  py _work/rev09_pcb_eth.py <in.kicad_pcb> <out.kicad_pcb>
 """

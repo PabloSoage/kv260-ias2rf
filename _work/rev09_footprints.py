@@ -22,8 +22,9 @@ connector's front row of shield holes on y = 0, the board edge towards -y, the m
                                      positive lock from 6 ways up), drawing 5013310000-SD rev A sheet 3: terminal pads
                                      0.6 x 1.55 on 1.0 mm, fitting nails 1.2 x 1.8 with their inner edge 0.7 mm from
                                      the outer terminal pad, body 8.0 x 4.2 mm. The drawing's no-pattern area under
-                                     the body is a keep-out for tracks and pour on F.Cu; tented vias are left under
-                                     it [E]. Terminal pads on +y, pin 1 at -x (the drawing turned 180 degrees).
+                                     the body (sheet 3's restricted area: outline 8.0 wide less the nail-pad boxes) is
+                                     an F.Cu rule area, no tracks, vias, pads or pour [E]. Terminal pads on +y,
+                                     pin 1 at -x (the drawing turned 180 degrees).
   Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal
                                      Molex MX150 right-angle unshrouded header, 2 ways, matte tin (75900-0421),
                                      drawing SD-75900-002 rev G: tails on 3.5 mm, holes 1.35 +-0.05 (pads 2.4 mm),
@@ -152,8 +153,20 @@ L += [rect("F.CrtYd", -2.0, -14.3, 5.5, 2.55, 0.05), rect("F.SilkS", -1.87, -2.0
 write("Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal", L)
 
 # ---- Molex Pico-Clasp 501331-0607 (5013310000-SD rev A, sheet 3), drawing turned 180 degrees: pads on +y
-def keepout_tracks(x0, y0, x1, y1):
-    return keepout(x0, y0, x1, y1).replace("(vias not_allowed)", "(vias allowed)")
+def rule_area(pts):
+    """F.Cu rule area: no tracks, vias, pads or pour inside the outline pts."""
+    xy = " ".join(f"(xy {x} {y})" for x, y in pts)
+    return (f'	(zone (net 0) (net_name "") (layers "F.Cu") (uuid "{U()}") (hatch edge 0.5) (connect_pads (clearance 0))'
+            f' (min_thickness 0.25) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed)'
+            f' (pads not_allowed) (copperpour not_allowed) (footprints allowed)) (placement (enabled no) (sheetname ""))'
+            f' (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts {xy})))')
+
+
+# sheet 3's restricted area ("layout or solder paste restricted area, no PCB components allowed"): the part outline
+# (A = 8.0 wide, from the nails' outer ends to the terminal pads' inner ends) less the two nail-pad boxes; the terminal
+# pads stand outside it [E, until the gold-plated part's drawing confirms it]
+PICO_RA = [(-4.0, 0.95), (4.0, 0.95), (4.0, 0.335), (3.0, 0.335), (3.0, -1.665), (-3.0, -1.665), (-3.0, 0.335),
+           (-4.0, 0.335)]
 
 
 L = head("Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical",
@@ -164,7 +177,19 @@ for n in range(1, 7):
     L.append(smd(str(n), x - 0.3, 1.765 - 0.775, x + 0.3, 1.765 + 0.775))
 for sx in (-1, 1):
     L.append(smd("MP", sx * 3.8 - 0.6, -0.765 - 0.9, sx * 3.8 + 0.6, -0.765 + 0.9))
-L += [keepout_tracks(-4.4, -1.66, 4.4, 1.66),
+L += [rule_area(PICO_RA),
       rect("F.Fab", -4.0, -1.66, 4.0, 1.66), rect("F.Fab", -2.25, -2.93, 2.25, -1.66),
       rect("F.CrtYd", -4.65, -3.2, 4.65, 2.8, 0.05)]
 write("Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical", L)
+
+# ---- Hirose U.FL-R-SMT-1: the stock footprint opens the mask between the centre pad and the ground pads (Hirose's
+# layout), which KiCad flags as a bridge between nets; the project copy carries the footprint's permission for it
+import sys                                                         # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from toolpaths import stock_footprints                             # noqa: E402
+UFL = "U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+t = open(os.path.join(stock_footprints(), "Connector_Coaxial.pretty", UFL + ".kicad_mod"), encoding="utf-8").read()
+assert t.count("(attr smd)") == 1
+open(os.path.join(LIB, UFL + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(
+    t.replace("\r", "").replace("(attr smd)", "(attr smd allow_soldermask_bridges)"))
+print("written", UFL)

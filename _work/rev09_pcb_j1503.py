@@ -6,7 +6,7 @@ y = 114.6), so the header's centre is x = 194.75: the nails' copper spans 190.35
 LINK_RX_D1_N's track on the top (x = 189.65) and 0.65 mm clear of H2's pad.
 
   1. The SH and the copper of CAN_L, CAN_H, GPS_PPS_IN and GPS_3V3 round it go; those four nets are routed again
-     afterwards (mini_route.py) around the footprint's keep-out under the body.
+     afterwards around the footprint's keep-out under the body.
   2. Pins 1 and 4 (ground) join the ground vias of the old escapes; the nails sit on the old nails' ground copper.
   3. J9_CAN_TX10's top track reached its via under the body: that via and its In5 diagonal go, and the net is
      routed again with the other four.

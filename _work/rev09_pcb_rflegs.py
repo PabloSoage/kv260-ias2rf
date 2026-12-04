@@ -77,6 +77,21 @@ def fence(pts):
     return out
 
 
+def clear_drills(t):
+    """Plated pad holes and vias already on the board: (x, y, drill radius, minimum wall to a new via)."""
+    from rev09_pcb_drills import pth, H2H_PTH, H2H_VIA
+    out = [h + (H2H_PTH,) for h in pth(t)]
+    for m in re.finditer(r'\n\t\(via\n(.*?)\n\t\)', t, re.S):
+        at = re.search(r'\(at ([-\d.]+) ([-\d.]+)\)', m[1])
+        out.append((float(at[1]), float(at[2]), float(re.search(r'\(drill ([\d.]+)', m[1])[1]) / 2, H2H_VIA))
+    return out
+
+
+def drill_ok(v, holes, r=0.1):
+    """A new 0.2 mm via at v keeps the fab's drill-to-drill wall to every hole."""
+    return all(math.dist(v, h[:2]) - r - h[2] >= h[3] for h in holes)
+
+
 def dseg(p, a, b):
     L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
     u = 0 if L2 == 0 else max(0, min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2))
@@ -118,8 +133,11 @@ def main(src, dst):
     # drop fence vias that land on another leg or too near any leg's centre line
     allsegs = [(a, b) for pts in LEGS.values() for a, b in zip(pts, pts[1:])] + list(LINKS.values())
     keep = []
+    holes = clear_drills(t)
     for v in vias:
         if min(dseg(v, a, b) for a, b in allsegs) < FENCE - 0.01:
+            continue
+        if not drill_ok(v, holes):
             continue
         if any(math.dist(v, k) < 0.75 for k in keep):
             continue

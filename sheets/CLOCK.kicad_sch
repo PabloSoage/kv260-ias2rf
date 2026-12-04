@@ -8027,7 +8027,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+		(property "Footprint" "kv260-ias2rf:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 			(at 280.67 152.4 0)
 			(hide yes)
 			(effects
@@ -8790,7 +8790,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+		(property "Footprint" "kv260-ias2rf:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 			(at 30.48 76.20 0)
 			(hide yes)
 			(effects

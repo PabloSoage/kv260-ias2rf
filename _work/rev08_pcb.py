@@ -68,6 +68,15 @@ def map_blocks(t, opener, fn):
     return "".join(out)
 
 
+def zone_to_board(z, x, y, a):
+    """A footprint zone's outline from footprint coordinates (already mirrored for the bottom) to the board's."""
+    r = math.radians(a)
+    c, s = math.cos(r), math.sin(r)
+    return re.sub(r'\(xy ([-\d.]+) ([-\d.]+)\)',
+                  lambda m: (f'(xy {round(x + float(m[1]) * c + float(m[2]) * s, 4):g} '
+                             f'{round(y - float(m[1]) * s + float(m[2]) * c, 4):g})'), z)
+
+
 def footprints(t):
     out = []
     for m in re.finditer(r'\n\t\(footprint "', t):
@@ -183,6 +192,8 @@ def place(text, lib_id, ref, comp, nets, x, y, a, bottom):
             t = re.sub(r'\(' + k + r' ([-\d.]+) ([-\d.]+)\)', lambda m: f'({k} {m.group(1)} {-float(m.group(2)):g})', t)
         t = re.sub(r'"F\.(Cu|SilkS|Fab|CrtYd|Mask|Paste|Adhes)"', r'"B.\1"', t)
         t = re.sub(r'(\(effects\s*\(font(?:[^()]|\([^()]*\))*\))', r'\1\n\t\t\t(justify mirror)', t)
+    # a footprint's zones (keep-outs) are stored on the board in board coordinates, not the footprint's
+    t = map_blocks(t, r'\(zone\b', lambda z: zone_to_board(z, x, y, a))
     lines = t.rstrip().split("\n")
     return "\t" + "\n\t".join(lines) + "\n"
 

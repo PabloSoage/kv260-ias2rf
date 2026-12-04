@@ -23,7 +23,7 @@ from add_esd import label                                          # noqa: E402
 from rev06_eth import highest, sym_block                           # noqa: E402
 from rev09_t1 import drop_at                                       # noqa: E402
 
-UFL = "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+UFL = "kv260-ias2rf:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 
 
 def main():

@@ -29,7 +29,7 @@ import rev08_pcb as P                                    # noqa: E402
 
 QUAD = "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 SINGLE = "kv260-ias2rf:HFM_Rosenberger_AMS24A_Single_RA"
-UFL = "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+UFL = "kv260-ias2rf:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 Y_FRONT = 211.75
 QUADS = {"J901": 114.4, "J902": 143.8, "J903": 187.4}
 # block: (box x0, y0, x1, y1), dx
@@ -116,7 +116,6 @@ def main(src, dst):
         blocks.append(P.place(P.lib_text(QUAD), QUAD, ref, comps[ref], pins[ref], xc, Y_FRONT, 180, False))
     for ref, (lib, x, y, a) in NEW.items():
         blocks.append(P.place(P.lib_text(lib), lib, ref, comps[ref], pins[ref], x, y, a, False))
-    blocks = [b.replace("(attr smd)", "(attr smd allow_soldermask_bridges)") if "U.FL" in b else b for b in blocks]
     t = clear_quads(t)
     k = t.rstrip().rfind(")")
     t = t[:k].rstrip("\n") + "\n" + "".join(blocks) + ")\n"
