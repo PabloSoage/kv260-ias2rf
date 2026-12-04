@@ -15,8 +15,10 @@ the peg no more than 10.16 mm from the board edge, or the receptacle meets the b
 
 The receptacle overhangs x 86.4 to 94.1 at y 188.0 to 196.2, so nothing tall may stand there:
   * J1002 (fan, JST PH vertical) goes east of J1004, turned 90 degrees, pin 1 at (106.6, 191.2): clear of J1103
-    (x 115.8 on) and 0.76 mm from IF_TX_A's diagonal; C1096 and C1097 below it at y 195.4, their ground on
-    vias to the inner planes; its ground stays board GND (pin 2 through the inner planes).
+    (x 115.8 on), its pins 4.6 mm from IF_TX_A's diagonal (the DAC output), its ground board GND (pin 2 through
+    the inner planes). C1097 and C1096 stand in a column below it at x 105.0, their FAN_5V pads on the side
+    away from the diagonal and their ground on vias to the inner planes: FAN_5V copper (the fan's commutation noise) keeps at least 1.5 mm from IF_TX_A, and
+    FAN_5V is routed with a temporary keep-out band 1.6 mm each side of that diagonal (keepband.py).
   * C1092 (fan bulk) out of the housing's courtyard, turned, at (91.5, 198.2).
   * FID5 (bottom fiducial) away from the peg hole, to (101.0, 197.5).
   * -3V3's track at x 98.4 ran through the peg hole: it goes, and is routed again; so is FAN_5V, all of it.
@@ -32,14 +34,14 @@ from rev09_pcb_vdd1p0 import seg, via                    # noqa: E402
 LIB = "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal"
 J1004 = (102.8, 193.6, 90)
 MOVE = {"J1002": ((92.5, 192.5, None), (106.6, 191.2, 90)),
-        "C1096": ((92.6, 189.6, None), (105.4, 195.4, None)),
-        "C1097": ((94.6, 189.6, None), (107.4, 195.4, None)),
+        "C1096": ((92.6, 189.6, None), (105.0, 196.5, 270)),
+        "C1097": ((94.6, 189.6, None), (105.0, 194.6, 90)),
         "C1092": ((93.3, 197.0, None), (91.5, 198.2, 90)),
         "FID5": ((100.0, 190.0, None), (101.0, 197.5, None))}
 GND_GONE = [((92.85, 189.89), (92.85, 190.04)), ((94.85, 189.34), (94.85, 189.29)), ((93.80, 196.32), (93.80, 196.28))]
 GND_VIAS_GONE = [(92.85, 190.04), (94.85, 189.29), (93.80, 196.28)]
 M3V3_BOX = (98.2, 185.3, 98.5, 200.7)                     # the x 98.4 / 98.3 run of -3V3
-GND_NEW = [((105.88, 195.4), (105.88, 194.5)), ((107.88, 195.4), (107.88, 194.5)), ((91.5, 197.25), (91.5, 196.35))]
+GND_NEW = [((105.0, 194.12), (104.2, 194.12)), ((105.0, 196.98), (105.0, 197.75)), ((91.5, 197.25), (91.5, 196.35))]
 
 
 def at(x, y, a):

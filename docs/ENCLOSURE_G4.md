@@ -101,15 +101,46 @@ flanges:
 | Back | GPS and vehicle CAN (`J1503`) | A sealed 6-way flange receptacle (DT04-6P-L012 class) `[E]`. Inside, the Gecko lead is tied down at the KV260 / adapter corner screw (−5, −5), 8.3 mm from the header (the rule is within 20 mm) |
 | East | Vent | Membrane vent M12 x 1.5, sideways so water does not pool on it (Gore PolyVent class, e.g. PMF100320 black `[V]`) |
 
-**Signals for the ADAR link.** `J1103` has 40 pins: 35 signals and 5 grounds. The gateware
-(`fpga/artix/adar_ctrl.v`) drives `TR`, `TX_LOAD` and `RX_LOAD` to all eight ADAR1000 together; only the
-chip selects are per chip. So 14 signals cross the wall:
+**Signals for the ADAR link.** `J1103` has 40 pins: 35 signals and 5 grounds. Each ADAR1000 has its own
+`CS`, `TR`, `TX_LOAD` and `RX_LOAD` on the board (32 per-chip lines), plus `SCLK`, `SDIO` and `SDO`. The
+gateware (`fpga/artix/adar_ctrl.v`) drives `TR`, `TX_LOAD` and `RX_LOAD` to all eight together (the usual
+ADAR1000 broadcast load); only the chip selects differ. So 14 signals cross the wall:
 
 - 8 `CS`;
 - `SCLK`, `SDIO`, `SDO`;
 - `TX_LOAD`, `RX_LOAD`, `TR`.
 
-With 3 grounds that makes 17 pins: an M12 17-pin. Inside, a 40-way ribbon goes from `J1103` to the receptacle, using one copy of each shared line. In the radome, a small distribution board or the harness fans the shared lines out to the eight boards. If a future gateware drives the loads per chip, the count rises to 35 and the link needs a 37-way circular connector (D38999 shell 15-35 class) instead. Check the cable length against the SPI clock `[E]`.
+With 3 grounds that makes 17 pins, an M12 17-pin.
+
+**This is a hardware limit:** the harness ties the load and T/R lines together outside the board. Per-chip
+`TR` or `LOAD` needs the 35-way link (37-way circular, D38999 shell 15-35 class) and a new harness. The
+gateware notes say the same.
+
+**The internal ribbon** (40-way from `J1103` to the M12 receptacle):
+
+| `J1103` pins | Signal | Goes to |
+|---|---|---|
+| 1, 5, 9, 13, 17, 21, 25, 29 | `ADAR1_CS` to `ADAR8_CS` | the M12, one pin each |
+| 33, 35, 37 | `SCLK`, `SDIO`, `SDO` | the M12 |
+| 2, 3, 4 | `ADAR1_TX_LOAD`, `ADAR1_RX_LOAD`, `ADAR1_TR` | the M12, as the shared lines |
+| 34, 36, 38 | GND | the M12's three grounds |
+| 39, 40 | GND | the cable shield, at the receptacle's housing |
+| 6 to 8, 10 to 12, 14 to 16, 18 to 20, 22 to 24, 26 to 28, 30 to 32 | `ADAR2` to `ADAR8` `TX_LOAD`, `RX_LOAD`, `TR` | not connected (FPGA outputs, left open) |
+
+In the radome, a small distribution board fans the shared lines out to the eight ADAR boards.
+
+**SPI over the cable.** Notes for the radome design:
+
+- **Pairing:** `SCLK`, `SDIO` and `SDO` each run twisted with one of the three grounds. The slow lines (`CS`, the loads, `TR`) run under the overall shield, which is bonded to the housing at the M12.
+- **Clock and cable length:** the SPI runs at 15.625 MHz today (`CLK_DIV` 4). A read of `SDO` sees the cable's round trip.
+  - Up to 1 m, keep it.
+  - Beyond 1 m, `CLK_DIV` 8 (7.8 MHz) `[E]`; set the limit from a bench measurement.
+- **Edges:** the lines leave the FPGA with no series resistor (`U1101` straight to `J1103`). If the edges ring on the cable, set `SLEW SLOW` and a lower `DRIVE` for these outputs in `xc7a50t.xdc`, or fit series resistors on the radome's receiving board.
+
+**Radome supply.** `J1103` carries no supply. Feed the ADAR boards from the PSU board with their own sealed lead
+to the radome, not through this housing: the 12 V entry here (`J1001`, `L1004`) is sized for the adapter and the
+KV260, and a pass-through would gain nothing. If the vehicle installation ever needs it through G4, a second
+gland (M16) and a 2-way sealed plug take it, on the back wall west of the M12 `[E]`.
 
 **Rear harness space.** It runs from the KV260's rear I/O face at Y 111.5 to the wall at Y 140 `[E]`. It holds:
 
@@ -172,7 +203,7 @@ overlaps a board:
   - the MX150 sealed receptacle's length;
   - the feed-throughs' (USB, DP), the M12's and the DT's cut-outs and inner bodies;
   - the gland's and the vent's counter nuts.
-- **The radome housing for the ADAR boards**, and its distribution of the shared lines: with the AERIS-10 hardware.
+- **The radome housing for the ADAR boards:** its distribution board for the shared lines, its supply lead from the PSU board, and the SPI clock for the cable length. With the AERIS-10 hardware.
 
 ## 7. Rebuilding
 
