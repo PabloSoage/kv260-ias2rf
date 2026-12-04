@@ -168,6 +168,7 @@ py _work/check_sheet.py control
 ## 7. Gigabit Ethernet, an assembly option (13 November 2026)
 
 > **Rev05.** On Rev06 Ethernet has its own FPGA pins and IAS1 keeps all its lanes: section 8.
+> **Rev09.** The RTL8211FSI and the RJ45 gave way to an automotive 1000BASE-T1 PHY on the same pins: section 10.
 
 *Added by `_work/add_ethernet.py`, a text edit of this sheet like the ESD arrays (`_work/add_esd.py`).
 `control_spec.py` and `check_sheet.py` do not know these parts: no FPGA ball changed.*
@@ -258,6 +259,8 @@ the ceiling of these HR-bank pins (IAS_LINK_SPEC §7), so there is no margin in 
 
 *`_work/rev06_eth.py` and `_work/rev06_vcm.py` (text edits of this sheet), branch `rev06`.*
 
+> **Rev09.** The pins and the SGMII side below stay; the PHY, its supplies and the jack changed: section 10.
+
 **Why.** In Rev05 the PHY borrowed two IAS1 pairs, so Ethernet and the full link excluded each other. The owner
 wanted both: IAS1 with its two uplink lanes and its downlink, and Ethernet on top, so that either path works
 alone and both together carry about 3 Gb/s (fpga/eth/REDUNDANCY.md, mode 6). C1218–C1221 become in-line AC
@@ -343,3 +346,53 @@ The CONTROL sheet itself kept its parts; Rev08 added two sheets that hang off it
 | The VHF/UHF front end's IF | `IF_VU` into `SW2`'s second throw ([ROUTING_SPEC](ROUTING_SPEC.md) §1.2) | `SW_CTRL1` now selects between AERIS's IF and the front end |
 
 Every connector, LED and chip of the board, with its use: [BOARD_MANUAL](BOARD_MANUAL.md).
+
+---
+
+## 10. Rev09: automotive Ethernet, 1000BASE-T1 (4 December 2026)
+
+*`_work/rev09_t1.py` and `_work/rev09_vdd1p0.py` (text edits of this sheet); the layout in `_work/rev09_pcb_eth.py`
+and `_work/rev09_pcb_vdd1p0.py`.*
+
+**Why.** Rev09 is built for the vehicle: the gigabit copper port (RJ45 with magnetics, 0 to 70 °C) becomes
+1000BASE-T1, one unshielded or shielded twisted pair with an automotive sealed connector, and an AEC-Q100 PHY.
+The FPGA side does not change: the same balls, AC capacitors and receiver bias (section 8), so the gateware's
+SGMII core stays.
+
+| Part | What | Source |
+|---|---|---|
+| **U1201** DP83TG720S-Q1 | 1000BASE-T1 PHY, SGMII to the FPGA, AEC-Q100 grade 1 | TI SNLS604G |
+| **J1201** H-MTD E6S24A-40MT5 | Rosenberger H-MTD right-angle waterproof jack, two contacts and the shield, on the tab off the east edge | Rosenberger drawing |
+| L1201 DLW32MH101XT2L | Common-mode choke on the MDI pair (Murata, automotive) | SNLS604G Figure 8-1, Table 8-1 |
+| C1226, C1227 | 100 nF DC blocking on the MDI pair | Table 8-1 |
+| R1203, R1204, C1228, R1205 | 1 kΩ 1 % (1206) from each line to the common-mode node; 4.7 nF and 100 kΩ from it to ground | Table 8-1, TI's simplified schematic |
+| R1218, C1223 | The jack's shield to ground: 1 MΩ and 1 nF 2 kV, as before | |
+| Y1201 | 25 MHz crystal, kept (the PHY asks for ±100 ppm and ESR 100 Ω or less) | section 7 |
+| FB1201, FB1203 | Beads from +3V3_D to VDDA3P3 and to VDDIO | Table 8-2 |
+| **U1202** TPS628501-Q1 | The PHY's own 1.0 V core buck (VDD1P0) from +3V3_D, AEC-Q100 grade 1 | TI SLUSDM0N |
+| R1206, R1207 | 21.5 kΩ / 30.1 kΩ 1 %: 0.6 V × (1 + 21.5 / 30.1) = 1.029 V | |
+| L1202 | 0.47 µH (Murata DFE201612PD-R47M) [E: automotive grade to confirm] | SLUSDM0N Table 9-1 |
+| C1229 to C1232 | 2 × 10 µF in, 2 × 10 µF out | SLUSDM0N Tables 7-1 and 8-1 |
+
+**Straps.** SGMII is the default MAC mode (MAC[2:0] = 000, the internal pull-downs). LED_1 open makes the PHY
+autonomous: it links up without a register write. LED_0 open makes it the link's **slave**; fit `R1202` (2.49 kΩ to
+VDDIO, not fitted as built) to make it the master. The partner on the other end of the pair must take the other
+role. PHY address **0** (STRP_1 and RX_CTRL open).
+
+**Supplies.** VDDIO is 3.3 V now (it was the PHY's own 2.5 V in Rev06). MDIO's pull-up R1213 (2.2 kΩ) goes to it
+and bank 14 (M15) reads it at 3.3 V. ETH_RSTN from K13 is a 3.3 V push-pull output with R1214 10 kΩ. ETH_MDC from
+bank 34 (P1, LVCMOS25) clears the PHY's 2.0 V input high level. VDD1P0 must stay within 0.95 to 1.1 V at up to
+260 mA. Fed from +1V0 over 56 mm, its worst case fell to about 0.91 V, so U1202 makes it next to the PHY: forced
+PWM at 2.25 MHz, 1.010 to 1.048 V with every tolerance at its limit. The PHY has no supply sequencing constraint,
+so the buck starts with +3V3_D.
+
+**Gateware.** The SGMII core stays. Management now matters:
+- the PHY answers at MDIO address 0;
+- the gateware writes the start-up register settings TI gives for the DP83TG720S-Q1 before relying on the link
+  [E: the list to take from TI's current application note when the gateware is written];
+- the link state, the signal quality index and the cable diagnostics are read from the PHY's registers (there
+  is no link LED on the jack).
+MDIO stays open-drain from the FPGA, with R1213 as the pull-up. ETH_RSTN is driven push-pull.
+
+**Still to measure (Rev09 simulation set).** The MDI pair as routed: insertion and return loss against the
+1000BASE-T1 limits, and mode conversion through L1201 and the jack. The SGMII legs keep their section 8 figures.

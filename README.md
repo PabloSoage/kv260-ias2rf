@@ -89,47 +89,40 @@ Every connector, LED, switch and chip, numbered as in the drawing; the bottom si
 | 1 | `J101` | bottom | BM20B(0.8)-34DP | IAS1 to the KV260 (its `J8`), underneath: five LVDS pairs at up to 1 Gb/s each (three data lanes, two clocks), the housekeeping I2C (temperature sensor, ID EEPROM) and the FPGA's interrupt. The board's only data link to the Kria |
 | 2 | `J102` | bottom | BM20B(0.8)-34DP | IAS0 to the KV260 (its `J7`), underneath. Every pin is passed through to `J103`; the board uses none |
 | 3 | `J103` | top | BM20B(0.8)-34DS-0.4V(51) | IAS0 pass-through receptacle on the tongue's top face, pin for pin with `J102`: an IAS camera module plugs in here as it would on the carrier |
-| 4 | `J401` | top | CLK_REF_IN | Reference clock input (SMA) to the ADCLK948, 0.4-3.4 V p-p differential range, 50 ohm on chip. Leave open to run from the on-board Si549 |
-| 5 | `J402` | top | CLK_OUT | Clock output (SMA), ADCLK948 Q3, LVPECL: to share the master clock with an instrument |
-| 6 | `J911` | top | SDR_RX_A | SDR receive A (SMA): through SW1's default throw to the AD9253 channel A. Full scale about -2.4 dBm; DC-blocked |
-| 7 | `J912` | top | AERIS_IF_A | Radar IF into the 14-bit AD9253 (SMA), through SW1's second throw |
-| 8 | `J921` | top | AERIS_IF | Radar IF from AERIS-10 (SMA): through SW2's default throw to the AD9484 (400 or 500 MSPS with the master clock). Full scale about -17.6 dBm |
-| 9 | `J922` | top | SDR_RX_WB | Wideband SDR receive (SMA), SW2's second throw. Not connected as built: `C926` is not fitted and the VHF/UHF front end takes the throw (`C927`); swap the two 0402s to use this port |
-| 10 | `J931` | top | SDR_TX_A | SDR transmit A (SMA): AD9767 DAC1 through SW3's default throw, 10 mA full scale |
-| 11 | `J932` | top | AERIS_TX_A | Radar chirp from the 14-bit AD9767 DAC1 (SMA), SW3's second throw |
-| 12 | `J941` | top | AERIS_TX | Radar chirp to AERIS-10 (SMA): the AD9708 through SW4's default throw, 20 mA full scale into a 2:1 balun |
-| 13 | `J942` | top | SDR_TX_WB | Wideband SDR transmit from the AD9708 (SMA), SW4's second throw |
-| 14 | `J951` | top | SDR_RX_C | HF receive (SMA), no switch: a 30 MHz 7th-order elliptic low-pass, then the AD9253 channel B. Full scale about -3.0 dBm. The default HF input |
-| 15 | `J952` | top | SDR_TX_C | HF transmit (SMA), no switch: AD9767 DAC2. The default HF output |
-| 16 | `J961` | top | VU_ANT | VHF/UHF antenna (SMA, back wall): the Rev08 front end, direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered: the converter's 300 MHz high-pass, AUDIT_Rev08 R1), into the AD9484 through SW2. Bias tee for an active antenna (off at power-up, 5 V or 3.3 V by `JP1301`, 125 mA limit; prefer 3.3 V where the antenna accepts it). Full scale -52 dBm at maximum gain, up to about +2 dBm with the attenuator and the LNA bypassed. No limiter: keep it away from a transmitter on the same vehicle (+25 dBm destroys the LNA) |
-| 17 | `J1001` | top | 12V IN | 12 V input, barrel jack (CUI PJ-102AH, 5 A). Single power entry for both boards (`L1004` on both lines): feeds the adapter (11.7 W typical, 13.4 W / 1.12 A worst; `F1001` 2 A PTC, 18.3 V OVP) and the KV260 via `U1010`/`J1004` (3.0 A / 3.19 A max limit; 1.89 A typical, 4.12 A rated, 4.31 A worst combined). See POWER_SPEC section 1.4 and section 6 |
-| 18 | `J1002` | top | FAN 5V | Enclosure fan, JST PH 2-pin: pin 1 +5 V (0.5 A PTC `F1002`), pin 2 GND |
-| 19 | `J1004` | top | B2PS-VH | 12 V output to the KV260's `J12` (JST VH 2-pin right-angle, 10 A: pin 1 `+12V_KV`, pin 2 `GND`): protected by `U1010` (8.0 V UVLO, 14.4 V OVP, 3.0 A limit via `R1043` 6.04 kohm, -60 V reverse); see section 6 |
-| 20 | `J1101` | top | JTAG 2x7 2mm | Xilinx JTAG for the XC7A50T and its flash (Platform Cable or any 2 mm 14-pin JTAG adapter) |
-| 21 | `J1102` | top | Pmod | Pmod from the KV260's `J2` (cable): SPI to the FPGA's register file, beam strobe, PPS and the debug UART. Pin by pin below |
-| 22 | `J1103` | top | AERIS ADAR | AERIS-10 beam-steering ribbon (2x20 IDC): the ADAR1000 SPI and its control lines |
-| 23 | `J1201` | top | HR911130C | Gigabit Ethernet (RJ45, magnetics and LEDs inside), from the RTL8211FS over SGMII to the FPGA: the board standalone |
-| 24 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off |
-| 25 | `J1502` | top | FPC-1.0FX-15PWCR-H20 | GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1) |
-| 26 | `J1503` | top | BM06B-SRSS-TB | GPS receiver and vehicle CAN, JST-SH 6-pin, vertical, the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
+| 4 | `J401` | top | U.FL | Reference clock input on the bench: internal U.FL (Hirose U.FL-R-SMT-1) to the ADCLK948 through `R415` (0 ohm, fitted), 0.4-3.4 V p-p differential range, 50 ohm on chip. Leave open to run from the on-board Si549. For a reference from outside the enclosure use `J903` port 4 instead: fit `R416`, remove `R415` |
+| 5 | `J402` | top | U.FL | Clock output, internal U.FL: ADCLK948 Q3, LVPECL, to share the master clock with an instrument on the bench |
+| 6 | `J901` | top | HFM AMS24D-40MZ5 | Transmit quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]; the housing's coding letter is chosen at ordering. Every RF port is DC-blocked. Port 1 AERIS_TX_A: radar chirp from the 14-bit AD9767 DAC1, SW3's second throw. Port 2 SDR_TX_A: AD9767 DAC1 through SW3's default throw, 10 mA full scale. Port 3 SDR_TX_WB: wideband SDR transmit from the AD9708, SW4's second throw. Port 4 AERIS_TX: radar chirp to AERIS-10, the AD9708 through SW4's default throw, 20 mA full scale into a 2:1 balun |
+| 7 | `J902` | top | HFM AMS24D-40MZ5 | HF and 14-bit receive quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]; the housing's coding letter is chosen at ordering. Every RF port is DC-blocked. Port 1 SDR_RX_C: HF receive, no switch, a 30 MHz 7th-order elliptic low-pass, then the AD9253 channel B, full scale about -3.0 dBm, the default HF input. Port 2 SDR_TX_C: HF transmit, no switch, AD9767 DAC2, the default HF output. Port 3 AERIS_IF_A: radar IF into the 14-bit AD9253, SW1's second throw. Port 4 SDR_RX_A: SDR receive A, SW1's default throw to the AD9253 channel A, full scale about -2.4 dBm |
+| 8 | `J903` | top | HFM AMS24D-40MZ5 | Radar IF and reference quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]; the housing's coding letter is chosen at ordering. Every RF port is DC-blocked. Port 1 SDR_RX_WB: wideband SDR receive, SW2's second throw; not connected as built (`C926` is not fitted and the VHF/UHF front end takes the throw through `C927`; swap the two 0402s to use this port). Port 2 AERIS_IF: radar IF from AERIS-10 through SW2's default throw to the AD9484 (400 or 500 MSPS with the master clock), full scale about -17.6 dBm. Port 3: spare, terminated in 50 ohm (`R925`). Port 4 CLK_REF_EXT: the reference clock input from outside the enclosure, through `R416` (0 ohm, not fitted as built; see `J401`) |
+| 9 | `J961` | top | HFM AMS24A-40MZ5 | VHF/UHF antenna, Rosenberger HFM (FAKRA Mini) single, right angle, waterproof, on the west edge: the Rev08 front end, direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered: the converter's 300 MHz high-pass, AUDIT_Rev08 R1), into the AD9484 through SW2. Bias tee for an active antenna (off at power-up, 5 V or 3.3 V by `JP1301`, 125 mA limit; prefer 3.3 V where the antenna accepts it). Full scale -52 dBm at maximum gain, up to about +2 dBm with the attenuator and the LNA bypassed. No limiter: keep it away from a transmitter on the same vehicle (+25 dBm destroys the LNA) |
+| 10 | `J1001` | top | 75900-0421 | 12 V input, Molex MX150 right-angle header (75900-0421, 2-way, 3.5 mm): pin 1 +12 V, pin 2 GND. A short 16 AWG harness runs from the enclosure wall's sealed bulkhead connector to it. Single power entry for both boards (`L1004` on both lines): feeds the adapter (11.7 W typical, 13.4 W / 1.12 A worst; `F1001` 2 A PTC, 18.3 V OVP) and the KV260 via `U1010`/`J1004` (3.0 A / 3.19 A max limit; 1.89 A typical, 4.12 A rated, 4.31 A worst combined). See POWER_SPEC section 1.4 and section 6 |
+| 11 | `J1002` | top | FAN 5V | Enclosure fan, JST PH 2-pin vertical, by the west edge north of `H3` (next to `J1004`'s pin end): pin 1 +5 V (0.5 A PTC `F1002`, decoupled at the header by `C1092`, `C1096` and `C1097`), pin 2 GND. The lid fan's lead drops straight onto it: allow about 160 mm of lead along the lid |
+| 12 | `J1004` | top | Micro-Fit 43650-0200 | 12 V output to the KV260's `J12` (Molex Micro-Fit 3.0 2-way right angle with a positive latch, harness to the KV260's barrel: pin 1 `+12V_KV`, pin 2 `GND`): protected by `U1010` (8.0 V UVLO, 14.4 V OVP, 3.0 A limit via `R1043` 6.04 kohm, -60 V reverse); see section 6 |
+| 13 | `J1101` | top | JTAG 2x7 2mm | Xilinx JTAG for the XC7A50T and its flash (Platform Cable or any 2 mm 14-pin JTAG adapter) |
+| 14 | `J1102` | top | Pmod | Pmod from the KV260's `J2` (cable): SPI to the FPGA's register file, beam strobe, PPS and the debug UART. Pin by pin below |
+| 15 | `J1103` | top | AERIS ADAR | AERIS-10 beam-steering ribbon (2x20 IDC): the ADAR1000 SPI and its control lines |
+| 16 | `J1201` | top | H-MTD E6S24A-40MT5 | Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF |
+| 17 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off |
+| 18 | `J1502` | top | FPC-1.0FX-15PWCR-H20 | GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1) |
+| 19 | `J1503` | top | 501331-0607 | GPS receiver and vehicle CAN, Molex Pico-Clasp 6-way 1.0 mm vertical with an inner positive lock (the cable takes the 501330 housing), the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
 
 | No. | LED | Meaning when lit |
 |---|---|---|
-| 30 | `D1501` CFG green | FPGA configured and the clock sequencer finished |
-| 30 | `D1502` CLK yellow | Master clock mode: on 500 MHz, off 400 MHz |
-| 30 | `D1503` LINK green | IAS1 link to the Kria trained |
-| 30 | `D1504` ADCR red | The radar ADC (AD9484) clipped since the last read (sticky) |
-| 30 | `D1505` ADCS red | The SDR ADC (AD9253) clipped since the last read (sticky) |
-| 30 | `D1506` LO green | The RFFC5072 synthesiser is locked |
-| 30 | `D1507` TX red | A DAC is driving an SMA |
-| 30 | `D1508` ERR red | Any sticky error: CRC, FIFO overflow, I2C no-acknowledge, over-temperature |
-| 30 | `D1509` HB blue | Heartbeat: flickers with every line the FPGA prints on the debug UART, once a second |
-| 31 | `D1520` +12V green | +12V present (after the input protection) |
-| 31 | `D1521` +5V0 green | +5V0 present |
-| 31 | `D1522` +3V3_D green | +3V3_D present |
-| 31 | `D1523` +1V8_D green | +1V8_D present (switched from +3V3_D by `Q1520`) |
-| 31 | `D1524` +1V0 green | +1V0 (FPGA core) present (switched from +3V3_D by `Q1521`) |
-| 32 | `D1101` green | DONE: the FPGA has loaded a bitstream |
+| 23 | `D1501` CFG green | FPGA configured and the clock sequencer finished |
+| 23 | `D1502` CLK yellow | Master clock mode: on 500 MHz, off 400 MHz |
+| 23 | `D1503` LINK green | IAS1 link to the Kria trained |
+| 23 | `D1504` ADCR red | The radar ADC (AD9484) clipped since the last read (sticky) |
+| 23 | `D1505` ADCS red | The SDR ADC (AD9253) clipped since the last read (sticky) |
+| 23 | `D1506` LO green | The RFFC5072 synthesiser is locked |
+| 23 | `D1507` TX red | A DAC is driving an RF port |
+| 23 | `D1508` ERR red | Any sticky error: CRC, FIFO overflow, I2C no-acknowledge, over-temperature |
+| 23 | `D1509` HB blue | Heartbeat: flickers with every line the FPGA prints on the debug UART, once a second |
+| 24 | `D1520` +12V green | +12V present (after the input protection) |
+| 24 | `D1521` +5V0 green | +5V0 present |
+| 24 | `D1522` +3V3_D green | +3V3_D present |
+| 24 | `D1523` +1V8_D green | +1V8_D present (switched from +3V3_D by `Q1520`) |
+| 24 | `D1524` +1V0 green | +1V0 (FPGA core) present (switched from +3V3_D by `Q1521`) |
+| 25 | `D1101` green | DONE: the FPGA has loaded a bitstream |
 <!-- board-manual:end -->
 
 ---

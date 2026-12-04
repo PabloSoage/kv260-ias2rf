@@ -34,29 +34,22 @@ CONNECTORS = [
     ("J101", "BM20B(0.8)-34DP", "IAS1 to the KV260 (its `J8`), underneath: five LVDS pairs at up to 1 Gb/s each (three data lanes, two clocks), the housekeeping I2C (temperature sensor, ID EEPROM) and the FPGA's interrupt. The board's only data link to the Kria"),
     ("J102", "BM20B(0.8)-34DP", "IAS0 to the KV260 (its `J7`), underneath. Every pin is passed through to `J103`; the board uses none"),
     ("J103", "BM20B(0.8)-34DS-0.4V(51)", "IAS0 pass-through receptacle on the tongue's top face, pin for pin with `J102`: an IAS camera module plugs in here as it would on the carrier"),
-    ("J401", "CLK_REF_IN", "Reference clock input (SMA) to the ADCLK948, 0.4-3.4 V p-p differential range, 50 ohm on chip. Leave open to run from the on-board Si549"),
-    ("J402", "CLK_OUT", "Clock output (SMA), ADCLK948 Q3, LVPECL: to share the master clock with an instrument"),
-    ("J911", "SDR_RX_A", "SDR receive A (SMA): through SW1's default throw to the AD9253 channel A. Full scale about -2.4 dBm; DC-blocked"),
-    ("J912", "AERIS_IF_A", "Radar IF into the 14-bit AD9253 (SMA), through SW1's second throw"),
-    ("J921", "AERIS_IF", "Radar IF from AERIS-10 (SMA): through SW2's default throw to the 500 MSPS AD9484. Full scale about -17.6 dBm"),
-    ("J922", "SDR_RX_WB", "Wideband SDR receive (SMA), SW2's second throw. Not connected as built: `C926` is not fitted and the VHF/UHF front end takes the throw (`C927`); swap the two 0402s to use this port"),
-    ("J931", "SDR_TX_A", "SDR transmit A (SMA): AD9767 DAC1 through SW3's default throw, 10 mA full scale"),
-    ("J932", "AERIS_TX_A", "Radar chirp from the 14-bit AD9767 DAC1 (SMA), SW3's second throw"),
-    ("J941", "AERIS_TX", "Radar chirp to AERIS-10 (SMA): the AD9708 through SW4's default throw, 20 mA full scale into a 2:1 balun"),
-    ("J942", "SDR_TX_WB", "Wideband SDR transmit from the AD9708 (SMA), SW4's second throw"),
-    ("J951", "SDR_RX_C", "HF receive (SMA), no switch: a 30 MHz 7th-order elliptic low-pass, then the AD9253 channel B. Full scale about -3.0 dBm. The default HF input"),
-    ("J952", "SDR_TX_C", "HF transmit (SMA), no switch: AD9767 DAC2. The default HF output"),
-    ("J961", "VU_ANT", "VHF/UHF antenna (SMA, back wall): the Rev08 front end, direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered: the converter's 300 MHz high-pass, AUDIT_Rev08 R1), into the AD9484 through SW2. Bias tee for an active antenna (off at power-up, 5 V or 3.3 V by `JP1301`, 125 mA limit; prefer 3.3 V where the antenna accepts it). Full scale -52 dBm at maximum gain, up to about +2 dBm with the attenuator and the LNA bypassed. No limiter: keep it away from a transmitter on the same vehicle (+25 dBm destroys the LNA)"),
-    ("J1001", "12V IN", "12 V input, barrel jack (CUI PJ-102AH, 5 A). Single power entry for both boards (`L1004` on both lines): feeds the adapter (11.7 W typical, 13.4 W / 1.12 A worst; `F1001` 2 A PTC, 18.3 V OVP) and the KV260 via `U1010`/`J1004` (3.0 A / 3.19 A max limit; 1.89 A typical, 4.12 A rated, 4.31 A worst combined). See POWER_SPEC section 1.4 and section 6"),
-    ("J1002", "FAN 5V", "Enclosure fan, JST PH 2-pin: pin 1 +5 V (0.5 A PTC `F1002`), pin 2 GND"),
-    ("J1004", "B2PS-VH", "12 V output to the KV260's `J12` (JST VH 2-pin right-angle, 10 A: pin 1 `+12V_KV`, pin 2 `GND`): protected by `U1010` (8.0 V UVLO, 14.4 V OVP, 3.0 A limit via `R1043` 6.04 kohm, -60 V reverse); see section 6"),
+    ("J401", "U.FL", "Reference clock input on the bench: internal U.FL (Hirose U.FL-R-SMT-1) to the ADCLK948 through `R415` (0 ohm, fitted), 0.4-3.4 V p-p differential range, 50 ohm on chip. Leave open to run from the on-board Si549. For a reference from outside the enclosure use `J903` port 4 instead: fit `R416`, remove `R415`"),
+    ("J402", "U.FL", "Clock output, internal U.FL: ADCLK948 Q3, LVPECL, to share the master clock with an instrument on the bench"),
+    ("J901", "HFM AMS24D-40MZ5", "Transmit quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]; the housing's coding letter is chosen at ordering. Every RF port is DC-blocked. Port 1 AERIS_TX_A: radar chirp from the 14-bit AD9767 DAC1, SW3's second throw. Port 2 SDR_TX_A: AD9767 DAC1 through SW3's default throw, 10 mA full scale. Port 3 SDR_TX_WB: wideband SDR transmit from the AD9708, SW4's second throw. Port 4 AERIS_TX: radar chirp to AERIS-10, the AD9708 through SW4's default throw, 20 mA full scale into a 2:1 balun"),
+    ("J902", "HFM AMS24D-40MZ5", "HF and 14-bit receive quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]; the housing's coding letter is chosen at ordering. Every RF port is DC-blocked. Port 1 SDR_RX_C: HF receive, no switch, a 30 MHz 7th-order elliptic low-pass, then the AD9253 channel B, full scale about -3.0 dBm, the default HF input. Port 2 SDR_TX_C: HF transmit, no switch, AD9767 DAC2, the default HF output. Port 3 AERIS_IF_A: radar IF into the 14-bit AD9253, SW1's second throw. Port 4 SDR_RX_A: SDR receive A, SW1's default throw to the AD9253 channel A, full scale about -2.4 dBm"),
+    ("J903", "HFM AMS24D-40MZ5", "Radar IF and reference quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]; the housing's coding letter is chosen at ordering. Every RF port is DC-blocked. Port 1 SDR_RX_WB: wideband SDR receive, SW2's second throw; not connected as built (`C926` is not fitted and the VHF/UHF front end takes the throw through `C927`; swap the two 0402s to use this port). Port 2 AERIS_IF: radar IF from AERIS-10 through SW2's default throw to the AD9484 (400 or 500 MSPS with the master clock), full scale about -17.6 dBm. Port 3: spare, terminated in 50 ohm (`R925`). Port 4 CLK_REF_EXT: the reference clock input from outside the enclosure, through `R416` (0 ohm, not fitted as built; see `J401`)"),
+    ("J961", "HFM AMS24A-40MZ5", "VHF/UHF antenna, Rosenberger HFM (FAKRA Mini) single, right angle, waterproof, on the west edge: the Rev08 front end, direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered: the converter's 300 MHz high-pass, AUDIT_Rev08 R1), into the AD9484 through SW2. Bias tee for an active antenna (off at power-up, 5 V or 3.3 V by `JP1301`, 125 mA limit; prefer 3.3 V where the antenna accepts it). Full scale -52 dBm at maximum gain, up to about +2 dBm with the attenuator and the LNA bypassed. No limiter: keep it away from a transmitter on the same vehicle (+25 dBm destroys the LNA)"),
+    ("J1001", "75900-0421", "12 V input, Molex MX150 right-angle header (75900-0421, 2-way, 3.5 mm): pin 1 +12 V, pin 2 GND. A short 16 AWG harness runs from the enclosure wall's sealed bulkhead connector to it. Single power entry for both boards (`L1004` on both lines): feeds the adapter (11.7 W typical, 13.4 W / 1.12 A worst; `F1001` 2 A PTC, 18.3 V OVP) and the KV260 via `U1010`/`J1004` (3.0 A / 3.19 A max limit; 1.89 A typical, 4.12 A rated, 4.31 A worst combined). See POWER_SPEC section 1.4 and section 6"),
+    ("J1002", "FAN 5V", "Enclosure fan, JST PH 2-pin vertical, by the west edge north of `H3` (next to `J1004`'s pin end): pin 1 +5 V (0.5 A PTC `F1002`, decoupled at the header by `C1092`, `C1096` and `C1097`), pin 2 GND. The lid fan's lead drops straight onto it: allow about 160 mm of lead along the lid"),
+    ("J1004", "Micro-Fit 43650-0200", "12 V output to the KV260's `J12` (Molex Micro-Fit 3.0 2-way right angle with a positive latch, harness to the KV260's barrel: pin 1 `+12V_KV`, pin 2 `GND`): protected by `U1010` (8.0 V UVLO, 14.4 V OVP, 3.0 A limit via `R1043` 6.04 kohm, -60 V reverse); see section 6"),
     ("J1101", "JTAG 2x7 2mm", "Xilinx JTAG for the XC7A50T and its flash (Platform Cable or any 2 mm 14-pin JTAG adapter)"),
     ("J1102", "Pmod", "Pmod from the KV260's `J2` (cable): SPI to the FPGA's register file, beam strobe, PPS and the debug UART. Pin by pin below"),
     ("J1103", "AERIS ADAR", "AERIS-10 beam-steering ribbon (2x20 IDC): the ADAR1000 SPI and its control lines"),
-    ("J1201", "HR911130C", "Gigabit Ethernet (RJ45, magnetics and LEDs inside), from the RTL8211FS over SGMII to the FPGA: the board standalone"),
+    ("J1201", "H-MTD E6S24A-40MT5", "Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF"),
     ("J1501", "TYPE-C-31-E-17", "Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off"),
     ("J1502", "FPC-1.0FX-15PWCR-H20", "GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1)"),
-    ("J1503", "BM06B-SRSS-TB", "GPS receiver and vehicle CAN, JST-SH 6-pin, vertical, the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus)"),
+    ("J1503", "501331-0607", "GPS receiver and vehicle CAN, Molex Pico-Clasp 6-way 1.0 mm vertical with an inner positive lock (the cable takes the 501330 housing), the plug from above: 1 GND, 2 CANL, 3 CANH, 4 GND, 5 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus)"),
 ]
 SWITCHES = [
     ("SW1101", "PROG", "Pulls the FPGA's PROG_B: reloads the bitstream from the flash"),
@@ -70,7 +63,7 @@ LEDS = [
     ("D1504", "ADCR red", "The radar ADC (AD9484) clipped since the last read (sticky)"),
     ("D1505", "ADCS red", "The SDR ADC (AD9253) clipped since the last read (sticky)"),
     ("D1506", "LO green", "The RFFC5072 synthesiser is locked"),
-    ("D1507", "TX red", "A DAC is driving an SMA"),
+    ("D1507", "TX red", "A DAC is driving an RF port"),
     ("D1508", "ERR red", "Any sticky error: CRC, FIFO overflow, I2C no-acknowledge, over-temperature"),
     ("D1509", "HB blue", "Heartbeat: flickers with every line the FPGA prints on the debug UART, once a second"),
     ("D1520", "+12V green", "+12V present (after the input protection)"),
@@ -91,7 +84,8 @@ ICS = [
     ("U1108", "TPD4E05U06DQAR", "CONTROL", "ESD array on the Pmod lines"),
     ("U1109", "TPD4E05U06DQAR", "CONTROL", "ESD array on the Pmod lines"),
     ("U1110", "TPD4E05U06DQAR", "CONTROL", "ESD array on the JTAG lines"),
-    ("U1201", "RTL8211FSI-CG", "CONTROL", "Gigabit Ethernet PHY, SGMII to the FPGA"),
+    ("U1201", "DP83TG720S-Q1", "CONTROL", "Automotive Ethernet PHY, 1000BASE-T1 on `J1201`, SGMII to the FPGA; MDIO address 0, set up by the gateware"),
+    ("U1202", "TPS628501-Q1", "CONTROL", "The PHY's own 1.0 V core buck from +3V3_D (1.029 V, forced PWM at 2.25 MHz)"),
     ("U401", "ADCLK948BCPZ", "CLOCK", "Clock fan-out: the converters' and the FPGA's clocks from the Si549 or `J401`"),
     ("U501", "AD9484BCPZ-500", "ADC_RADAR", "8-bit 500 MSPS ADC: the radar IF, the wideband SDR and the VHF/UHF front end"),
     ("U502", "AD8352ACPZ", "ADC_RADAR", "Differential driver for the AD9484, first stage"),
@@ -179,13 +173,13 @@ TROUBLE = [
     ("ERR on", "Read the error register over the console (`r` command) to see which: CRC, FIFO, I2C or temperature"),
 ]
 USES = [
-    ("Radar with AERIS-10", "Ribbon on `J1103`; chirp `J941` to AERIS's transmit input, AERIS's IF to `J921`; IAS1 on the KV260; 12 V on `J1001`", "Default switch positions. The Kria runs the radar pipeline; R5F core 1 scans the beams"),
-    ("HF SDR", "Antenna or HF front end on `J951`; transmit from `J952`", "No switch in either path; 0-30 MHz, the 30 MHz low-pass on receive"),
+    ("Radar with AERIS-10", "Ribbon on `J1103`; chirp `J901`-4 to AERIS's transmit input, AERIS's IF to `J903`-2; IAS1 on the KV260; 12 V on `J1001`", "Default switch positions. The Kria runs the radar pipeline; R5F core 1 scans the beams"),
+    ("HF SDR", "Antenna or HF front end on `J902`-1; transmit from `J902`-2", "No switch in either path; 0-30 MHz, the 30 MHz low-pass on receive"),
     ("VHF/UHF reception", "Antenna on `J961` (active antenna: set `JP1301`, then the bias on in software)", "SW2 to its second throw (the front end); band and gain from the Kria"),
-    ("SDR on the 14-bit converters", "`J911` receive, `J931` transmit", "Default positions of SW1 and SW3"),
-    ("Wideband SDR", "`J942` transmit; `J922` receive only after swapping `C926`/`C927`", "SW4 to its second throw"),
+    ("SDR on the 14-bit converters", "`J902`-4 receive, `J901`-2 transmit", "Default positions of SW1 and SW3"),
+    ("Wideband SDR", "`J901`-3 transmit; `J903`-1 receive only after swapping `C926`/`C927`", "SW4 to its second throw"),
     ("Camera on the KV260", "IAS camera module on `J103`, as on the carrier's `J7`", "Nothing on this board; the camera talks to the SOM as before"),
-    ("Standalone over Ethernet", "RJ45 `J1201` to a PC; 12 V on `J1001`", "The FPGA streams over UDP without the Kria"),
+    ("Standalone over Ethernet", "1000BASE-T1 on `J1201` to a T1 switch or a media converter; 12 V on `J1001`", "The FPGA streams over UDP without the Kria"),
     ("Debug", "USB-C `J1501` (lid off), 115,200 8N1; JTAG `J1101`", "Boot banner, one status line a second, `r`/`w` register commands"),
     ("GPS time", "GPS receiver on `J1503`; FFC from `J1502` to the KV260's `J9`", "`kria_pps` timestamps the pulse; R5F core 0 disciplines the converters' clock to it"),
 ]
@@ -286,7 +280,7 @@ def draw(parts, edge, side, nums):
     ai.set_xticks([])
     ai.set_yticks([])
     title = ("Top side" if side == "top" else "Bottom side, seen from below (mirrored)")
-    fig.text(0.01, 0.975, f"KV260-IAS2RF Rev08, {title}", fontsize=14, fontweight="bold", color="#102a43")
+    fig.text(0.01, 0.975, f"KV260-IAS2RF Rev09, {title}", fontsize=14, fontweight="bold", color="#102a43")
     fig.text(0.58, 0.27, "Inset (red frame): the VHF/UHF front end, the status LEDs and the tongue", fontsize=9,
              color="#c0392b")
     fig.text(0.58, 0.24, "Numbers: the tables of docs/BOARD_MANUAL.md. Shaded: the parts the tables describe.",
@@ -307,7 +301,7 @@ def md(parts, nums):
     w = L.append
     w("# Board manual")
     w("")
-    w("What every connector, LED, switch and chip on the KV260-IAS2RF Rev08 board is for, so that the board can be "
+    w("What every connector, LED, switch and chip on the KV260-IAS2RF Rev09 board is for, so that the board can be "
       "used without the schematic. The drawings and the tables are generated together from the board file by "
       "`_work/manual/board_manual.py`, which also checks that every connector, LED and IC on the board is listed "
       "and that every listed part is on the board.")
@@ -322,8 +316,10 @@ def md(parts, nums):
     w("")
     w("## 1. Connectors")
     w("")
-    w("The thirteen SMAs are on the front edge (`J401`-`J952`) and the back wall (`J961`). Every RF port is "
-      "DC-blocked except `J961` when its bias tee is on.")
+    w("The RF ports are automotive HFM (FAKRA Mini) plugs: three quads on the south edge (`J901`-`J903`, eleven "
+      "ports and a spare) and a single on the west edge (`J961`). Every RF port is DC-blocked except `J961` when "
+      "its bias tee is on. The bench clock ports `J401`/`J402` are internal U.FLs. A port is written `J902`-4 "
+      "(quad, port) in the tables below.")
     w("")
     w("| No. | Ref | Side | Name | What it is for |")
     w("|---|---|---|---|---|")
@@ -356,7 +352,8 @@ def md(parts, nums):
         w(f"| {nums[ref]} | `{ref}` | {side(ref)} | {val} | {what} |")
     w("")
     w("**Assembly options.** `C926`/`C927` choose what SW2's second throw reaches: as built `C927` is fitted (the "
-      "VHF/UHF front end) and `C926` is not (`J922`). The Ethernet parts (`U1201`, `J1201`, `Y1201`) can be left "
+      "VHF/UHF front end) and `C926` is not (`J903`-1). `R415`/`R416` choose the reference input: `J401` (as "
+      "built) or `J903`-4. The Ethernet parts (`U1201`, `U1202`, `J1201`, `Y1201`) can be left "
       "off the BOM for a board that only runs with the Kria. The master clock mode (400 or 500 MHz) has no jumper: "
       "the FPGA programs the Si549 over I2C.")
     w("")
@@ -365,10 +362,10 @@ def md(parts, nums):
     w("")
     w("| Switch | Default (RF1) | Second throw (RF2) |")
     w("|---|---|---|")
-    w("| SW1 `U901`, AD9253 channel A | `J911` SDR_RX_A | `J912` AERIS_IF_A |")
-    w("| SW2 `U902`, AD9484 | `J921` AERIS_IF | The VHF/UHF front end (`J922` with `C926` fitted) |")
-    w("| SW3 `U903`, AD9767 DAC1 | `J931` SDR_TX_A | `J932` AERIS_TX_A |")
-    w("| SW4 `U904`, AD9708 | `J941` AERIS_TX | `J942` SDR_TX_WB |")
+    w("| SW1 `U901`, AD9253 channel A | `J902`-4 SDR_RX_A | `J902`-3 AERIS_IF_A |")
+    w("| SW2 `U902`, AD9484 | `J903`-2 AERIS_IF | The VHF/UHF front end (`J903`-1 with `C926` fitted) |")
+    w("| SW3 `U903`, AD9767 DAC1 | `J901`-2 SDR_TX_A | `J901`-1 AERIS_TX_A |")
+    w("| SW4 `U904`, AD9708 | `J901`-4 AERIS_TX | `J901`-3 SDR_TX_WB |")
     w("")
     w("## 3. LEDs")
     w("")
@@ -383,8 +380,8 @@ def md(parts, nums):
             w(f"| {nums[name]} | `{ref}` | {side(ref)} | {val} | {what} |")
     w("")
     w("**At power-up**, in order: the five rail LEDs; DONE when the FPGA has loaded its bitstream; CFG when the "
-      "clocks are running; HB flickering once a second; LINK when the Kria has trained IAS1. The RJ45's own two "
-      "LEDs show the Ethernet link and activity.")
+      "clocks are running; HB flickering once a second; LINK when the Kria has trained IAS1. The Ethernet link "
+      "has no LED on the jack: its state is in the PHY's registers, read over the console.")
     w("")
     w("| What you see | What it means, what to check |")
     w("|---|---|")
