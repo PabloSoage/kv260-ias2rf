@@ -103,9 +103,8 @@ RULES = {
     ("22u 25V", "C_1206_3216Metric"): ("P", "CL31X226KAHN3NE", r"^CL31X226KAHN3NE"),   # X6S 25 V, C1002 (+12V)
     ("10u 25V", "C_1206_3216Metric"): ("P", "CL31B106KAHNNNE", r"^CL31B106KAHNNNE"),  # X7R 25 V
     ("220n 25V", "C_0603_1608Metric"): ("C", "220n", "0603", 25, XR),
-    # C1006 to C1009 (+5V0): no X7R/X6S 22u 0805 at 10 V from the makers with curves; still the X5R part until
-    # the 1206 layout change (rev09_g2_parts.py) is decided [open]
-    ("22u 10V", "C_0805_2012Metric"): ("P", "CL21A226MAQNNNE", r"^CL21A226MAQNNNE"),
+    # C1006 to C1009 (+5V0): no X7R/X6S 22u 0805 at 10 V from the makers with curves, so 1206 (rev09_pcb_c100x.py)
+    ("22u 10V", "C_1206_3216Metric"): ("P", "CL31B226KPHNNNE", r"^CL31B226KPHNNNE"),   # X7R 10 V, 68.6 % at 5 V
     ("22u 6.3V", "C_0805_2012Metric"): ("P", "CL21X226MQQNNNE", r"^CL21X226MQQNNNE"),  # X6S 6.3 V, rails <= 3.3 V
     ("10u 10V", "C_0805_2012Metric"): ("P", "CL21B106KOQNNNE", r"^CL21B106KOQNNNE"),  # X7R 16 V, +5V0
     ("10n", "C_0402_1005Metric"): ("C", "10n", "0402", 16, XR),

@@ -52,7 +52,7 @@ CONNECTORS = [
     ("J1503", "G125-MS10605L3P", "GPS receiver and vehicle CAN, Harwin Gecko 2 x 3 1.25 mm vertical, latched, gold, -65 to +150 C (the cable takes the latched female housing G125-2040696L0 with G125-0010005 crimps, tied down within 20 mm of the header), the plug from above; facing pairs 1/4, 2/5, 3/6: 1 CANH, 4 CANL (twisted pair), 2 GND, 5 GND, 3 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus)"),
 ]
 SWITCHES = [
-    ("SW1101", "PROG", "Pulls the FPGA's PROG_B: reloads the bitstream from the flash. The TL3342 is rated -20 to +70 C (E-Switch); a -40 to +85 C part (C&K PTS810) needs another footprint [open]"),
+    ("SW1101", "PROG", "Pulls the FPGA's PROG_B: reloads the bitstream from the flash. The TL3342 is rated -20 to +70 C (E-Switch): bench only, **not fitted in the vehicle build** (field `Vehicle build`); `PROGRAM_B` stays pulled up by `R1124` and driven by `U1103`"),
     ("JP1101", "WC", "Solder jumper, open as built: close it to allow writing the board-ID EEPROM `U1105`"),
     ("JP1301", "BIAS 5V0 | 3V3", "Solder jumper, bias-tee voltage for `J961`: 1-2 (as built) +5 V, 2-3 +3.3 V. The bias itself is off until the gateware turns it on"),
 ]

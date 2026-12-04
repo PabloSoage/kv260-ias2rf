@@ -6,15 +6,16 @@ X5R stops at 85 C. Most former X5R lines keep their value and case and only chan
 names the X7R/X7S/X6S parts). These need the schematic:
 
   * C1006 to C1009 (+5V0 output, 22u 10 V): no X7R or X6S 22u 0805 at 10 V is made by the makers whose DC-bias
-    curves we read, so they go to 1206 (CL31B226KPHNNNE, X7R 10 V; 68.6 % left at 5 V). With the 10u parts
+    curves we read, so they go to 1206 (CL31B226KPHNNNE, X7R 10 V; 68.6 % left at 5 V); the layout is
+    rev09_pcb_c100x.py. With the 10u parts
     now X7R, +5V0 has 81 uF effective at 5 V (63 before; SNVSAN3F asks 52).
   * the other 22u 10 V (C1013, C1014, C1023, C1024, C1033, C1034, C1043, C1053, C1063: rails of 3.3 V and
     below) become 22u 6.3 V, 0805 X6S (CL21X226MQQNNNE).
   * C1001 (+12V input bulk, 47u 25 V 1210): no 47u 25 V part of X7R/X7S/X6S exists. It becomes 22u 25 V
     X7R (CL32B226KAJNNNE, 1210) and C1002 beside it goes from 10u to 22u 25 V X6S (CL31X226KAHN3NE, 1206):
     16.5 uF effective at 12 V for the pair.
-  * SW1101 (PROG): the TL3342 is rated -20 to +70 C (E-Switch); the C&K PTS810 (-40 to +85 C) has another
-    footprint.
+  * SW1101 (PROG): the TL3342 is rated -20 to +70 C (E-Switch): not fitted in the vehicle build, like U1502;
+    PROGRAM_B stays pulled up through R1124 and driven by U1103.
   * U1502 (CH340X, -20 to +70 C, WCH data sheet 6.1): fitted for the bench, not fitted in the vehicle build;
     a "Vehicle build" field says so.
 
@@ -24,10 +25,11 @@ import os, re, uuid
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, "sheets")
 
-FOOT = {}             # C1006 to C1009 to 1206 and SW1101 to the PTS810: a layout change, decided apart
+FOOT = {r: "Capacitor_SMD:C_1206_3216Metric" for r in ("C1006", "C1007", "C1008", "C1009")}   # board: rev09_pcb_c100x.py
 VALUE = {**{r: "22u 6.3V" for r in ("C1013", "C1014", "C1023", "C1024", "C1033", "C1034", "C1043", "C1053", "C1063")},
          "C1001": "22u 25V", "C1002": "22u 25V"}
-FIELD = {"U1502": ("Vehicle build", "DNP: bench console only (CH340X rated -20 to +70 C)")}
+FIELD = {"U1502": ("Vehicle build", "DNP: bench console only (CH340X rated -20 to +70 C)"),
+         "SW1101": ("Vehicle build", "DNP: bench button only (TL3342 rated -20 to +70 C); PROGRAM_B stays pulled up by R1124")}
 
 
 def symbol_span(t, ref):

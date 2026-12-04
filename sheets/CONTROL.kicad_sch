@@ -28097,6 +28097,15 @@
 				)
 			)
 		)
+		(property "Vehicle build" "DNP: bench button only (TL3342 rated -20 to +70 C); PROGRAM_B stays pulled up by R1124"
+			(at 232.41 410.21 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2fa9be46-b1a7-5da5-966d-08fea5a672e0")
 		)

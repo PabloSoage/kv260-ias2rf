@@ -65,7 +65,7 @@ A Pmod cable from the KV260's `J2`. 3.3 V signals into the FPGA's bank 15, ESD-p
 
 | No. | Ref | Side | Name | What it does |
 |---|---|---|---|---|
-| 20 | `SW1101` | top | PROG | Pulls the FPGA's PROG_B: reloads the bitstream from the flash. The TL3342 is rated -20 to +70 C (E-Switch); a -40 to +85 C part (C&K PTS810) needs another footprint [open] |
+| 20 | `SW1101` | top | PROG | Pulls the FPGA's PROG_B: reloads the bitstream from the flash. The TL3342 is rated -20 to +70 C (E-Switch): bench only, **not fitted in the vehicle build** (field `Vehicle build`); `PROGRAM_B` stays pulled up by `R1124` and driven by `U1103` |
 | 21 | `JP1101` | top | WC | Solder jumper, open as built: close it to allow writing the board-ID EEPROM `U1105` |
 | 22 | `JP1301` | bottom | BIAS 5V0 | 3V3 | Solder jumper, bias-tee voltage for `J961`: 1-2 (as built) +5 V, 2-3 +3.3 V. The bias itself is off until the gateware turns it on |
 

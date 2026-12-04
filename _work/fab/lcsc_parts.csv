@@ -23,7 +23,7 @@ Comment,Footprint,Qty,LCSC,MPN,Manufacturer,Description,Library,Stock,Searched,N
 22u 25V,C_1210_3225Metric,1,C309062,CL32B226KAJNNNE,Samsung Electro-Mechanics,22uF 25V X7R ±10% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,58665,2026-12-04,
 22u 25V,C_1206_3216Metric,1,C478862,CL31X226KAHN3NE,Samsung Electro-Mechanics,22uF 25V X6S ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,15046,2026-12-04,
 220n 25V,C_0603_1608Metric,2,C21120,CL10B224KA8NNNC,Samsung Electro-Mechanics,220nF 25V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,basic,850335,2026-12-04,
-22u 10V,C_0805_2012Metric,4,C45783,CL21A226MAQNNNE,Samsung Electro-Mechanics,22uF 25V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,basic,4419190,2026-12-04,
+22u 10V,C_1206_3216Metric,4,C87996,CL31B226KPHNNNE,Samsung Electro-Mechanics,10V 22uF X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,71707,2026-12-04,
 10u 10V,C_0805_2012Metric,3,C95841,CL21B106KOQNNNE,Samsung Electro-Mechanics,10uF 16V X7R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,572179,2026-12-04,
 22u 6.3V,C_0805_2012Metric,9,C307562,CL21X226MQQNNNE,Samsung Electro-Mechanics,22uF 6.3V X6S ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,49265,2026-12-04,
 10n,C_0402_1005Metric,15,C15195,CL05B103KB5NNNC,Samsung Electro-Mechanics,10nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,basic,6941088,2026-12-04,
