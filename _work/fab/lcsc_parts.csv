@@ -98,8 +98,10 @@ LFCN-1000+,FILTER-SMD_1206-4P-L3.2-W1.6-L,1,C879868,LFCN-1000+,Mini-Circuits,"-5
 BM20B(0.8)-34DP,J-BM20B(0.8)-34DP,2,C424540,BM20B(0.8)-34DP-0.4V(51),HRS(Hirose),"-35℃~+85℃ 0.4mm 2 300mA 30V 34P Gold Phosphor bronze Surface Mount,Vertical SMD,P=0.4mm Board-to-Board and Backplane Connector ROHS",extended,24700,2026-12-04,
 BM20B(0.8)-34DS-0.4V(51),CONN-SMD_34P-P0.40_BM20B-0.8-34DS-0.4V-51,1,C424541,BM20B(0.8)-34DS-0.4V(51),HRS(Hirose),"-35℃~+85℃ 0.4mm 2 300mA 30V 34P Gold Phosphor bronze Surface Mount,Vertical SMD,P=0.4mm Board-to-Board and Backplane Connector ROHS",extended,15688,2026-12-04,
 U.FL,U.FL_Hirose_U.FL-R-SMT-1_Vertical,2,C88374,U.FL-R-SMT-1(80),HRS(Hirose),-40℃~+90℃ 1 1.25mm 2mm 50Ω 6GHz Board Side IPEX Male Pin SMD Coaxial Connectors (RF) ROHS,extended,408632,2026-12-04,
-HFM AMS24D-40MZ5,HFM_Rosenberger_AMS24D_Quad_RA,3,,,,,,,2026-12-04,no part matching ^AMS24D-40MZ5 for 'AMS24D-40MZ5'
-HFM AMS24A-40MZ5,HFM_Rosenberger_AMS24A_Single_RA,1,,,,,,,2026-12-04,no part matching ^AMS24A-40MZ5 for 'AMS24A-40MZ5'
+HFM AMS24D-40MZ5-F,HFM_Rosenberger_AMS24D_Quad_RA,1,,,,,,,2026-12-04,no part matching ^AMS24D-40MZ5 for 'AMS24D-40MZ5'
+HFM AMS24D-40MZ5-C,HFM_Rosenberger_AMS24D_Quad_RA,1,,,,,,,2026-12-04,no part matching ^AMS24D-40MZ5 for 'AMS24D-40MZ5'
+HFM AMS24D-40MZ5-D,HFM_Rosenberger_AMS24D_Quad_RA,1,,,,,,,2026-12-04,no part matching ^AMS24D-40MZ5 for 'AMS24D-40MZ5'
+HFM AMS24A-40MZ5-E,HFM_Rosenberger_AMS24A_Single_RA,1,,,,,,,2026-12-04,no part matching ^AMS24A-40MZ5 for 'AMS24A-40MZ5'
 75900-0421,Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal,1,C19134017,0759000421,MOLEX,"Push-Pull,P=3.5mm Pin Headers ROHS",extended,0,2026-12-04,
 FAN 5V,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,1,C131337,B2B-PH-K-S(LF)(SN),JST,"-25℃~+85℃ 1 100V 1x2P 2 2A 2P 2mm 4.5mm 5.9mm 6mm Brass K Pin PA66 PH Through Hole Tin UL94V-0 White 插件,P=2mm Wire To Board Connector ROHS",extended,274569,2026-12-04,
 Micro-Fit 43650-0200,Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal,1,C192562,436500200,MOLEX,"-40℃~+105℃ 1 1x2P 2 2P 3mm 5.57mm 600V 8.5A 9.65mm 9.9mm Black Brass Harpoon Contact (Plastic) Micro-Fit(MX 3.0) Right Angle Tin UL94V-0 弯插,P=3mm Wire To Board Connector ROHS",extended,2770,2026-12-04,

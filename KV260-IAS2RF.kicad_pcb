@@ -379583,7 +379583,7 @@
 		(attr through_hole)
 		(property "Reference" "J901" (at 0 -4 0) (layer "F.SilkS")
 			(hide yes) (uuid "0286691b-d9a8-497b-8c4b-f1a7c3f59b01") (effects (font (size 1 1) (thickness 0.15))))
-		(property "Value" "HFM AMS24D-40MZ5" (at 0 12 0) (layer "F.Fab") (uuid "25d45ed7-05a9-4a7e-b647-babb95797285") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Value" "HFM AMS24D-40MZ5-F" (at 0 12 0) (layer "F.Fab") (uuid "25d45ed7-05a9-4a7e-b647-babb95797285") (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -379700,7 +379700,7 @@
 		(attr through_hole)
 		(property "Reference" "J902" (at 0 -4 0) (layer "F.SilkS")
 			(hide yes) (uuid "f95c8a90-22b1-4416-861d-c8be6adb4b79") (effects (font (size 1 1) (thickness 0.15))))
-		(property "Value" "HFM AMS24D-40MZ5" (at 0 12 0) (layer "F.Fab") (uuid "b27b8677-7675-4e82-8644-ff5fcccf539b") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Value" "HFM AMS24D-40MZ5-C" (at 0 12 0) (layer "F.Fab") (uuid "b27b8677-7675-4e82-8644-ff5fcccf539b") (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -379817,7 +379817,7 @@
 		(attr through_hole)
 		(property "Reference" "J903" (at 0 -4 0) (layer "F.SilkS")
 			(hide yes) (uuid "70524fbf-9fe7-448f-871c-0c3b89784970") (effects (font (size 1 1) (thickness 0.15))))
-		(property "Value" "HFM AMS24D-40MZ5" (at 0 12 0) (layer "F.Fab") (uuid "dae288c7-07ad-4a92-a79e-51080ce80051") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Value" "HFM AMS24D-40MZ5-D" (at 0 12 0) (layer "F.Fab") (uuid "dae288c7-07ad-4a92-a79e-51080ce80051") (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -382582,7 +382582,7 @@
 		(attr through_hole)
 		(property "Reference" "J961" (at 0 -4 0) (layer "F.SilkS")
 			(hide yes) (uuid "db363f8a-5770-49b6-a884-dc4e1ff7eabd") (effects (font (size 1 1) (thickness 0.15))))
-		(property "Value" "HFM AMS24A-40MZ5" (at 0 12 0) (layer "F.Fab") (uuid "ac59c103-64c8-4a99-881d-ff8d3138fef8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Value" "HFM AMS24A-40MZ5-E" (at 0 12 0) (layer "F.Fab") (uuid "ac59c103-64c8-4a99-881d-ff8d3138fef8") (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")

@@ -26,7 +26,7 @@ Organised by **stage** (the reasoning behind the order is in
 | ☐ | **SDRplay RSPdx-R2** (1 kHz – 2 GHz, 14-bit, RX only) | HF, AM, airband and weak signals; replaces the HF upconverter | €200 |
 | ☐ | **KrakenSDR** (5 coherent channels, 24 MHz – 1.766 GHz) | **Direction finding, ready to use** | €500 |
 | ☐ | Antenna set: discone, HF whip, 5× VHF/UHF for the Kraken | Coverage and DF | €200 |
-| ☐ | USB GPS (u-blox) + IMU, with a 3.3 V PPS output | Position and heading for triangulation and SLAM; its PPS and 3.3 V supply on `J1503` (vertical JST-SH 6-pin, SHR-06V-S plug: 6 3.3 V, 5 PPS, 4 GND; 3 and 2 are the car's CANH and CANL, 1 GND) | €80 |
+| ☐ | USB GPS (u-blox) + IMU, with a 3.3 V PPS output | Position and heading for triangulation and SLAM; its PPS and 3.3 V supply on `J1503` (Rev09: Molex Pico-Clasp 6-way, cable housing 501330-0600: 6 3.3 V, 5 PPS, 4 GND; 3 and 2 are the car's CANH and CANL, 1 GND) | €80 |
 | | | **Subtotal** | **~€1,600** |
 
 > **Updated 29 September 2026.** Stage 0 used to be a HackRF One plus an HF upconverter
@@ -157,10 +157,14 @@ Sources: [HackRF Pro](https://greatscottgadgets.com/hackrf/pro/) ·
 | ☐ | Switches **M3SWA2-34DR+** ×4 | Positive 3.3 V control, but they **also need VEE −3.3 V** (B-03) | €80 |
 | ☐ | −3.3 V charge-pump inverter (LM2663 or similar) | VEE for the switches, 8 mA | €3 |
 | ☐ | Power: bucks, LDOs, reverse-polarity protection | See §9 of the master document | €40 |
-| ☐ | Connectors: Hirose BM20B(0.8)-34DP ×2, SMA, Pmod | | €60 |
+| ☐ | Connectors: Hirose BM20B(0.8)-34DP ×2, Pmod; Rev09 Rosenberger HFM ×4 and H-MTD, bought apart and consigned (JLCPCB_QUOTE) | | €60 + HFM `[E]` |
 | ☐ | FFC/Pmod cable to the KV260 | | €20 |
 | ☐ | 15-way 1 mm FFC, 100 mm, from `J1502` to the KV260's `J9` (GPS PPS) | Either type works (the board drives both positions pin 12 can land on, INTEGRATIONS §2.1): JUSHUO JS10A-15P-100-4-8 (same side, LCSC C2857591) or JS10B-15P-100-4-8 (reverse, C2857806). Not assembled | €2 |
-| ☐ | **KV260 single-entry power jumper (`J1004` to `J12`)** | Off-board, not assembled: JST `VHR-2N` 2-way housing + `2 × SVH-21T-P1.1` crimps, ~15 cm 18 AWG red/black wire, `5.5 × 2.5 mm` centre-positive barrel plug (nothing else on KV260 `J12`; `BOARD_MANUAL` §6) | €5 |
+| ☐ | **KV260 single-entry power jumper (`J1004` to `J12`)** | Off-board, not assembled. Rev09: Molex Micro-Fit 3.0 receptacle `43645-0200` + `2 × 43030` crimps (Rev08: JST `VHR-2N` + `2 × SVH-21T-P1.1`), ~15 cm 18 AWG red/black wire, `5.5 × 2.5 mm` centre-positive barrel plug (nothing else on KV260 `J12`; `BOARD_MANUAL` §6) | €5 |
+| ☐ | **Rev09 harness, RF:** Rosenberger HFM cable-side quad housings with four cables each, coded to match the board: **F** brown to `J901` (transmit), **C** blue to `J902` (HF and 14-bit), **D** claret violet to `J903` (radar IF and reference); an HFM single cable plug coded **E** green to `J961` (VHF/UHF antenna). Never Z (universal) or B. Lettered codings are made on request: allow lead time | One coded harness per quad, so no cable reaches the wrong port. Part numbers from Rosenberger's cable-side catalogue `[E]` | `[E]` |
+| ☐ | **Rev09 harness, Ethernet:** Rosenberger H-MTD single-pair cable plug to `J1201`, 1000BASE-T1 cable to a T1 switch or a T1 media converter | Automotive Ethernet | `[E]` |
+| ☐ | **Rev09 harness, 12 V:** Molex MX150 2-way sealed receptacle and terminals (14 to 20 AWG) for `J1001`, 16 AWG from the wall bulkhead (G4) | 5 A input; strain relief at the wall | `[E]` |
+| ☐ | **Rev09 harness, CAN and GPS:** Molex Pico-Clasp `501330-0600` housing + six crimp terminals, gold-plated to match the gold header (a gold header with tin crimps loses the point) | `J1503` | `[E]` |
 | ☐ | **Bench `12 V / 5 A` brick + clip-on ferrite clamps** | Home/bench single entry on `J1001`: prefer a two-prong (Class II, unearthed) brick; fit ferrites on DisplayPort and coax leads if using an earthed PSU, and use a USB isolator or battery laptop on USB (`BOARD_MANUAL` §6; Ethernet `J1201` shield RC breaks the Ethernet loop) | €30 |
 | | | **Subtotal** | **~€700 – 1,100** |
 
@@ -255,7 +259,7 @@ Applies from stage 1 onwards. **This is not an accessory: it is what makes the r
 |---|---|---|---|
 | ☑ | LiFePO4 + secondary alternator | | *already have* |
 | ☐ | **ISO 7637-2 protection** on the 12 V input | Load dump and cold crank. A bench TVS is not enough | €50 |
-| ☐ | **The PSU board** ([PSU_SPEC](PSU_SPEC.md), `psu/`, JLCPCB with `_work/psu/psu_fab.py`) + two 18 AWG cables (`VHR-2N` + `SVH-21T-P1.1` at its end, a `5.5 x 2.1 mm` plug to the adapter's `J1001`, a `5.5 x 2.5 mm` plug to the KV260's `J12`) | Feeds both boards from the battery or a 6 to 36 V bench supply; runs through Load Dump A/B, jump start and cranking Levels I, II and IV. It replaces the off-the-shelf converter: none checked starts below 6 V. **Never fit a `13.6 V` stabiliser** (the KV260's `MP5016H` cuts off at `13.2 V`) | PCBA quote from `psu_fab.py` |
+| ☐ | **The PSU board** ([PSU_SPEC](PSU_SPEC.md), `psu/`, JLCPCB with `_work/psu/psu_fab.py`) + two 18 AWG cables (`VHR-2N` + `SVH-21T-P1.1` at its end, a `5.5 x 2.1 mm` plug to the adapter's `J1001`, a `5.5 x 2.5 mm` plug to the KV260's `J12`; on Rev09 the adapter end is the wall bulkhead's harness to the MX150 `J1001`, below) | Feeds both boards from the battery or a 6 to 36 V bench supply; runs through Load Dump A/B, jump start and cranking Levels I, II and IV. It replaces the off-the-shelf converter: none checked starts below 6 V. **Never fit a `13.6 V` stabiliser** (the KV260's `MP5016H` cuts off at `13.2 V`) | PCBA quote from `psu_fab.py` |
 | ☐ | IP-rated enclosure with filtered ventilation | The KV260's fansink needs clean air | €150 |
 | ☐ | Fused distribution with **`5 A` inline harness fuse** (converter output to `J1001`) + **`15-20 A` battery-to-converter fuse** and master cut-off | Safety: the `5 A` fuse between converter output and `J1001` sizes the `1.12 A` adapter + `3.0 A` (`3.19 A` max) KV260 load (`4.31 A` worst); the `15-20 A` upstream fuse carries converter input current during low-voltage cranking (`BOARD_MANUAL` §6) | €60 |
 | ☐ | Shielded cable, ferrites, ground braid | **Problem number one of vehicle radio** | €100 |

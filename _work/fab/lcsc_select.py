@@ -258,6 +258,7 @@ LED_COLOURS = ("green", "yellow", "red", "blue")
 
 
 def rule_for(comment, fp):
+    comment = re.sub(r"^(HFM AMS24[AD]-40MZ5)-[A-Z]$", r"\1", comment)    # the housing coding letter
     if fp.startswith("SMA_") and comment.startswith(SMA_NAMES):
         return RULES[("SMA", fp)]
     if fp == "LED_0402_1005Metric" and comment.split()[-1] in LED_COLOURS:

@@ -11,7 +11,7 @@ three quad headers (AMS24D-40MZ5), in their order along the edge; J961 on the we
 
 Each unit of the HFM_Quad symbol is drawn like Conn_Coaxial with its pins where Conn_Coaxial has them, so
 an instance changes symbol, unit and reference in place and keeps its wiring. Port k is pin k, its shield
-pin Sk (pads of the quad footprint, all on GND). The housing's coding (A to Z) is chosen at ordering.
+pin Sk (pads of the quad footprint, all on GND). Housing coding per CODE below.
 
 Usage:  py _work/rev09_rf.py        (then)  py _work/rev09_rf.py spare
 """
@@ -26,6 +26,9 @@ SINGLE_FP = "kv260-ias2rf:HFM_Rosenberger_AMS24A_Single_RA"
 MAP = {"J932": ("J901", 1), "J931": ("J901", 2), "J941": ("J901", 4), "J942": ("J901", 3),
        "J951": ("J902", 1), "J952": ("J902", 2), "J911": ("J902", 4), "J912": ("J902", 3),
        "J922": ("J903", 1), "J921": ("J903", 2), "J403": ("J903", 4)}
+# housing coding (owner, 4 Dec 2026): one colour per housing, so a cable plug fits only its own quad; Z (universal)
+# and B (white) are not used. Lettered codings are made on request.
+CODE = {"J901": "F", "J902": "C", "J903": "D", "J961": "E"}
 T = "\t"
 
 
@@ -94,7 +97,7 @@ def main():
             s = t.rfind("\n\t(symbol", 0, i); e = t.find("\n\t)\n", i)
             b = t[s:e]
             assert '(lib_id "Connector:Conn_Coaxial")' in b, old
-            port = setprop(setprop(b, "Value", "HFM AMS24D-40MZ5"), "Footprint", QUAD_FP)
+            port = setprop(setprop(b, "Value", "HFM AMS24D-40MZ5-" + CODE[new]), "Footprint", QUAD_FP)
             port = port.replace('(lib_id "Connector:Conn_Coaxial")', '(lib_id "kv260-ias2rf:HFM_Quad")')
             port = re.sub(r"\n\t\t\(unit \d+\)", f"\n\t\t(unit {unit})", port, count=1)
             port = re.sub(r'\(reference "' + old + r'"\)\s*\(unit \d+\)', f'(reference "{new}")\n\t\t\t\t\t(unit {unit})', port)
@@ -108,7 +111,7 @@ def main():
             changed = True; done.append(f"{old}->{new}.{unit}")
         if f == "RX_VU":
             i = t.find('(property "Reference" "J961"'); s = t.rfind("\n\t(symbol", 0, i); e = t.find("\n\t)\n", i)
-            b = setprop(setprop(t[s:e], "Value", "HFM AMS24A-40MZ5"), "Footprint", SINGLE_FP)
+            b = setprop(setprop(t[s:e], "Value", "HFM AMS24A-40MZ5-" + CODE["J961"]), "Footprint", SINGLE_FP)
             t = t[:s] + b + t[e:]; changed = True; done.append("J961 single HFM")
         if changed:
             t = sheet_lib(t, blk)

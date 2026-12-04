@@ -12596,7 +12596,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24A-40MZ5"
+		(property "Value" "HFM AMS24A-40MZ5-E"
 			(at 54.61 71.12 0)
 			(effects
 				(font

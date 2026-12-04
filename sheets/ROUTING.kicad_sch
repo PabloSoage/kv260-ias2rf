@@ -6048,7 +6048,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-C"
 			(at 124.46 69.85 0)
 			(effects
 				(font
@@ -6255,7 +6255,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-C"
 			(at 124.46 85.09 0)
 			(effects
 				(font
@@ -8084,7 +8084,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-D"
 			(at 264.16 69.85 0)
 			(effects
 				(font
@@ -8291,7 +8291,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-D"
 			(at 264.16 85.09 0)
 			(effects
 				(font
@@ -10120,7 +10120,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-F"
 			(at 124.46 193.04 0)
 			(effects
 				(font
@@ -10327,7 +10327,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-F"
 			(at 124.46 208.28 0)
 			(effects
 				(font
@@ -12156,7 +12156,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-F"
 			(at 264.16 193.04 0)
 			(effects
 				(font
@@ -12363,7 +12363,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-F"
 			(at 264.16 208.28 0)
 			(effects
 				(font
@@ -12570,7 +12570,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-C"
 			(at 330.2 90.17 0)
 			(effects
 				(font
@@ -12777,7 +12777,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-C"
 			(at 330.2 110.49 0)
 			(effects
 				(font
@@ -15648,7 +15648,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HFM AMS24D-40MZ5"
+		(property "Value" "HFM AMS24D-40MZ5-D"
 			(at 279.40 80.01 0)
 			(effects
 				(font
