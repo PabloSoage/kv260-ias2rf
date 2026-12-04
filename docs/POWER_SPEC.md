@@ -327,6 +327,44 @@ Limits, said plainly.
   trip KV260 `MP5016H` OVP. With that converter, only disconnecting the supply (`ISO 7637-2` pulse 1, 200 ms off),
   prolonged -14 V reverse polarity, or aged-battery 3.0 V Level III cranking still resets the module.
 
+#### Input filter damping with the Rev09 capacitors (4 Dec 2026)
+
+Rev09 replaces the X5R input bulk (G2: X5R stops at 85 C): `C1001` is now 22 uF 25 V X7R (1210) and `C1002` 22 uF
+25 V X6S (1206), 16.5 uF effective at 12 V. The harness plus `L1004` (1 uH or 2 uH [E] plus 50 nH leakage,
+2 x 8 mOhm) feed `VIN_J`, where two constant-power loads hang:
+
+- `U1001` behind `F1001` and the `LM74502` FETs: 13.4 W worst.
+- The KV260 behind `Q1010`/`U1010`, the jumper and its own `MP5016`: up to 36 W, or 3.19 A x V once `U1010` limits.
+
+The KV260's own input capacitance sits on that path through about 0.1 ohm and damps the filter:
+
+- XTP682 page 3 shows five 22 uF and two 10 uF at 25 V on its 12 V input.
+- That gives 30 to 60 uF effective [E].
+
+Middlebrook's criterion: the filter's output impedance peak at `VIN_J` against both loads' |Zin| = V^2/P, with no
+source resistance (pessimistic), computed with a nodal model of the two branches:
+
+| Harness | KV260 input C | Peak | Margin at 9 V (42 W) | at 12 V (49 W) | at 16 V |
+|---|---|---|---|---|---|
+| 1 uH | 30 uF | 0.31 ohm at 22 kHz | 15.9 dB | 19.5 dB | 24.5 dB |
+| 2 uH | 30 uF | 0.59 ohm at 16 kHz | **10.3 dB** | 13.9 dB | 18.9 dB |
+| 2 uH | 20 uF | 0.82 ohm at 18 kHz | 7.4 dB | | |
+| 2 uH, KV260 off | (none) | 1.65 ohm | 11.3 dB (adapter alone) | | |
+
+**Margins:**
+
+- Over 9 to 16 V the worst margin is 10.3 dB, above the 6 dB usually asked. No damper is fitted.
+- It would drop below 6 dB only if the KV260 had under about 15 uF effective input capacitance together with a 2 uH harness.
+- With the adapter alone at 6 V (below the operating range) and a 2 uH harness the margin is 4.2 dB.
+
+**Minimum input capacitance:** the LMR33630 asks for at least 10 uF of ceramic at its input [V] (SNVSAN3F 9.2.2.6), and
+16.5 uF meets it.
+
+**If a vehicle installation needs more margin** (a long, unregulated harness): TI's remedy (9.2.2.6) is a 47 to 100 uF
+aluminium-polymer or electrolytic damper on `VIN_J`, rated 25 V or more, AEC-Q200, 105 or 125 C. Its ESR of 0.1 to
+0.3 ohm does the damping. With 100 uF and 0.2 ohm the worst margin becomes 19.5 dB. That would be a placement change.
+The model is `_work/g2/entry_middlebrook.py` in the private notes.
+
 ### 1.5 The PSU board: the converter section 1.4 asks for, feeding both boards (19 Nov)
 
 No off-the-shelf module met the specification above (none starts below 6 V), so the project has its own:
