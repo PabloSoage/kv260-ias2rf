@@ -363,7 +363,6 @@ source resistance (pessimistic), computed with a nodal model of the two branches
 **If a vehicle installation needs more margin** (a long, unregulated harness): TI's remedy (9.2.2.6) is a 47 to 100 uF
 aluminium-polymer or electrolytic damper on `VIN_J`, rated 25 V or more, AEC-Q200, 105 or 125 C. Its ESR of 0.1 to
 0.3 ohm does the damping. With 100 uF and 0.2 ohm the worst margin becomes 19.5 dB. That would be a placement change.
-The model is `_work/g2/entry_middlebrook.py` in the private notes.
 
 ### 1.5 The PSU board: the converter section 1.4 asks for, feeding both boards (19 Nov)
 
