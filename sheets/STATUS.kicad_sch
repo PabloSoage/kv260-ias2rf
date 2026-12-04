@@ -16818,7 +16818,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BM06B-SRSS-TB"
+		(property "Value" "501331-0607"
 			(at 633.73 83.82 0)
 			(effects
 				(font
@@ -16827,7 +16827,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical"
+		(property "Footprint" "kv260-ias2rf:Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical"
 			(at 636.27 58.42 0)
 			(hide yes)
 			(effects
@@ -16845,7 +16845,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "CAN board header, latched 6-way (Molex Pico-Clasp, inner positive lock); mates with 501330"
 			(at 636.27 58.42 0)
 			(hide yes)
 			(effects

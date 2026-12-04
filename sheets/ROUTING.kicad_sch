@@ -1632,6 +1632,306 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "kv260-ias2rf:HFM_Quad"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0.254 3.048 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "HFM_Quad"
+				(at 2.921 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "HFM (FAKRA Mini) quad right-angle plug, one unit per port: centre pin k, shield Sk"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "HFM_Quad_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -0.508 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "HFM_Quad_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "P1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "HFM_Quad_2_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "P2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "HFM_Quad_3_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "P3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "S3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "HFM_Quad_4_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "P4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "S4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 46.99 85.09)
@@ -5729,9 +6029,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 120.65 71.12 0)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5739,7 +6039,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70ace73a-a466-5762-8bc7-b2d5fe818244")
-		(property "Reference" "J911"
+		(property "Reference" "J902"
 			(at 124.46 67.31 0)
 			(effects
 				(font
@@ -5748,7 +6048,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SDR_RX_A"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 124.46 69.85 0)
 			(effects
 				(font
@@ -5757,7 +6057,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 120.65 71.12 0)
 			(hide yes)
 			(effects
@@ -5775,7 +6075,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J911"
 			(at 120.65 71.12 0)
 			(hide yes)
 			(effects
@@ -5784,17 +6084,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "463e5fd5-fe1e-54d1-aa3e-c279567addd3")
 		)
-		(pin "2"
+		(pin "S4"
 			(uuid "7ca27258-b350-54d6-904c-c94ba020da59")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J911")
-					(unit 1)
+					(reference "J902")
+					(unit 4)
 				)
 			)
 		)
@@ -5936,9 +6236,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 120.65 86.36 0)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5946,7 +6246,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b0705ff5-c705-50f1-9e36-8ee1d0beea45")
-		(property "Reference" "J912"
+		(property "Reference" "J902"
 			(at 124.46 82.55 0)
 			(effects
 				(font
@@ -5955,7 +6255,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AERIS_IF_A"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 124.46 85.09 0)
 			(effects
 				(font
@@ -5964,7 +6264,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 120.65 86.36 0)
 			(hide yes)
 			(effects
@@ -5982,7 +6282,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J912"
 			(at 120.65 86.36 0)
 			(hide yes)
 			(effects
@@ -5991,17 +6291,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "bbc5613b-39a1-5fe8-ba79-7681c38fdec4")
 		)
-		(pin "2"
+		(pin "S3"
 			(uuid "4367ff25-8bdd-52ca-b998-0ec0ae613f8f")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J912")
-					(unit 1)
+					(reference "J902")
+					(unit 3)
 				)
 			)
 		)
@@ -7765,9 +8065,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 260.35 71.12 0)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7775,7 +8075,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dc98b0f9-05cb-5e16-abff-bcd51fd30757")
-		(property "Reference" "J921"
+		(property "Reference" "J903"
 			(at 264.16 67.31 0)
 			(effects
 				(font
@@ -7784,7 +8084,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AERIS_IF"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 264.16 69.85 0)
 			(effects
 				(font
@@ -7793,7 +8093,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 260.35 71.12 0)
 			(hide yes)
 			(effects
@@ -7811,7 +8111,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J921"
 			(at 260.35 71.12 0)
 			(hide yes)
 			(effects
@@ -7820,17 +8120,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "77fda15f-c367-54b6-a08b-9ba385f57725")
 		)
-		(pin "2"
+		(pin "S2"
 			(uuid "047c5727-99e5-5dc2-8ee9-6ccaa0a98041")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J921")
-					(unit 1)
+					(reference "J903")
+					(unit 2)
 				)
 			)
 		)
@@ -7972,7 +8272,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 260.35 86.36 0)
 		(unit 1)
 		(body_style 1)
@@ -7982,7 +8282,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4663a7f7-8bb9-5ada-854c-e68d6ee20014")
-		(property "Reference" "J922"
+		(property "Reference" "J903"
 			(at 264.16 82.55 0)
 			(effects
 				(font
@@ -7991,7 +8291,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SDR_RX_WB"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 264.16 85.09 0)
 			(effects
 				(font
@@ -8000,7 +8300,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 260.35 86.36 0)
 			(hide yes)
 			(effects
@@ -8018,7 +8318,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J922"
 			(at 260.35 86.36 0)
 			(hide yes)
 			(effects
@@ -8030,13 +8330,13 @@
 		(pin "1"
 			(uuid "7351a6da-700c-5b1d-b7fa-e8e3cf78c852")
 		)
-		(pin "2"
+		(pin "S1"
 			(uuid "daf5fb1c-2a45-55b3-a36f-0e2ff08bedcb")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J922")
+					(reference "J903")
 					(unit 1)
 				)
 			)
@@ -9801,9 +10101,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 120.65 194.31 0)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9811,7 +10111,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2f83e64a-469a-574f-930c-11fb5dc8d6a6")
-		(property "Reference" "J931"
+		(property "Reference" "J901"
 			(at 124.46 190.5 0)
 			(effects
 				(font
@@ -9820,7 +10120,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SDR_TX_A"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 124.46 193.04 0)
 			(effects
 				(font
@@ -9829,7 +10129,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 120.65 194.31 0)
 			(hide yes)
 			(effects
@@ -9847,7 +10147,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J931"
 			(at 120.65 194.31 0)
 			(hide yes)
 			(effects
@@ -9856,17 +10156,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "f6eb21d4-8d9a-5d28-b3c7-219d3cb849c7")
 		)
-		(pin "2"
+		(pin "S2"
 			(uuid "f137d5d7-5967-5ab6-a271-914c37018891")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J931")
-					(unit 1)
+					(reference "J901")
+					(unit 2)
 				)
 			)
 		)
@@ -10008,7 +10308,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 120.65 209.55 0)
 		(unit 1)
 		(body_style 1)
@@ -10018,7 +10318,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38016ab1-20df-5c0b-a524-f0c1980c58f2")
-		(property "Reference" "J932"
+		(property "Reference" "J901"
 			(at 124.46 205.74 0)
 			(effects
 				(font
@@ -10027,7 +10327,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AERIS_TX_A"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 124.46 208.28 0)
 			(effects
 				(font
@@ -10036,7 +10336,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 120.65 209.55 0)
 			(hide yes)
 			(effects
@@ -10054,7 +10354,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J932"
 			(at 120.65 209.55 0)
 			(hide yes)
 			(effects
@@ -10066,13 +10366,13 @@
 		(pin "1"
 			(uuid "d912c9bb-27f2-531e-b613-40af4308e81c")
 		)
-		(pin "2"
+		(pin "S1"
 			(uuid "50012e91-ba73-5f64-ad5e-5f7b04787d88")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J932")
+					(reference "J901")
 					(unit 1)
 				)
 			)
@@ -11837,9 +12137,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 260.35 194.31 0)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11847,7 +12147,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bf10b18d-d1f4-5157-91b5-55b209fbd3ee")
-		(property "Reference" "J941"
+		(property "Reference" "J901"
 			(at 264.16 190.5 0)
 			(effects
 				(font
@@ -11856,7 +12156,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AERIS_TX"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 264.16 193.04 0)
 			(effects
 				(font
@@ -11865,7 +12165,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 260.35 194.31 0)
 			(hide yes)
 			(effects
@@ -11883,7 +12183,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J941"
 			(at 260.35 194.31 0)
 			(hide yes)
 			(effects
@@ -11892,17 +12192,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "70efc942-550f-5a0a-824a-93e67a67cf0e")
 		)
-		(pin "2"
+		(pin "S4"
 			(uuid "d486c612-36ec-5d99-acf9-e1316791fcd2")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J941")
-					(unit 1)
+					(reference "J901")
+					(unit 4)
 				)
 			)
 		)
@@ -12044,9 +12344,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 260.35 209.55 0)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12054,7 +12354,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ae204cf0-7a80-5caf-85de-43c52677af6f")
-		(property "Reference" "J942"
+		(property "Reference" "J901"
 			(at 264.16 205.74 0)
 			(effects
 				(font
@@ -12063,7 +12363,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SDR_TX_WB"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 264.16 208.28 0)
 			(effects
 				(font
@@ -12072,7 +12372,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 260.35 209.55 0)
 			(hide yes)
 			(effects
@@ -12090,7 +12390,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J942"
 			(at 260.35 209.55 0)
 			(hide yes)
 			(effects
@@ -12099,17 +12399,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "a058c633-951c-53b3-afc5-9a6697cbbe15")
 		)
-		(pin "2"
+		(pin "S3"
 			(uuid "96532726-6813-5c0c-a1b7-9d83c207ef2d")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J942")
-					(unit 1)
+					(reference "J901")
+					(unit 3)
 				)
 			)
 		)
@@ -12251,7 +12551,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 326.39 91.44 0)
 		(unit 1)
 		(body_style 1)
@@ -12261,7 +12561,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2ebf463c-ad4d-595c-9c08-d5971fc3a80e")
-		(property "Reference" "J951"
+		(property "Reference" "J902"
 			(at 330.2 87.63 0)
 			(effects
 				(font
@@ -12270,7 +12570,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SDR_RX_C"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 330.2 90.17 0)
 			(effects
 				(font
@@ -12279,7 +12579,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 326.39 91.44 0)
 			(hide yes)
 			(effects
@@ -12297,7 +12597,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J951"
 			(at 326.39 91.44 0)
 			(hide yes)
 			(effects
@@ -12309,13 +12609,13 @@
 		(pin "1"
 			(uuid "3f46c8bc-e61f-5f9d-8772-59e842839fd6")
 		)
-		(pin "2"
+		(pin "S1"
 			(uuid "f4f9b33c-f8af-5974-b2c7-26af592c0c68")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J951")
+					(reference "J902")
 					(unit 1)
 				)
 			)
@@ -12458,9 +12758,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial")
+		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 326.39 111.76 0)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12468,7 +12768,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d256209a-ad0c-5c48-b03d-b9613312b99d")
-		(property "Reference" "J952"
+		(property "Reference" "J902"
 			(at 330.2 107.95 0)
 			(effects
 				(font
@@ -12477,7 +12777,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SDR_TX_C"
+		(property "Value" "HFM AMS24D-40MZ5"
 			(at 330.2 110.49 0)
 			(effects
 				(font
@@ -12486,7 +12786,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
 			(at 326.39 111.76 0)
 			(hide yes)
 			(effects
@@ -12504,7 +12804,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "was J952"
 			(at 326.39 111.76 0)
 			(hide yes)
 			(effects
@@ -12513,17 +12813,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "a5d6b48d-610b-5e55-92db-9650ae6a6db7")
 		)
-		(pin "2"
+		(pin "S2"
 			(uuid "506eed3d-8fcc-5c58-bf27-3566cdef0a3f")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
-					(reference "J952")
-					(unit 1)
+					(reference "J902")
+					(unit 2)
 				)
 			)
 		)
@@ -15327,5 +15627,291 @@
 			(justify left)
 		)
 		(uuid "ab2d84c8-822b-4fcf-abe5-209dfc80d768")
+	)
+	(symbol
+		(lib_id "kv260-ias2rf:HFM_Quad")
+		(at 275.59 134.62 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d8702f7-f18f-45f4-a361-2c11b96c85d7")
+		(property "Reference" "J903"
+			(at 279.40 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "HFM AMS24D-40MZ5"
+			(at 279.40 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "kv260-ias2rf:HFM_Rosenberger_AMS24D_Quad_RA"
+			(at 275.59 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 275.59 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "spare port, centre to ground through R925"
+			(at 275.59 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "608bd461-f755-4049-9ea5-c388bfb641e9")
+		)
+		(pin "S3"
+			(uuid "77af83b3-9198-402b-abef-6e945ce99e37")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
+					(reference "J903")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 275.59 139.70 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "2065733c-5b80-44ab-b4c4-b2404d6d9691")
+		(property "Reference" "#PWR2697"
+			(at 278.13 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 278.13 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 275.59 139.70 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 275.59 139.70 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 275.59 139.70 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "91927348-7a97-482b-9b9b-a4747554049d")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
+					(reference "#PWR2697")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 262.89 138.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "069124d1-ba21-409f-ba0f-cb782f4cbe1f")
+		(property "Reference" "R925"
+			(at 265.43 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "49.9"
+			(at 265.43 139.70 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 262.89 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 262.89 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "J903 port 3 (spare) termination, fitted"
+			(at 262.89 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1a441a3-8346-404b-8f2d-afe213fcac11")
+		)
+		(pin "2"
+			(uuid "bbc73450-bcf5-4570-bcf6-d22dd64cffb8")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
+					(reference "R925")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 262.89 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f07d0419-be53-4e4b-9410-8b0a456ba0fc")
+		(property "Reference" "#PWR2710"
+			(at 265.43 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 265.43 143.51 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 262.89 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 262.89 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 262.89 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c423257-51b2-4c57-8349-b29e6e2a5687")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
+					(reference "#PWR2710")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 262.89 134.62) (xy 270.51 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46f32a04-9c30-4308-83a3-af9220dc99da")
 	)
 )

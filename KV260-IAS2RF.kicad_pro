@@ -679,6 +679,14 @@
       {
         "netclass": "RF50",
         "pattern": "Net-(U401-Q3)"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/CLOCK/CLKREF_*"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "/CLOCK/CLK_REF_IN"
       }
     ]
   },

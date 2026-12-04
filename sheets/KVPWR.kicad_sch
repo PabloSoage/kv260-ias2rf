@@ -4780,7 +4780,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B2PS-VH"
+		(property "Value" "Micro-Fit 43650-0200"
 			(at 120.65 146.05 0)
 			(effects
 				(font
@@ -4789,7 +4789,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_VH_B2PS-VH_1x02_P3.96mm_Horizontal"
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal"
 			(at 118.11 144.78 0)
 			(hide yes)
 			(effects
@@ -4807,7 +4807,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "+12V_KV to the KV260, latched 2-way (Micro-Fit 3.0)"
 			(at 118.11 144.78 0)
 			(hide yes)
 			(effects
