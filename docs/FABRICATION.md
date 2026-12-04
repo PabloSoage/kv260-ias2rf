@@ -48,6 +48,7 @@ lines' 0.15 mm necks at 0.5 mm-pitch pins read as clearance errors.
 | Min via | 0.20 mm hole, 0.45 mm pad | Within JLCPCB's 8-layer capability |
 | Min track / space | **0.09** / 0.10 mm | Inner LVDS pairs 0.10 / 0.15 mm, 0.09 / 0.12 mm under the FPGA (110 segments at 0.09 mm); L1 pairs 0.117 / 0.150 mm |
 | **Surface finish** | **ENIG** | Flat pads for the 1.0 mm BGA and the LFCSPs; HASL is not flat enough |
+| **Panel / separation** | **Routed (milled) outline, no V-score** | Rev09: `J961`'s front solder area stops 0.2 mm from the edge (a local rule in `KV260-IAS2RF.kicad_dru`; Rosenberger's MB_827 runs it to the edge), the rest of the board keeps 0.3 mm. JLCPCB's copper-to-outline minimum is 0.2 mm for a routed board and 0.4 mm when V-scored. Run JLCPCB's DFM check on the Gerbers at order time |
 
 ---
 

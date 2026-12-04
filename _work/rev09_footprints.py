@@ -128,7 +128,7 @@ for x in (-2.575, 2.575):                           # shield = pin 2, as the Con
     for y in (0, 5.5):
         L.append(tht("2", x, y, *SH))
 L.append(tht("1", 0, 2.51, *SG))
-L.append(smd("2", -1.775, -2.0, 1.775, 0.8))            # MB_827 runs it to the edge: 0.3 mm back (edge rule) [E]
+L.append(smd("2", -1.775, -2.1, 1.775, 0.8))            # MB_827 runs it to the edge: 0.2 mm back (local edge rule in KV260-IAS2RF.kicad_dru) [E]
 for s in (-1, 1):
     L.append(smd("2", s * 1.5, 0, s * 2.92, 5.5))
     L.append(smd("2", s * 2.95, 6.75, s * 4.35, 9.3))

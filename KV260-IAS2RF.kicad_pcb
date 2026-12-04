@@ -382627,7 +382627,7 @@
 			(net "/RX_VU/VU_ANT")
 			(uuid "04791720-7876-4577-b3f4-01e344a640d4")
 		)
-		(pad "2" smd rect (at 0 -0.6 90) (size 3.550 2.800) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "f5e601f5-12c8-45c3-8dd4-6e110fd5cfae")
+		(pad "2" smd rect (at 0 -0.65 90) (size 3.550 2.900) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "f5e601f5-12c8-45c3-8dd4-6e110fd5cfae")
 			(net "GND")
 			(uuid "13b9e393-4363-4c3c-8f69-b26daae03889")
 		)

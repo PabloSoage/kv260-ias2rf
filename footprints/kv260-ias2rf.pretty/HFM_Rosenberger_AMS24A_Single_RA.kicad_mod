@@ -12,7 +12,7 @@
 	(pad "2" thru_hole circle (at 2.575 0.000) (size 2.15 2.15) (drill 1.75) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "c45ab14f-cfcf-471c-b60f-3d437424382d"))
 	(pad "2" thru_hole circle (at 2.575 5.500) (size 2.15 2.15) (drill 1.75) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "514f8ec2-60dd-422c-9b0a-d4672d05f02c"))
 	(pad "1" thru_hole circle (at 0.000 2.510) (size 1.2 1.2) (drill 0.7) (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "635a39b5-52b4-490c-a24b-2f9e41b621f3"))
-	(pad "2" smd rect (at 0.000 -0.600) (size 3.550 2.800) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "bf73e982-46a5-465a-8876-3cbf7a7e66c8"))
+	(pad "2" smd rect (at 0.000 -0.650) (size 3.550 2.900) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "bf73e982-46a5-465a-8876-3cbf7a7e66c8"))
 	(pad "2" smd rect (at -2.210 2.750) (size 1.420 5.500) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "60b2403a-8341-4d46-b1ae-81dc10664c8d"))
 	(pad "2" smd rect (at -3.650 8.025) (size 1.400 2.550) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "3aaa9c1a-a1bc-4f40-a77d-91add607134d"))
 	(pad "2" smd rect (at 2.210 2.750) (size 1.420 5.500) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "8e718d14-7ab4-449c-a40b-f8f73e959a12"))

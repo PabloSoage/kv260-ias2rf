@@ -23,3 +23,10 @@
 (rule "LVDS escape under the FPGA"
 	(condition "(A.NetClass == 'LVDS100' && A.intersectsCourtyard('U1101')) || (B.NetClass == 'LVDS100' && B.intersectsCourtyard('U1101'))")
 	(constraint clearance (min 0.1mm)))
+
+# J961's front solder area (Rosenberger MB_827 runs it to the board edge) stops 0.2 mm from the edge, the rest of
+# the board keeps 0.3 mm. JLCPCB's copper-to-outline minimum is 0.2 mm for a routed board (0.4 mm when V-scored):
+# the board ships routed, not V-scored (FABRICATION.md).
+(rule "J961 front solder area to the edge"
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('J961')")
+	(constraint edge_clearance (min 0.2mm)))
