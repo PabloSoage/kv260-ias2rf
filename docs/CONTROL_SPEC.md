@@ -403,7 +403,10 @@ MDIO stays open-drain from the FPGA, with R1213 as the pull-up. ETH_RSTN is driv
   `R1203`'s pad on its way to the jack and meets the pad and the jack's pin at their edges. A route to the pin
   centres is the change to make if the link's mode conversion matters on the bench `[E]`.
 - **SGMII eyes at 1.25 Gb/s, with TI's IBIS model of the PHY.** Height / width at ±50 mV, typical corner:
-  - PHY to FPGA: 301 mV / 321 ps of the 800 ps bit;
+  - PHY to FPGA: 301 mV / 321 ps of the 800 ps bit. That figure is set by the FPGA input model at its typical
+    corner, which rings after each edge. The same model's other corners give 438 and 681 ps. Its typical data
+    built from discrete parts gives 617 ps, and with an ideal 100 ohm receiver the eye is 693 ps. 321 ps stays
+    as the worst case `[E]`;
   - FPGA to PHY: 653 mV / 689 ps.
 - **The PHY's SGMII output swing is a register:** `A2D_REG_40` (0x428) bits 14:13. It is 720 mV after reset;
   900, 1000 and 1260 mV are the other settings (SNLS604G 7.2.23). If the FPGA's receiver shows errors, set
