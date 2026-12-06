@@ -395,5 +395,16 @@ so the buck starts with +3V3_D.
   is no link LED on the jack).
 MDIO stays open-drain from the FPGA, with R1213 as the pull-up. ETH_RSTN is driven push-pull.
 
-**Still to measure (Rev09 simulation set).** The MDI pair as routed: insertion and return loss against the
-1000BASE-T1 limits, and mode conversion through L1201 and the jack. The SGMII legs keep their section 8 figures.
+**Simulated (Rev09 set, 6 Dec 2026, full-wave on the routed board) `[V]`.**
+- **The MDI path from the PHY's pins to J1201** (three sections: PHY to L1201, L1201 to the DC blocks, DC blocks
+  to the jack) loses about 0.16 dB at 500 MHz in all.
+- **The jack section is the weakest:** Sdd11 −22 / −16 dB and mode conversion Scd21 −30 / −24 dB at 0.5 / 1 GHz,
+  against −38 to −46 dB of conversion for the other two sections, and 19 ps of skew. `ETH_MDI_P` runs over
+  `R1203`'s pad on its way to the jack and meets the pad and the jack's pin at their edges. A route to the pin
+  centres is the change to make if the link's mode conversion matters on the bench `[E]`.
+- **SGMII eyes at 1.25 Gb/s, with TI's IBIS model of the PHY.** Height / width at ±50 mV, typical corner:
+  - PHY to FPGA: 301 mV / 321 ps of the 800 ps bit;
+  - FPGA to PHY: 653 mV / 689 ps.
+- **The PHY's SGMII output swing is a register:** `A2D_REG_40` (0x428) bits 14:13. It is 720 mV after reset;
+  900, 1000 and 1260 mV are the other settings (SNLS604G 7.2.23). If the FPGA's receiver shows errors, set
+  1000 mV first.
