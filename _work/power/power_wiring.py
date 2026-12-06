@@ -155,7 +155,7 @@ def draw_car_panel(ax):
     # Adapter rail + Q1010/U1010 inside adapter
     rbox(ax, 6.56, 5.40, 1.32, 1.10, "#DCE5EE", AD_EDGE, lw=1.1, r=0.08, zorder=3)
     ax.text(7.22, 6.22, "Adapter rail", ha="center", va="center", fontsize=7.7, fontweight="bold", color=INK, zorder=4)
-    ax.text(7.22, 5.74, "F1001 2 A PTC\nU1009 (1.12 A)", ha="center", va="center", fontsize=6.8, color=MUTED, zorder=4)
+    ax.text(7.22, 5.74, "F1001 2 A PTC\nU1009 (1.13 A)", ha="center", va="center", fontsize=6.8, color=MUTED, zorder=4)
 
     rbox(ax, 8.05, 5.40, 1.43, 1.10, "#DCE5EE", AD_EDGE, lw=1.1, r=0.08, zorder=3)
     ax.text(8.765, 6.22, "Q1010 + U1010", ha="center", va="center", fontsize=7.6, fontweight="bold", color=INK, zorder=4)
@@ -212,7 +212,7 @@ def draw_home_panel(ax):
     # Wall Adapter
     rbox(ax, 0.36, 5.75, 2.26, 2.45, PSU_FILL, PSU_EDGE, lw=1.5, r=0.14)
     ax.text(1.49, 7.92, "Wall Adapter", ha="center", va="top", fontsize=9.4, fontweight="bold", color=INK)
-    ax.text(1.49, 7.22, "ONE 12 V, >= 5 A supply\nadapter 13.4 W + KV260 up to 36 W\n1.8 m DC output lead",
+    ax.text(1.49, 7.22, "ONE 12 V, >= 5 A supply\nadapter 13.6 W + KV260 up to 36 W\n1.8 m DC output lead",
             ha="center", va="center", fontsize=7.0, color=MUTED, linespacing=1.18)
     rbox(ax, 0.50, 5.92, 1.98, 0.62, "#C9D8C7", EARTH, lw=1.1, r=0.08, zorder=3)
     ax.text(1.49, 6.23, "Prefer 2-prong (Class II)\nno mains earth loop",

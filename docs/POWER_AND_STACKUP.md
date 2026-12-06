@@ -19,10 +19,10 @@ The two remaining phase 1 items that do not depend on AMD. Both are produced by 
 ```
 As drawn on POWER (docs/POWER_SPEC.md), updated for the Rev08 RF & power audit (18 November, AUDIT_Rev08.md §2.1):
 
-+12V_IN   1.89 A typ / 4.12 A rated / 4.31 A worst case at J1001 & L1004 (single entry)
-  ├── Adapter +12V (LM74502-Q1)  1117 mA (13.4 W) worst case; 973 mA (11.7 W) typical
-  │     └── LMR33630 buck → +5V0    2409 mA   and directly: AD8352 drivers (via ferrites → +5V_IFR/+5V_IFS), fan
-        ├── TPS563201 → +3V3_D  1890 mA  (3 A part, was TPS562201) digital: FPGA VCCO, PHY, CAN, DAC DVDD, clock, switches, LEDs
++12V_IN   1.90 A typ / 4.13 A rated / 4.32 A worst case at J1001 & L1004 (single entry)
+  ├── Adapter +12V (LM74502-Q1)  1134 mA (13.6 W) worst case; 980 mA (11.8 W) typical
+  │     └── LMR33630 buck → +5V0    2448 mA   and directly: AD8352 drivers (via ferrites → +5V_IFR/+5V_IFS), fan
+        ├── TPS563201 → +3V3_D  1943 mA  (3 A part, was TPS562201) digital: FPGA VCCO, PHY, CAN, DAC DVDD, clock, switches, LEDs
         │     ├── LP5907-2.8 → +2V8_RF 180 mA  Rev08 VHF/UHF front end: RFFC5072, two SPF5043Z, switches, attenuator
         │     ├── TPS7A8300 → +1V8_D   629 mA  (1.85 V) FPGA VCCAUX/VCCADC/VCCO_35, AD9484 DRVDD, AD9253 DRVDD, housekeeping
         │     └── LM2663 → −3V3          8 mA  RF switch VEE
@@ -79,8 +79,8 @@ With 30 % margin:
 
 | Rail | V | I | Type | From | Dissipation | Size for |
 |---|---|---|---|---|---|---|
-| `+5V0` | 5.0 | 2409 mA | buck (`LMR33630`, 3 A) | +12V | 1.34 W | ≥ 2.41 A (80 % of 3 A) |
-| `+3V3_D` | 3.3 | 1890 mA | buck (`TPS563201`, 3 A) | +5V0 | 0.69 W | ≥ 1.89 A (63 % of 3 A) |
+| `+5V0` | 5.0 | 2448 mA | buck (`LMR33630`, 3 A) | +12V | 1.36 W | ≥ 2.45 A (82 % of 3 A) |
+| `+3V3_D` | 3.3 | 1943 mA | buck (`TPS563201`, 3 A) | +5V0 | 0.71 W | ≥ 1.94 A (65 % of 3 A) |
 | `+2V8_RF` (Rev08) | 2.8 | 180 mA | LDO (`LP5907-2.8`, 250 mA) | +3V3_D | 0.09 W | 72 % of 0.25 A |
 | `+1V0` | 1.017 | 735 mA | buck (`TPS562201`, 2 A) | +5V0 | 0.10 W | 37 % of 2 A |
 | `+2V5` | 2.5 | 601 mA | buck (`TPS562201`, 2 A) | +5V0 | 0.20 W | 30 % of 2 A |
@@ -92,8 +92,10 @@ With 30 % margin:
 
 **Rev08 audit summary ([AUDIT_Rev08.md](AUDIT_Rev08.md) §2.1):** the FPGA rails come from Vivado's power report
 (VCCAUX 365 mA worst case, not 100 mA), and the PHY, the CAN transceiver, the fan and the bias tee are counted.
-**Input (current): 1.12 A at 12 V = 13.4 W worst case, 0.97 A = 11.7 W typical** (`python _work/power_budget.py` prints
-the current table). Historical pre-audit numbers retained for trace: the 17 November budget gave 823 mA at 12 V = 9.9 W
+**Input (current): 1.13 A at 12 V = 13.6 W worst case, 0.98 A = 11.8 W typical** (`python _work/power_budget.py` prints
+the current table). Rev09: the DP83TG720S-Q1 PHY replaces the RTL8211FSI, counted from its data sheet (SNLS604G 5.5,
+SGMII, maximum): 100 mA VDDA3P3 and 8 mA VDDIO from `+3V3_D`, and 260 mA VDD1P0 from its own buck `U1202`, 97 mA at
+that buck's input; 205 mA on `+3V3_D` in place of the 152 mA estimated for the RTL8211FSI. Historical pre-audit numbers retained for trace: the 17 November budget gave 823 mA at 12 V = 9.9 W
 (1.07 A, 12.8 W with margin), where Rev08 added 0.8 W from the front end's 180 mA on `+2V8_RF` (was `+3V0_FE`), the LEDs
 and the two I/O expanders, without counting the bias tee (up to 155 mA), PHY, CAN or fan. On 18 November the GPS receiver on `J1503` (60 mA estimated, module and active antenna) and its PPS buffer added 21 mA at 12 V, 0.25 W, most of it spent in the receiver, off the board. Before Rev08: 733 mA, 8.8 W. (2 October: 755 mA before
 the flash, translator and housekeeping estimates were replaced by their datasheets.) The rise since the first
@@ -105,9 +107,9 @@ datasheet characterises (Table 1) and the one AERIS-10 uses; there are four of t
 reverse-polarity MOSFET want ≥ 1.0 A, and 2 A costs nothing extra.
 
 **Rev08 single power entry ([POWER_SPEC.md](POWER_SPEC.md) §1.4):** `J1001` (`5 A` rating) and `L1004` (`6 A` rating)
-now feed both the adapter (`1.12 A` worst case) and the KV260 through `Q1010`/`U1010`/`J1004` (`0.92 A` idle, `3.00 A`
-brick rating, `2.98 A` nominal `ILIM` / `3.19 A` max `+7 %` tolerance from `R1043 = 6.04 kΩ`): **`1.89 A` typical, `4.12 A` at the `3.0 A`
-KV260 rating, and `4.31 A` worst case** (`<= 5 A`), eliminating inter-board vehicle chassis ground loops (`132 mA/contact` at `3.19 A` vs `411 mA/contact` with separate supplies). Use a single regulated `12.0 V, >= 5 A` (`output < 13.2 V`) converter upstream in the vehicle behind a `5 A` inline fuse.
+now feed both the adapter (`1.13 A` worst case) and the KV260 through `Q1010`/`U1010`/`J1004` (`0.92 A` idle, `3.00 A`
+brick rating, `2.98 A` nominal `ILIM` / `3.19 A` max `+7 %` tolerance from `R1043 = 6.04 kΩ`): **`1.90 A` typical, `4.13 A` at the `3.0 A`
+KV260 rating, and `4.32 A` worst case** (`<= 5 A`), eliminating inter-board vehicle chassis ground loops (`132 mA/contact` at `3.19 A` vs `411 mA/contact` with separate supplies). Use a single regulated `12.0 V, >= 5 A` (`output < 13.2 V`) converter upstream in the vehicle behind a `5 A` inline fuse.
 
 ### 1.4 Confidence: 18 verified, 6 estimated
 

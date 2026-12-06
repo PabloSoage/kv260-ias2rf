@@ -5,21 +5,21 @@
     "rail": "+5V0",
     "part": "LMR33630ADDA",
     "rating_a": 3.0,
-    "typ_ma": 2099,
-    "worst_ma": 2409,
-    "use": 0.803,
-    "typ_w": 1.166,
-    "worst_w": 1.339
+    "typ_ma": 2115,
+    "worst_ma": 2448,
+    "use": 0.816,
+    "typ_w": 1.175,
+    "worst_w": 1.36
    },
    {
     "rail": "+3V3_D",
     "part": "TPS563201",
     "rating_a": 3.0,
-    "typ_ma": 1778,
-    "worst_ma": 1890,
-    "use": 0.63,
-    "typ_w": 0.652,
-    "worst_w": 0.693
+    "typ_ma": 1800,
+    "worst_ma": 1943,
+    "use": 0.648,
+    "typ_w": 0.66,
+    "worst_w": 0.712
    },
    {
     "rail": "+2V5",
@@ -92,8 +92,8 @@
     "worst_w": 0.007
    }
   ],
-  "input_typ_ma": 973,
-  "input_worst_ma": 1116
+  "input_typ_ma": 980,
+  "input_worst_ma": 1134
  },
  "windows": [
   {
@@ -218,14 +218,14 @@
    "abs_ok": true
   },
   {
-   "part": "RTL8211FSI, 3.3 V +-5 % [E]",
+   "part": "DP83TG720S-Q1 VDDA3P3, VDDIO (via FB1201, FB1203), 3.3 V +-10 %",
    "rail": "+3V3_D",
-   "vmin": 3.126,
+   "vmin": 3.076,
    "vmax": 3.493,
-   "rmin": 3.135,
-   "rmax": 3.465,
-   "absmax": 3.63,
-   "ok": false,
+   "rmin": 2.97,
+   "rmax": 3.63,
+   "absmax": 4.0,
+   "ok": true,
    "abs_ok": true
   },
   {
@@ -315,11 +315,11 @@
   }
  ],
  "input": {
-  "p_typ_w": 11.68,
-  "p_worst_w": 13.4,
+  "p_typ_w": 11.76,
+  "p_worst_w": 13.61,
   "ptc_hold_a": 2.0,
-  "ptc_trip_c_worst_12v": 83.9,
-  "ptc_trip_c_worst_10v5": 73.10000000000001,
+  "ptc_trip_c_worst_12v": 82.7,
+  "ptc_trip_c_worst_10v5": 71.7,
   "ptc_trip_c_typ_12v": "never (85+)"
  },
  "startup": {
@@ -617,9 +617,12 @@
   },
   "l1004_cm_choke": {
    "r_both_mohm": 16.0,
-   "p_at_1p89a_w": 0.0572,
-   "p_at_4p12a_w": 0.2716,
-   "p_at_4p31a_w": 0.2972
+   "i_typ_a": 1.9,
+   "i_rated_a": 4.134,
+   "i_max_a": 4.324,
+   "p_at_1p89a_w": 0.0578,
+   "p_at_4p12a_w": 0.2735,
+   "p_at_4p31a_w": 0.2992
   }
  },
  "faults": [

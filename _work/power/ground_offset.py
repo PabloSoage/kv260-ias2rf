@@ -35,7 +35,7 @@ all 22, against a typical contact at 0.3 A (0.3^2 x 30 mOhm = 2.7 mW; 59 mW for 
   Barrel jack contact (PJ-102AH on the adapter, PJ-202BH on the KV260): 20 mOhm [E].
   FFC, 1.0 mm pitch, 100 mm: 0.6 x 0.035 mm conductor, 82 mOhm, plus 2 x 20 mOhm contacts [E].
   Pmod ribbon, 28 AWG, 150 mm: 32 mOhm, plus 2 x 20 mOhm contacts [V/E].
-  Adapter: 0.97 A typical, 1.12 A worst at 12 V [V] (AUDIT_Rev08 section 2.1).
+  Adapter: 0.98 A typical, 1.13 A worst at 12 V [V] (power_audit.py; AUDIT_Rev08 section 2.1 with the Rev09 PHY).
   KV260: 0.92 A (11 W, the thermal model's K26 + carrier) [E]; 3 A, its brick's rating, as the worst case.
   KV260 input: MP5016 eFuse, OVP 13.2 V, current limit 5 A, SMAJ16A [V] (XTP682 rev 2, page 3).
   Single entry as built: U1010 limits the KV260 to 3.0 A +-7 %, so 3.19 A worst [V] (TPS26631, R1043 6.04 k);
@@ -65,7 +65,7 @@ R_WIRE = 0.0371                   # ohm/m, 0.5 mm^2
 R_JACK = 0.020
 R_FFC = 0.082 + 2 * 0.020
 R_PMOD = 0.032 + 2 * 0.020
-I_ADAPTER_TYP, I_ADAPTER_MAX = 0.97, 1.12
+I_ADAPTER_TYP, I_ADAPTER_MAX = 0.98, 1.13
 I_KV_TYP, I_KV_MAX = 0.92, 3.0
 I_KV_LIMIT = 3.0 * 1.07           # U1010's current limit at its tolerance: the KV260 cannot draw more
 R_JUMPER = 0.15 * 0.0209 + 0.010 + R_JACK     # J1004 contact + 18 AWG + barrel plug, one conductor
@@ -291,7 +291,7 @@ def main():
     ax[0].text(0, 30, "ISO 16750-2 4.8: +-1 V", ha="center", fontsize=8)
     ax[0].set_xlabel("Voltage between the two ground points (V)")
     ax[0].set_ylabel("Current in each BM20 ground contact (mA)")
-    ax[0].set_title("Car: ground offset, adapter 1.12 A + KV260 3 A (3.19 A single entry)")
+    ax[0].set_title("Car: ground offset, adapter 1.13 A + KV260 3 A (3.19 A single entry)")
     ax[0].set_ylim(0, 1200)
     ax[0].grid(alpha=0.3)
     ax[0].legend(fontsize=7.5, loc="upper center")

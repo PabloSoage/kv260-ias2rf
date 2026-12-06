@@ -151,8 +151,14 @@ LOADS = [
     ("+3V3_D", "GPS PPS buffer SN74LVC1G17 and its two 330 ohm outputs (one into a J9 ground)", 3.3, 1, "E",
      "10 mA while the pulse is high, 10 % duty: 1 mA mean"),
     # 18 Nov 2026 audit: loads that existed on the board but were missing from this table.
-    ("+3V3_D", "RTL8211FSI Ethernet PHY, 1000BASE-T linked (internal 1.0 V switcher)", 3.3, 152, "E",
-     "0.5 W, the figure the thermal model and ENCLOSURE_V2_THERMAL use for U1201 (13 Nov), at 3.3 V"),
+    # Rev09: the DP83TG720S-Q1 (1000BASE-T1, SGMII) replaces the RTL8211FSI (152 mA estimated at 3.3 V).
+    ("+3V3_D", "DP83TG720S-Q1 VDDA3P3 (through FB1201), SGMII, linked", 3.3, 100, "V",
+     "SNLS604G section 5.5, active mode SGMII: 95 mA typical, 100 mA maximum"),
+    ("+3V3_D", "DP83TG720S-Q1 VDDIO at 3.3 V (through FB1203), SGMII", 3.3, 8, "V",
+     "SNLS604G section 5.5, active mode SGMII: 6.5 mA typical, 8 mA maximum"),
+    ("+3V3_D", "DP83TG720S-Q1 VDD1P0 from U1202 (TPS628501-Q1): 260 mA at 1.048 V, at the buck's input", 3.3, 97, "E",
+     "SNLS604G 5.5: VDD1P0 200 mA typical, 260 mA maximum in SGMII; the buck's highest output 1.048 V; "
+     "85 % efficiency (SLUSDM0N Figure 9-7, 1.1 V out, 3.3 V in, PWM, 87 % at 0.26 A and 25 C, less 2 points hot)"),
     ("+3V3_D", "TCAN330 CAN transceiver, transmitting dominant into the car's 60 ohm", 3.3, 55, "V",
      "TCAN330 data sheet SLLSEQ7F, supply current, normal mode, dominant, RL = 60 ohm: 55 mA max"),
     ("+5V0", "Enclosure fan on J1002 (50 x 50 mm, 5 V)", 5.0, 100, "E",
@@ -269,7 +275,7 @@ def main():
     i12_a = i12 / 1000.0
     print(f"SINGLE POWER ENTRY (J1001 5 A / L1004 6 A -> F1001 + KV260 U1010 -> J1004):")
     print(f"  adapter worst {i12_a:.2f} A + KV260 (0.92 A idle / 3.00 A rated / 2.98 A nom ILIM / 3.19 A +7 %)")
-    print(f"  J1001 / L1004 total: 1.89 A typ, {i12_a + 3.00:.2f} A at KV260 rating, "
+    print(f"  J1001 / L1004 total: 1.90 A typ (power_audit.py), {i12_a + 3.00:.2f} A at KV260 rating, "
           f"{i12_a + 18.0 / 6.04:.2f} A at nominal ILIM, {i12_a + 3.19:.2f} A worst case")
 
     print()

@@ -53,6 +53,10 @@ TYPICAL_OVERRIDE = {
     "XC7A50T VCCINT + VCCBRAM": 420, "XC7A50T VCCAUX": 313, "XC7A50T VCCADC (XADC, filtered from VCCAUX by FB1101)": 21,
     "TCAN330 CAN transceiver, transmitting dominant into the car's 60 ohm": 5,
     "Bias tee on J961 at its current limit (JP1301 at 5 V, antenna shorted or a hungry LNA)": 0,
+    # DP83TG720S-Q1, SNLS604G 5.5 typical in SGMII; VDD1P0 200 mA at 1.029 V through U1202 at 87 % (SLUSDM0N Fig. 9-7)
+    "DP83TG720S-Q1 VDDA3P3 (through FB1201), SGMII, linked": 95,
+    "DP83TG720S-Q1 VDDIO at 3.3 V (through FB1203), SGMII": 6.5,
+    "DP83TG720S-Q1 VDD1P0 from U1202 (TPS628501-Q1): 260 mA at 1.048 V, at the buck's input": 72,
 }
 # rated output current of each rail's regulator [V, data sheets]
 RATING = {"+5V0": ("LMR33630ADDA", 3.0), "+3V3_D": ("TPS563201", 3.0), "+2V5": ("TPS562201", 2.0),
@@ -148,7 +152,7 @@ WINDOWS = [
     ("AD8352 x4 (via ferrites)", "+5V0", 3.00, 5.25, 5.50),
     ("Si549 (via FB401)", "+3V3_D", 3.135, 3.465, 3.80),
     ("ADCLK948 (via FB401), 3.3 V +-10 %", "+3V3_D", 2.97, 3.63, 3.90),
-    ("RTL8211FSI, 3.3 V +-5 % [E]", "+3V3_D", 3.135, 3.465, 3.63),
+    ("DP83TG720S-Q1 VDDA3P3, VDDIO (via FB1201, FB1203), 3.3 V +-10 %", "+3V3_D", 2.97, 3.63, 4.00),
     ("TCAN3403-Q1 (VCC and VIO)", "+3V3_D", 3.00, 3.60, 6.00),
     ("M3SWA2-34DR+ VDD", "+3V3_D", 3.00, 3.60, None),
     ("RFFC5072", "+2V8_RF", 2.70, 3.30, 3.60),
@@ -165,7 +169,7 @@ def check_windows():
         if rail == "-3V3":
             continue
         # the clock and PHY rails sit behind a ferrite: 0.05-0.10 V of extra drop at their currents [E]
-        extra = 0.05 if "FB401" in part else 0.0
+        extra = 0.05 if ("FB401" in part or "FB120" in part) else 0.0
         vmin, vmax = lo - ripple - drop - extra, hi + ripple
         ok = vmin >= rmin and vmax <= rmax
         abs_ok = amax is None or vmax < amax
@@ -580,18 +584,23 @@ def check_transients():
     p_q1010_092 = 0.92 ** 2 * 0.0135
     p_q1010_300 = 3.00 ** 2 * 0.0135
     p_q1010_319 = 3.19 ** 2 * 0.0135
-    p_l1004_189 = 1.89 ** 2 * 0.016
-    p_l1004_412 = 4.12 ** 2 * 0.016
-    p_l1004_431 = 4.31 ** 2 * 0.016
+    # adapter typical / worst case (section 1) plus the KV260 at idle / its 3.0 A rating / U1010's +7 % limit
+    _, _, _, a_typ = chain(TYPICAL_OVERRIDE)
+    _, _, _, a_wc = chain()
+    i_typ, i_rat, i_max = a_typ / 1000 + 0.92, a_wc / 1000 + 3.00, a_wc / 1000 + 3.19
+    p_l1004_189 = i_typ ** 2 * 0.016
+    p_l1004_412 = i_rat ** 2 * 0.016
+    p_l1004_431 = i_max ** 2 * 0.016
     steady = dict(
         u1010_tps26631=dict(ron_mohm=31.0, p_at_0p92a_w=round(p_u1010_092, 4), p_at_3p0a_w=round(p_u1010_300, 4), p_at_3p19a_w=round(p_u1010_319, 4)),
         q1010_dmt10h015lfg=dict(ron_mohm=13.5, p_at_0p92a_w=round(p_q1010_092, 4), p_at_3p0a_w=round(p_q1010_300, 4), p_at_3p19a_w=round(p_q1010_319, 4)),
-        l1004_cm_choke=dict(r_both_mohm=16.0, p_at_1p89a_w=round(p_l1004_189, 4), p_at_4p12a_w=round(p_l1004_412, 4), p_at_4p31a_w=round(p_l1004_431, 4)),
+        l1004_cm_choke=dict(r_both_mohm=16.0, i_typ_a=round(i_typ, 3), i_rated_a=round(i_rat, 3), i_max_a=round(i_max, 3), p_at_1p89a_w=round(p_l1004_189, 4), p_at_4p12a_w=round(p_l1004_412, 4), p_at_4p31a_w=round(p_l1004_431, 4)),
     )
     print("\n  steady-state dissipation (single-entry path):")
     print("    U1010 TPS26631 (31 mOhm):     %.3f W @ 0.92 A,  %.3f W @ 3.00 A,  %.3f W @ 3.19 A" % (p_u1010_092, p_u1010_300, p_u1010_319))
     print("    Q1010 DMT10H015 (13.5 mOhm):   %.3f W @ 0.92 A,  %.3f W @ 3.00 A,  %.3f W @ 3.19 A" % (p_q1010_092, p_q1010_300, p_q1010_319))
-    print("    L1004 (2 x 8 mOhm = 16 mOhm):  %.3f W @ 1.89 A typ, %.3f W @ 4.12 A rated, %.3f W @ 4.31 A max" % (p_l1004_189, p_l1004_412, p_l1004_431))
+    print("    L1004 (2 x 8 mOhm = 16 mOhm):  %.3f W @ %.2f A typ, %.3f W @ %.2f A rated, %.3f W @ %.2f A max"
+          % (p_l1004_189, i_typ, p_l1004_412, i_rat, p_l1004_431, i_max))
 
     RESULT["transients"] = rows
     RESULT["single_entry_steady"] = steady

@@ -24,12 +24,12 @@ J1001 (12 V, 5 A) -> L1004 (6 A CMC, both lines) -> VIN_J
        ─ U1315 LP5907-2.8 LDO ─► +2V8_RF  180 mA   Rev08 VHF/UHF front end (RX_VU sheet)
 ```
 
-Input at `+12V` (adapter only, 70 °C, maximum process, bias tee at its limit, CAN dominant, fan on): 1.12 A at 12 V, 13.4 W;
-typical 0.97 A, 11.7 W. The FPGA rails come from Vivado's power report, which the budget lacked until the Rev08 audit
+Input at `+12V` (adapter only, 70 °C, maximum process, bias tee at its limit, CAN dominant, fan on): 1.13 A at 12 V, 13.6 W;
+typical 0.98 A, 11.8 W. The FPGA rails come from Vivado's power report, which the budget lacked until the Rev08 audit
 of 18 November; four loads were also added then (Ethernet PHY, CAN transceiver, fan and bias tee,
 [AUDIT_Rev08.md](AUDIT_Rev08.md) §2.1). With the single power entry feeding the KV260 through `J1004` (§1.4; KV260
 0.92 A idle, 3.0 A brick rating, `U1010` 2.98 A nominal / 2.77 to 3.19 A at ±7 % with `R1043` 6.04 kΩ), **`J1001` and
-`L1004` carry 1.89 A typical, 4.12 A at the KV260 rating, and 4.31 A worst case** within `J1001`'s 5 A rating.
+`L1004` carry 1.90 A typical, 4.13 A at the KV260 rating, and 4.32 A worst case** within `J1001`'s 5 A rating.
 
 ---
 
@@ -121,11 +121,11 @@ link. That is why `U1010` limits the KV260 to its brick's 3 A rating (2.98 A nom
 
 | Case (`docs/sim/ground_offset.json`) | Inter-board link | Per BM20 contact | Against 0.30 A rating |
 |---|---|---|---|
-| Separate grounds, same point (1.0 m / 1.0 m) | -0.93 A | 40 mA | Pass |
-| Separate grounds, same point (0.3 m / 2.0 m) | -1.96 A | 84 mA | Pass |
+| Separate grounds, same point (1.0 m / 1.0 m) | -0.92 A | 40 mA | Pass |
+| Separate grounds, same point (0.3 m / 2.0 m) | -1.95 A | 84 mA | Pass |
 | Separate grounds, 1.0 V offset (1 m typ / max R) | 10.2 / 9.9 A | 411 mA / 355 mA | **Fail** (from 0.75 V / 0.85 V) |
-| Separate grounds, 1.0 V offset (0.3 m / 3.0 m typ) | 17.7 / 5.0 A | 714 mA / 203 mA | **Fail** on 0.3 m (from 0.40 V) / Pass on 3 m (1.60 V) |
-| Separate grounds, KV260 ground wire lost | 3.00 A | 129 mA | Pass (surviving jack 4.12 A) |
+| Separate grounds, 1.0 V offset (0.3 m / 3.0 m typ) | 17.7 / 5.0 A | 714 mA / 203 mA | **Fail** on 0.3 m (from 0.40 V) / Pass on 3 m (1.65 V) |
+| Separate grounds, KV260 ground wire lost | 3.00 A | 129 mA | Pass (surviving jack 4.13 A) |
 | Single entry, typical KV260 load (0.92 A) | -0.89 A | 38 mA | Pass |
 | Single entry, at `U1010` limit (3.19 A) | -3.09 A | 132 mA | Pass |
 | Single entry, contacts at 100 mΩ maximum | -2.88 A | 109 mA | Pass |
@@ -149,7 +149,7 @@ Topology (`KVPWR` sheet). `J1001` passes both +12 V and return through `L1004` (
 
 | Part / Setting | Value and formula | Margin and datasheet reference |
 |---|---|---|
-| `L1004` | `ZEGMCM9070-501T` (C53154905, Coilmaster SMM9070-501 equiv.): 600 Ω at 100 MHz (450 Ω min), 6 A, 2 x 8 mΩ max (16 mΩ total), 80 V | Carries 1.89 A typ / 4.12 A rated / 4.31 A worst vs 6 A (0.057 W / 0.272 W / 0.297 W both windings). Pads 1-2 `GND`, 3-4 `+12V`, dotted ends on jack side |
+| `L1004` | `ZEGMCM9070-501T` (C53154905, Coilmaster SMM9070-501 equiv.): 600 Ω at 100 MHz (450 Ω min), 6 A, 2 x 8 mΩ max (16 mΩ total), 80 V | Carries 1.90 A typ / 4.13 A rated / 4.32 A worst vs 6 A (0.058 W / 0.273 W / 0.299 W both windings). Pads 1-2 `GND`, 3-4 `+12V`, dotted ends on jack side |
 | `Q1010`, `Q1011` | `DMT10H015LFG` (100 V, 13.5 mΩ, source on `VIN_J`) + `2N7002` (>= 15 V VDS, Ciss <= 50 pF, VGS 20 V) | Reverse polarity to -60 V (SLVSE94G §8.3.5, §9.2.2.6). `Q1010` sees 57.3 V peak VDS in pulse 1 (0.011 W at 0.92 A, 0.122 W at 3.00 A, 0.137 W at 3.19 A) |
 | `U1010` | `TPS26631PWPR` (C2866319): `MODE` = `GND` (auto-retry), `SHDN` open (2.7 V internal enable), `PGTH` = `GND`, `IMON`/`FLT` open | Active current limit with 2x IOL pulse support (SLVSE94G §8.3.7.1.2). 0.026 W at 0.92 A, 0.279 W at 3.00 A, 0.315 W at 3.19 A |
 | `R1040`, `R1041`, `R1042` | 316 kΩ / 24.9 kΩ / 30.9 kΩ (Rsum = 371.8 kΩ): OVP 14.44 V rising / 13.50 V falling (±2 %), UVLO 8.00 V rising / 7.48 V falling | SLVSE94G §8.3.3 requires R1 >= 300 kΩ (316 kΩ) between `IN_SYS` and `UVLO` with reverse polarity. Equations 9-10 (§9.2.2.2) keep `+12V_KV` under KV260's 16 V `SMAJ16A` |
@@ -212,8 +212,8 @@ adapter cut-off limits:
      above 13.2 V `[V]`, so even a steady 13.5 V `[V]` alternator bus drops the KV260 without upstream regulation.
    - Adapter (`SNOSDE0A`, `SNVSAN3F`): `LM74502-Q1` (`Q1001`/`Q1003`) `VS` POR falls at 3.2 V `[V]` (3.9 V rising) and
      has no reverse-current blocking comparator. Downstream `LMR33630ADDA` (`+5V0` = 5.016 V, `Dmax` = 0.98,
-     `R_HS max` = 160 mΩ, `L` DCR = 30 mΩ) drops out at `Vmin_adp` = 5.59 V `[V]` worst case at 2.409 A `[V]` (5.39 V
-     typ; 5.06 V at the `TPS56x` 4.5 V floor), drawing 11.7 W typical / 13.4 W worst case `[V]`.
+     `R_HS max` = 160 mΩ, `L` DCR = 30 mΩ) drops out at `Vmin_adp` = 5.59 V `[V]` worst case at 2.448 A `[V]` (5.39 V
+     typ; 5.07 V at the `TPS56x` 4.5 V floor), drawing 11.8 W typical / 13.6 W worst case `[V]`.
 
 3. Hold-up energy (`E = P x t`), capacitance (`C = 2 x E / (V0^2 - Vmin^2)`), `U1010` start-up check, and Nichicon
    `UHE` 25 V radial bank sizing (`CAT.8100M`: `UHE1E102MHD6` 1000 uF 25 V, 12.5 x 20 mm, 35 mΩ, 1.90 A rms;
@@ -222,16 +222,16 @@ adapter cut-off limits:
 | Event (V0 -> Vmin) | `E_KV` typ / bnd | `C_KV` typ / bnd (7.48 V) | `C_ADP` typ / wst (5.59 V) | `U1010` recharge | `UHE` 25 V cans (typ..bnd) | Fits case |
 |---|---|---|---|---|---|---|
 | Pulse 2a (+112 V, 1.35 ms) | 0.015 / 0.032 J | 0.24 / 0.51 mF | 0.02 / 0.02 mF | 5.5 ms (**PASS**) | 1..1 x `UHE1E102MHD6` (3.1 cm3) | Yes (above PCB) |
-| Pulse 1 spike alone (2 ms, unrealistic) | 0.022 / 0.048 J | 0.35 / 0.75 mF | 0.31 / 0.35 mF | 5.5 ms (**PASS**) | 1..1 x `UHE1E472MHD` (10.2 cm3) | No |
-| Pulse 1 disconnect (t2 = 200 ms) | 2.22 / 4.82 J | 35.17 / 76.22 mF | 30.99 / 35.50 mF | 141.6 ms (**FAIL**) | 16..24 x `UHE1E472MHD` (163.8 cm3) | No |
-| Load Dump B (35 V, 400 ms) | 4.41 / 9.56 J | 69.82 / 151.31 mF | 61.99 / 70.99 mF | 281.1 ms (**FAIL**) | 30..48 x `UHE1E472MHD` (307.2 cm3) | No |
-| Load Dump A (87 V, 757 ms > OVP) | 8.33 / 18.05 J | 131.80 / 285.64 mF | 75.16 / 86.08 mF | 530.7 ms (**FAIL**) | 47..80 x `UHE1E472MHD` (481.3 cm3) | No |
-| Jump Start (24 V, 60 s) | 660.0 / 1430.4 J | 10.45 / 22.64 F | 9.30 / 10.65 F | 42.1 s (**FAIL**) | 4489..7083 x `UHE1E472MHD` (46.0 L) | No |
-| Reverse Battery (-14 V, 60 s) | 660.0 / 1430.4 J | 10.45 / 22.64 F | 9.30 / 10.65 F | 42.1 s (**FAIL**) | 4489..7083 x `UHE1E472MHD` (46.0 L) | No |
+| Pulse 1 spike alone (2 ms, unrealistic) | 0.022 / 0.048 J | 0.35 / 0.75 mF | 0.31 / 0.36 mF | 5.5 ms (**PASS**) | 1..1 x `UHE1E472MHD` (10.2 cm3) | No |
+| Pulse 1 disconnect (t2 = 200 ms) | 2.22 / 4.82 J | 35.17 / 76.22 mF | 31.26 / 36.03 mF | 141.6 ms (**FAIL**) | 16..24 x `UHE1E472MHD` (163.8 cm3) | No |
+| Load Dump B (35 V, 400 ms) | 4.41 / 9.56 J | 69.82 / 151.31 mF | 62.52 / 72.05 mF | 281.1 ms (**FAIL**) | 31..48 x `UHE1E472MHD` (317.4 cm3) | No |
+| Load Dump A (87 V, 757 ms > OVP) | 8.33 / 18.05 J | 131.80 / 285.64 mF | 75.80 / 87.36 mF | 530.7 ms (**FAIL**) | 47..80 x `UHE1E472MHD` (481.3 cm3) | No |
+| Jump Start (24 V, 60 s) | 660.0 / 1430.4 J | 10.45 / 22.64 F | 9.38 / 10.81 F | 42.1 s (**FAIL**) | 4523..7117 x `UHE1E472MHD` (46.3 L) | No |
+| Reverse Battery (-14 V, 60 s) | 660.0 / 1430.4 J | 10.45 / 22.64 F | 9.38 / 10.81 F | 42.1 s (**FAIL**) | 4523..7117 x `UHE1E472MHD` (46.3 L) | No |
 | Cranking Level I (8.0 V min, 1 s) | 0 / 0 J | 0 / 0 mF | 0 / 0 mF | 0 ms (**PASS**) | 0 cans | Yes (stock C) |
 | Cranking Level IV (6.0 V, 10 s) | 111.32 / 241.26 J | 2527 / 5476 mF | 0 / 0 mF | 10.2 s (**FAIL**) | 538..1166 x `UHE1E472MHD` (5.51 L) | No |
-| Cranking Level II (4.5 V, 10 s) | 111.32 / 241.26 J | 2527 / 5476 mF | 7.89 / 9.03 mF | 10.2 s (**FAIL**) | 540..1168 x `UHE1E472MHD` (5.53 L) | No |
-| Cranking Level III (3.0 V, 1 s) | 12.43 / 26.94 J | 282.15 / 611.49 mF | 234.51 / 268.59 mF | 1.14 s (**FAIL**) | 118..188 x `UHE1E472MHD` (1.21 L) | No |
+| Cranking Level II (4.5 V, 10 s) | 111.32 / 241.26 J | 2527 / 5476 mF | 7.95 / 9.17 mF | 10.2 s (**FAIL**) | 540..1168 x `UHE1E472MHD` (5.53 L) | No |
+| Cranking Level III (3.0 V, 1 s) | 12.43 / 26.94 J | 282.15 / 611.49 mF | 236.52 / 272.60 mF | 1.14 s (**FAIL**) | 119..189 x `UHE1E472MHD` (1.22 L) | No |
 
 4. Why bulk hold-up fails thermal start-up, enclosure fit, and back-feed checks:
    - `U1010` thermal SOA (`SLVSE94G`): `C1093` = 22 nF `[V]` sets a 2.19 V/ms ramp (5.49 ms to 12 V), hitting the 2.98 A
@@ -245,13 +245,13 @@ adapter cut-off limits:
      the fan envelope. Only 1 x `UHE1E102MHD6` (12.5 x 20 mm, Pulse 2a) fits vertically outside the fan envelope; `UHE1E472MHD`
      (16 x 40 mm) and 16 to 1168-can banks cannot fit in the enclosure.
    - 4-node solver bank checks (`ride_through.json`): `Pulse 2a` with 1 mF on `+12V_KV` + 0.1 mF on `+12V` holds 10.70 to
-     13.54 V / 10.95 to 17.83 V. For `Pulse 1` (t2 = 200 ms), the closed-form 8 x 4.7 mF = 37.6 mF per rail still drops to
-     7.39 V on `+12V_KV` and 5.47 V on `+12V` because of IR drop and `U1010`'s 1.83 ms turn-on delay; 9 x 4.7 mF = 42.3 mF
-     per rail is needed to hold 8.28 V / 6.83 V. `Load Dump B` (400 ms) holds with 16 x 4.7 mF = 75.2 mF per rail (8.06 V /
-     12.53 V), and `Cranking Level I` rides through on stock 47 uF / 28.6 uF (7.73 V / 7.67 V). Because `LM74502-Q1` lacks
+     13.54 V / 10.90 to 17.83 V. For `Pulse 1` (t2 = 200 ms), the closed-form 8 x 4.7 mF = 37.6 mF per rail still drops to
+     7.39 V on `+12V_KV` and 5.25 V on `+12V` because of IR drop and `U1010`'s 1.83 ms turn-on delay; 9 x 4.7 mF = 42.3 mF
+     per rail is needed to hold 8.28 V / 6.68 V. `Load Dump B` (400 ms) holds with 16 x 4.7 mF = 75.2 mF per rail (8.06 V /
+     12.46 V), and `Cranking Level I` rides through on stock 47 uF / 28.6 uF (7.72 V / 7.67 V). Because `LM74502-Q1` lacks
      reverse-current blocking, an unmodified adapter bank back-feeds into the 4.5 V Level II cranking bus and drops `+12V`
-     to 4.06 V; adding upstream reverse blocking lets 2.70 F (KV260) + 12 mF (adapter) hold 7.89 V / 5.93 V across Level II,
-     and 300 mF + 282 mF hold 7.76 V / 6.25 V across Level III.
+     to 4.05 V; adding upstream reverse blocking lets 2.70 F (KV260) + 12 mF (adapter) hold 7.89 V / 5.90 V across Level II,
+     and 300 mF + 282 mF hold 7.76 V / 6.14 V across Level III.
 
 5. Upstream automotive buck-boost converter specification (single external module before `J1001`):
    - **Feed `J1001` from a 4-switch automotive buck-boost converter (4.3 to 36 V continuous input, regulated 12.0 V +-2 %
@@ -333,7 +333,7 @@ Rev09 replaces the X5R input bulk (G2: X5R stops at 85 C): `C1001` is now 22 uF 
 25 V X6S (1206), 16.5 uF effective at 12 V. The harness plus `L1004` (1 uH or 2 uH [E] plus 50 nH leakage,
 2 x 8 mOhm) feed `VIN_J`, where two constant-power loads hang:
 
-- `U1001` behind `F1001` and the `LM74502` FETs: 13.4 W worst.
+- `U1001` behind `F1001` and the `LM74502` FETs: 13.6 W worst.
 - The KV260 behind `Q1010`/`U1010`, the jumper and its own `MP5016`: up to 36 W, or 3.19 A x V once `U1010` limits.
 
 The KV260's own input capacitance sits on that path through about 0.1 ohm and damps the filter:

@@ -185,15 +185,15 @@ def device_thresholds():
     v5_adp = 5.016
     lmr_rpath_wst = 0.160 + 0.030
     lmr_rpath_typ = 0.095 + 0.030
-    lmr_min_wst = (v5_adp + 2.409 * lmr_rpath_wst) / 0.98   # 5.586 V
-    lmr_min_typ = (v5_adp + 2.099 * lmr_rpath_typ) / 0.98   # 5.386 V
-    lmr_450_wst = (4.50 + 2.409 * lmr_rpath_wst) / 0.98     # 5.059 V
+    lmr_min_wst = (v5_adp + 2.448 * lmr_rpath_wst) / 0.98   # 5.593 V (power_budget.py, +5V0 worst)
+    lmr_min_typ = (v5_adp + 2.115 * lmr_rpath_typ) / 0.98   # 5.388 V (power_audit.py, +5V0 typical)
+    lmr_450_wst = (4.50 + 2.448 * lmr_rpath_wst) / 0.98     # 5.066 V
 
     vmin_kv = uv_f                                # 7.476 V (higher of 7.476 V and 5.62 V)
-    vmin_adp = lmr_min_wst                        # 5.586 V
+    vmin_adp = lmr_min_wst                        # 5.593 V
     p_kv_typ = 11.0                               # [E]
     p_kv_bnd = iol_max * vmin_kv                  # 23.84 W [V] bound at Vmin
-    p_adp_typ, p_adp_wst = 11.7, 13.4             # [V]
+    p_adp_typ, p_adp_wst = 11.8, 13.6             # [V] power_audit.py
 
     return dict(
         u1010=dict(
@@ -229,7 +229,7 @@ def device_thresholds():
 def run_transient(src_fn, ri, sched, disconnect=False, v0=13.5,
                   c12=47e-6*0.5+10e-6*0.5+0.22e-6*0.5, esr12=0.0,
                   ckv=47e-6, esrkv=0.0,
-                  p_adp=13.4, p_kv=11.0,
+                  p_adp=13.6, p_kv=11.0,
                   adp_reverse_block=False,
                   upstream=None):
     """Backward-Euler 4-node solver reusing pa._solve4 and pa.TVS."""
@@ -555,7 +555,7 @@ def main():
     for cid, label, ckv_b, esrk, c12_b, esr12, rb in checks:
         fn, ri, sched, disc, _, v0 = pulse_wave(cid)
         _, r = run_transient(fn, ri, sched, disc, v0=v0, c12=c12_b, esr12=esr12,
-                             ckv=ckv_b, esrkv=esrk, p_adp=13.4, p_kv=11.0, adp_reverse_block=rb)
+                             ckv=ckv_b, esrkv=esrk, p_adp=13.6, p_kv=11.0, adp_reverse_block=rb)
         solver_holdup.append(dict(label=label, ckv_mf=round(ckv_b*1e3, 2), c12_mf=round(c12_b*1e3, 2),
                                   rev_block=rb, **r))
         print(f"  {label:64s} -> +12V={r['v12_min']:5.2f}..{r['v12_max']:5.2f} V ({'OK' if r['adp_uv_ok'] else 'DROP'}), "

@@ -8,8 +8,8 @@
   "ffc_ohm": 0.122,
   "pmod_ohm": 0.07200000000000001,
   "i_adapter_A": [
-   0.97,
-   1.12
+   0.98,
+   1.13
   ],
   "i_kv260_A": [
    0.92,
@@ -24,34 +24,34 @@
  },
  "same_point": {
   "1.0m/1.0m": {
-   "link_A": -0.9295312471155982,
-   "per_contact_A": 0.03985105264663336
+   "link_A": -0.9245869319713672,
+   "per_contact_A": 0.0396390789623428
   },
   "0.3m/2.0m": {
-   "link_A": -1.9565779602215763,
-   "per_contact_A": 0.08388280818098828
+   "link_A": -1.9541193484219361,
+   "per_contact_A": 0.0837774020759551
   },
   "2.0m/0.3m": {
-   "link_A": 0.09567498663942112,
-   "per_contact_A": 0.004101797482725563
+   "link_A": 0.10311479491202075,
+   "per_contact_A": 0.004420758455874382
   }
  },
  "ground_loss": {
   "KV260 wire lost": {
    "link_A": 3.0000000000000098,
    "per_contact_A": 0.12861661005036942,
-   "surviving_jack_A": 4.12
+   "surviving_jack_A": 4.13
   },
   "adapter wire lost": {
-   "link_A": 1.119999999999995,
-   "per_contact_A": 0.048016867752137544,
-   "surviving_jack_A": 4.12
+   "link_A": 1.1300000000000123,
+   "per_contact_A": 0.048445589785639516,
+   "surviving_jack_A": 4.13
   }
  },
  "single_entry": {
   "jumper_ohm": 0.033135,
   "per_contact_A": 0.13247753306456314,
-  "input_A": 4.33,
+  "input_A": 4.34,
   "link_A": -3.090056556754578,
   "typical_load": {
    "link_A": -0.8856236860480465,
@@ -119,14 +119,14 @@
  "offset_at_rating_V": {
   "separate_0p3m_typ": 0.40000000000000036,
   "separate_1m_typ": 0.75,
-  "separate_3m_typ": 1.6,
+  "separate_3m_typ": 1.6500000000000004,
   "separate_1m_max": 0.8500000000000001
  },
  "per_contact_at_1V": {
-  "separate_1m_typ": 0.411083424434026,
-  "separate_1m_max": 0.3552795962183397,
-  "separate_0p3m_typ": 0.7141465191793411,
-  "separate_3m_typ": 0.20256821455931034,
+  "separate_1m_typ": 0.4108714507497391,
+  "separate_1m_max": 0.3550963975766841,
+  "separate_0p3m_typ": 0.7139364968015632,
+  "separate_3m_typ": 0.20235489832591458,
   "single_entry": 0.13247753306456314
  },
  "home_50Hz": {
@@ -163,73 +163,73 @@
  },
  "vfe_two_cables": {
   "0.5m/0.5m": {
-   "link_A": 0.8380498170392662,
-   "per_contact_A": 0.0359290421736408,
-   "adapter_ground_V": 0.09486751363555222,
-   "kv260_ground_V": 0.09594538490076145
+   "link_A": 0.832677596210412,
+   "per_contact_A": 0.0356987232298244,
+   "adapter_ground_V": 0.09509172953639405,
+   "kv260_ground_V": 0.09616269123328879
   },
   "0.5m/0.5m contacts at max": {
-   "link_A": 0.8154518475332129,
-   "per_contact_A": 0.030868307542972758,
-   "adapter_ground_V": 0.09377264201298421,
-   "kv260_ground_V": 0.09685947276728149
+   "link_A": 0.8102244883581624,
+   "per_contact_A": 0.030670429849591892,
+   "adapter_ground_V": 0.09400387646095307,
+   "kv260_ground_V": 0.09707091944591226
   },
   "1.0m/1.0m": {
-   "link_A": 0.8769858878004658,
-   "per_contact_A": 0.03759831731696973,
-   "adapter_ground_V": 0.11762246879144735,
-   "kv260_ground_V": 0.11875041831095644
+   "link_A": 0.871683697431715,
+   "per_contact_A": 0.03737100073327958,
+   "adapter_ground_V": 0.11789916977872768,
+   "kv260_ground_V": 0.11902029980072606
   },
   "1.0m/1.0m contacts at max": {
-   "link_A": 0.8576892775664671,
-   "per_contact_A": 0.0324671732320203,
-   "adapter_ground_V": 0.1164858984486648,
-   "kv260_ground_V": 0.11973261577186683
+   "link_A": 0.8525037530441668,
+   "per_contact_A": 0.032270879157501736,
+   "adapter_ground_V": 0.11676947105430156,
+   "kv260_ground_V": 0.11999655897005174
   },
   "0.3m/2.0m": {
-   "link_A": 1.5414239064786988,
-   "per_contact_A": 0.06608423916729575,
-   "adapter_ground_V": 0.11782123633981172,
-   "kv260_ground_V": 0.11980376351483059
+   "link_A": 1.5376516291906013,
+   "per_contact_A": 0.06592251332830738,
+   "adapter_ground_V": 0.11809693762426729,
+   "kv260_ground_V": 0.12007461302411651
   },
   "0.3m/2.0m contacts at max": {
-   "link_A": 1.509281719653949,
-   "per_contact_A": 0.057132707997656906,
-   "adapter_ground_V": 0.11639830172908057,
-   "kv260_ground_V": 0.12211157252884626
+   "link_A": 1.5055881029087639,
+   "per_contact_A": 0.056992888953796554,
+   "adapter_ground_V": 0.1166774853157711,
+   "kv260_ground_V": 0.12237677421115076
   },
   "2.0m/0.3m": {
-   "link_A": 0.23050088375275093,
-   "per_contact_A": 0.009882080760631,
-   "adapter_ground_V": 0.10776997052346916,
-   "kv260_ground_V": 0.1080664329462881
+   "link_A": 0.22370107061538821,
+   "per_contact_A": 0.009590557789063148,
+   "adapter_ground_V": 0.10802534543510812,
+   "kv260_ground_V": 0.10831306216878002
   },
   "2.0m/0.3m contacts at max": {
-   "link_A": 0.22569441718783204,
-   "per_contact_A": 0.008543489970083418,
-   "adapter_ground_V": 0.10738641449158905,
-   "kv260_ground_V": 0.10824076348859739
+   "link_A": 0.21903639558706375,
+   "per_contact_A": 0.008291455642094601,
+   "adapter_ground_V": 0.10765310436784777,
+   "kv260_ground_V": 0.10848224993205723
   },
   "KV260 cable ground open": {
-   "link_A": 3.209999740834411,
-   "per_contact_A": 0.137619761642895,
-   "adapter_ground_V": 0.25503698473514685,
-   "kv260_ground_V": 0.2591655775844337
+   "link_A": 3.2099997402454044,
+   "per_contact_A": 0.137619761617643,
+   "adapter_ground_V": 0.2556259847004547,
+   "kv260_ground_V": 0.259754577548984
   },
   "adapter cable ground open": {
-   "link_A": -1.11999977816249,
-   "per_contact_A": 0.04801685824147492,
-   "adapter_ground_V": 0.22183749445571643,
-   "kv260_ground_V": 0.22039698870847219
+   "link_A": -1.1299997776406576,
+   "per_contact_A": 0.048445580252604044,
+   "adapter_ground_V": 0.22235935608948754,
+   "kv260_ground_V": 0.22090598868190942
   },
   "0.3m/2.0m one contact at a third": {
-   "per_contact_A": 0.17794075059807718,
-   "worst_contact_W": 0.0004749436608511066
+   "per_contact_A": 0.17750528190624823,
+   "worst_contact_W": 0.0004726218765692498
   },
   "home earthed monitor 1 V, 1 m/1 m": {
    "loop_A": 3.0830182136636957,
    "link_ac_A": 1.4126477903063626,
-   "per_contact_A": 0.07128498858535014
+   "per_contact_A": 0.07116535553450666
   }
  }
 }
