@@ -6238,7 +6238,7 @@
 	(symbol
 		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 120.65 86.36 0)
-		(unit 3)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6291,17 +6291,17 @@
 				)
 			)
 		)
-		(pin "3"
+		(pin "2"
 			(uuid "bbc5613b-39a1-5fe8-ba79-7681c38fdec4")
 		)
-		(pin "S3"
+		(pin "S2"
 			(uuid "4367ff25-8bdd-52ca-b998-0ec0ae613f8f")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
 					(reference "J902")
-					(unit 3)
+					(unit 2)
 				)
 			)
 		)
@@ -12760,7 +12760,7 @@
 	(symbol
 		(lib_id "kv260-ias2rf:HFM_Quad")
 		(at 326.39 111.76 0)
-		(unit 2)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12813,17 +12813,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "a5d6b48d-610b-5e55-92db-9650ae6a6db7")
 		)
-		(pin "S2"
+		(pin "S3"
 			(uuid "506eed3d-8fcc-5c58-bf27-3566cdef0a3f")
 		)
 		(instances
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/388f8fcb-a039-5966-b84c-c0dd05bb2489"
 					(reference "J902")
-					(unit 2)
+					(unit 3)
 				)
 			)
 		)
