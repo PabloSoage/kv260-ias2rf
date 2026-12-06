@@ -399,9 +399,13 @@ MDIO stays open-drain from the FPGA, with R1213 as the pull-up. ETH_RSTN is driv
 - **The MDI path from the PHY's pins to J1201** (three sections: PHY to L1201, L1201 to the DC blocks, DC blocks
   to the jack) loses about 0.16 dB at 500 MHz in all.
 - **The jack section is the weakest:** Sdd11 −22 / −16 dB and mode conversion Scd21 −30 / −24 dB at 0.5 / 1 GHz,
-  against −38 to −46 dB of conversion for the other two sections, and 19 ps of skew. `ETH_MDI_P` runs over
-  `R1203`'s pad on its way to the jack and meets the pad and the jack's pin at their edges. A route to the pin
-  centres is the change to make if the link's mode conversion matters on the bench `[E]`.
+  against −38 to −46 dB of conversion for the other two sections, and 19 ps of skew. `ETH_MDI_P` ran over
+  `R1203`'s pad on its way to the jack and met the pad and the jack's pin at their edges. Since then both legs
+  run from pad centre to pin centre, mirrored about the pair's axis, the same length (18.12 mm); the section is
+  re-simulated in the post-layout run `[E]`.
+- **SGRX skew, PHY to FPGA.** The batch measured −27 ps on the PHY-side section and −32 ps on the FPGA side (P
+  early). The PHY side is now matched: +4.0 mm on P, on In5. The FPGA side has no room for a bump without moving
+  other nets, so −32 ps stays (4 % of the 800 ps bit) `[E]`.
 - **SGMII eyes at 1.25 Gb/s, with TI's IBIS model of the PHY.** Height / width at ±50 mV, typical corner:
   - PHY to FPGA: 301 mV / 321 ps of the 800 ps bit. That figure is set by the FPGA input model at its typical
     corner, which rings after each edge. The same model's other corners give 438 and 681 ps. Its typical data
