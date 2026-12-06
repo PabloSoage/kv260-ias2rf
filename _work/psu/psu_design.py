@@ -213,11 +213,12 @@ def compensation(v):
     f_cz = 1.5 * f_pole
     r_comp = 2 * math.pi * f_bw / c["gm_ea"] * (v["R_FBB"] + v["R_FBT"]) / v["R_FBB"] * \
         c["a_cs"] * v["R_CS"] * COUT_EFF / (1 - dmax)
-    r_comp_e = e96(r_comp)
+    r_comp_rule = e96(r_comp)
+    r_comp_e = getattr(P, "R_COMP_FITTED", r_comp_rule)
     c_comp = 1 / (2 * math.pi * f_cz * r_comp_e)
     c_pcomp = 1 / (2 * math.pi * 10 * f_bw * r_comp_e)
     return {"io_max": io_max, "dmax": dmax, "f_rhpz": f_rhpz, "f_bw": f_bw, "f_pole_boost": f_pole, "f_cz": f_cz,
-            "R_COMP": r_comp_e, "C_COMP": e12(c_comp), "C_PCOMP": e12(c_pcomp), "C_OUT_eff": COUT_EFF,
+            "R_COMP": r_comp_e, "R_COMP_rule": r_comp_rule, "C_COMP": e12(c_comp), "C_PCOMP": e12(c_pcomp), "C_OUT_eff": COUT_EFF,
             "C_OUT_esr": COUT_ESR}
 
 
@@ -233,7 +234,7 @@ def efuses():
     out["divider"] = {"R1": 316e3, "R2": 24.9e3, "R3": 30.9e3, "ovp_rise": 14.44, "uvlo_rise": 8.00}
     p_k = P.I_KV_LIMIT ** 2 * R_EFUSE
     p_a = P.I_ADAPTER_MAX ** 2 * R_EFUSE
-    out["loss_W"] = {"U4 at 3.19 A": p_k, "U3 at 1.12 A": p_a}
+    out["loss_W"] = {"U4 at 3.19 A": p_k, "U3 at 1.13 A": p_a}
     out["tj_C_at_70C"] = {"U4": 70 + p_k * t["rth_ja"], "U3": 70 + p_a * t["rth_ja"]}
     return out
 

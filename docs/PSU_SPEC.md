@@ -38,7 +38,7 @@ current across the BM20 ground contacts, because the link (1.3 mOhm) is far lowe
 two cables from this board, both returns meet on its ground and each cable carries its own board's return; the BM20
 link carries only the difference of the two cables' drops (`_work/power/ground_offset.py`, `vfe_two_cables`):
 
-| Case, worst currents (adapter 1.12 A, KV260 3.19 A) | Per BM20 contact | Against 0.3 A |
+| Case, worst currents (adapter 1.13 A, KV260 3.19 A) | Per BM20 contact | Against 0.3 A |
 |---|---|---|
 | Cables 0.5 m / 0.5 m | 36 mA | Pass |
 | Cables 1.0 m / 1.0 m | 38 mA | Pass |
@@ -79,15 +79,15 @@ U3 / U4: ILIM 9.09 k and 6.04 k, UVLO/OVP 316 k / 24.9 k / 30.9 k, dVdT 22 nF.
 
 ### 4.1 Steady state (`psu_design.py`, `docs/sim/psu_design.png`)
 
-| VIN | Mode | Worst load 51.7 W: efficiency, loss | Input current | Inductor peak |
+| VIN | Mode | Worst load 52.1 W: efficiency, loss | Input current | Inductor peak |
 |---|---|---|---|---|
-| 6.0 V | boost | 91.7 %, 4.69 W | 9.44 A | 11.2 A |
-| 9.0 V | boost | 95.5 %, 2.42 W | 6.04 A | 7.3 A |
-| 12.0 V | buck-boost | 95.8 %, 2.26 W | 4.52 A | 7.9 A |
-| 13.5 V | buck | 97.3 %, 1.46 W | 3.96 A | 5.1 A |
+| 6.0 V | boost | 91.7 %, 4.71 W | 9.46 A | 11.2 A |
+| 9.0 V | boost | 95.5 %, 2.43 W | 6.06 A | 7.3 A |
+| 12.0 V | buck-boost | 95.8 %, 2.27 W | 4.53 A | 7.9 A |
+| 13.5 V | buck | 97.3 %, 1.46 W | 3.97 A | 5.1 A |
 | 24 V | buck | 96.8 %, 1.70 W | 2.24 A | 7.7 A |
-| 36 V | buck | 96.1 %, 2.10 W | 1.50 A | 8.9 A |
-| 48 V (load dump clamp) | buck | 95.3 %, 2.54 W | 1.09 A | 9.5 A |
+| 36 V | buck | 96.1 %, 2.10 W | 1.51 A | 8.9 A |
+| 48 V (load dump clamp) | buck | 95.3 %, 2.55 W | 1.09 A | 9.5 A |
 
 Output ripple 2.6 mV at 13.5 V, 26 mV at 6 V (boost). Cranking at the board, with 1 m of 16 AWG each way and the
 input path's resistance: Level I (8.0 V) 7.6 V and 7.7 A at the worst load; Level II (4.5 V) 3.7 V and 15.8 A
@@ -116,7 +116,7 @@ cut-off (the adapter 5.59 V, the KV260 5.48 V), each standard's own waveform and
 
 | Event | Typical load: KV260 / adapter | Worst load: KV260 / adapter | Input (A) min..max | After U1 max | +12V min..max | Stress (worst load) |
 |---|---|---|---|---|---|---|
-| ISO 7637-2 pulse 1 (-150 V, 10 ohm, then 200 ms disconnected) | resets / resets | resets / resets | -30.6..13.9 V | 13.7 V | 7.45..12.03 V | D1+D2 365 W, 0.19 J |
+| ISO 7637-2 pulse 1 (-150 V, 10 ohm, then 200 ms disconnected) | resets / resets | resets / resets | -30.6..13.9 V | 13.7 V | 7.41..12.03 V | D1+D2 365 W, 0.19 J |
 | ISO 7637-2 pulse 2a (+112 V, 2 ohm, 50 us) | runs / runs | runs / runs | 13.2..23.2 V | 22.6 V | 12.00..12.03 V | none |
 | ISO 7637-2 pulse 3a (-220 V, 50 ohm, 0.1 us) | runs / runs | runs / runs | 12.8..13.3 V | 13.3 V | 12.00..12.03 V | none |
 | ISO 7637-2 pulse 3b (+150 V, 50 ohm, 0.1 us) | runs / runs | runs / runs | 12.8..13.3 V | 13.3 V | 12.00..12.03 V | none |
@@ -126,14 +126,14 @@ cut-off (the adapter 5.59 V, the KV260 5.48 V), each standard's own waveform and
 | Reverse battery (-14 V) | resets / resets | resets / resets | -14.0..13.2 V | 13.2 V | 7.48..12.03 V | none |
 | Cranking Level I (8.0 V) | runs / runs | runs / runs | 7.4..11.6 V | 11.6 V | 12.00..12.03 V | Q1 1 W, 0.5 J |
 | Cranking Level II (4.5 V, then 6.5 V for 10 s) | runs / runs | resets / resets | 3.5..11.6 V | 11.6 V | 7.43..12.03 V | Q1 4 W, 18.9 J |
-| Cranking Level III (3.0 V) | resets / resets | resets / resets | 3.0..11.6 V | 11.6 V | 7.38..12.03 V | Q1 4 W, 3.3 J |
-| Cranking Level IV (6.0 V, 6.5 V for 10 s) | runs / runs | runs / runs | 5.0..11.6 V | 11.6 V | 12.00..12.03 V | Q1 2 W, 11.6 J |
+| Cranking Level III (3.0 V) | resets / resets | resets / resets | 3.0..11.6 V | 11.6 V | 7.32..12.03 V | Q1 4 W, 3.3 J |
+| Cranking Level IV (6.0 V, 6.5 V for 10 s) | runs / runs | runs / runs | 5.0..11.6 V | 11.6 V | 12.00..12.03 V | Q1 2 W, 11.7 J |
 | A short on the KV260 output (`J3`) | resets / runs | resets / runs | 13.3..13.3 V | 13.3 V | 12.00..12.01 V | none |
 
 Notes: ISO 7637-2's generator resistance (Ri) is applied while its pulse lasts; the supply's own (10 mOhm) outside
 it. For Load Dump A the alternator's 1 ohm is applied while the dump is above 20 V: a 55 W load cannot be fed through
 1 ohm from 13.5 V at all (13.5^2 / 4 = 45 W at best), in any design. Cranking Level II at the worst load resets
-both boards because the input current limit (16.3 A) then leaves about 46 W; at the typical load (22.7 W) they run.
+both boards because the input current limit (16.3 A) then leaves about 46 W; at the typical load (22.8 W) they run.
 
 ## 5. Thermal (`psu_thermal.py`, `docs/sim/psu_thermal.png`)
 

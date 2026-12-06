@@ -79,7 +79,7 @@ def losses(vin, pout):
            "Q6": l["Q5"], "U2": l["U2 drivers + LDO"], "L1": l["L1 copper"] + l["L1 core"],
            "L2": l["L2 filter"] * 1.5 / 2.38, "L3": l["L2 filter"] * 0.88 / 2.38, "R1": l["R_CS"], "R2": l["R_ISNS"],
            "C17": l["C_IN ESR"] / 2, "C18": l["C_IN ESR"] / 2,
-           "U3": ef["loss_W"]["U3 at 1.12 A"], "U4": ef["loss_W"]["U4 at 3.19 A"]}
+           "U3": ef["loss_W"]["U3 at 1.13 A"], "U4": ef["loss_W"]["U4 at 3.19 A"]}
     return out, op
 
 

@@ -21,10 +21,13 @@ VIN_CLAMP = 50.0            # [C] the load dump clamp's worst level (D2 at its m
 FSW = 400e3                 # [C] switching frequency; DRSS spreads it by +-7.8 % (LM5177 SNVSBU4F 7.3.17) [V]
 
 # loads (constant power; each board's own data)
-P_ADAPTER = {"typ": 11.7, "max": 13.4}      # W [V] AUDIT_Rev08 2.1
-I_ADAPTER_MAX = 1.12                        # A at 12 V [V]
+P_ADAPTER = {"typ": 11.8, "max": 13.6}      # W [V] power_audit.py (Rev09 PHY)
+I_ADAPTER_MAX = 1.13                        # A at 12 V [V]
 P_KV260 = {"typ": 11.0}                     # W [E] the thermal model's K26 + carrier
 I_KV_LIMIT = 3.0 * 1.07                     # A, U4's current limit at its tolerance [V] (R = 6.04 k, below)
+R_COMP_FITTED = 15.8e3                       # ohm, R_COMP as fitted (psu.kicad_sch); the sizing rule gives
+                                            # 15.4 k at the Rev09 adapter load, one E96 step lower: the loop
+                                            # is checked with the fitted part [V] (psu_loop.py)
 
 # ---------------------------------------------------------------- LM5177 (U2), SNVSBU4F, January 2025 [V]
 LM5177 = dict(
