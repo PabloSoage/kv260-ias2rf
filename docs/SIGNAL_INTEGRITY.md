@@ -1324,6 +1324,22 @@ transmit line itself, on L1 about 0.2 mm from `C951` (the receive DC block) and 
 L6, and comes back up on the edge of `T802` pad 3, with GND return vias at both vias and a GND via fence on the
 receive side. Match after the change: port 2 S11 −27.0 / −19.6 dB at 100 / 250 MHz, port 3 −34.5 / −26.7 dB.
 
+### 9.12 Rev09: `J961` band edge (9 December 2026)
+
+`J961` is the only RF port with a band above 1 GHz (the converter path to 3 GHz). Full-wave on the routed board,
+from the HFM pin through the 3.0 mm void on In1 to In6, the F-B via and the B.Cu leg to `U1302` `[V]`:
+
+| | 0.5 GHz | 1 GHz | 1.5 GHz | 2 GHz | 2.5 GHz | 3 GHz |
+|---|---|---|---|---|---|---|
+| S11 | −31.0 dB | −23.9 dB | −18.4 dB | −14.1 dB | −11.0 dB | −8.8 dB |
+
+S11 is −14 dB or better up to 2.02 GHz; this is the accepted band-edge figure for `J961`, with −8.8 dB worst
+at 3 GHz. S21 at 3 GHz is −1.63 dB. With the port on the F-B via instead of the far end, S11 at 3 GHz is
+−13.7 dB: what limits the top of the band is the F-B via and the F.Cu section to `U1302`, not the pin.
+
+Note: the next lever, if a later revision needs −14 dB to 3 GHz, is the bias tee (`D1301`, `C1301`, `L1301`)
+back on the top side with the leg on L1, so the path has no F-B via.
+
 ## 10. How it was checked
 
 The checks were scripts run on the board file, none by hand: a KiCad-style plane fill, the
