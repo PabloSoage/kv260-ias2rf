@@ -1305,6 +1305,25 @@ are the 36 of before less one dangling stub, which the pour now covers. ERC: the
 warnings. `check_sheet.py rx_vu`: PASS. After the refill, the zone fills differ from those of the unchanged
 board only around `J961`: the new pour, and the antipads of the nine vias on L4.
 
+### 9.11 Rev09: HF receive and transmit on `J902` (9 December 2026)
+
+`J902` carries the HF receive (port 1, `SDR_RX_C`) and the HF transmit (port 2, `SDR_TX_C`) side by side.
+Full-wave on the routed board, each port from the HFM pin to the far end of its leg, the four ports at once `[V]`:
+
+| Pair at `J902` | 30 MHz | 100 MHz | 250 MHz |
+|---|---|---|---|
+| 1-2, HF receive to HF transmit | −102.8 dB | −92.5 dB | −85.2 dB |
+| 2-3, HF transmit to radar IF | −111.7 dB | −101.5 dB | −94.4 dB |
+| 2-4, HF transmit to SDR receive A | −115.9 dB | −105.6 dB | −98.1 dB |
+| 3-4 (the closest other pair) | −101.2 dB | −90.8 dB | −83.1 dB |
+
+The first routing read −68.4 dB at 100 MHz on pair 1-2, whichever pin carried the transmit signal. With
+`IF_TX_C` deleted from the model, the same pair read −91 dB, and T802's pad alone −99.5 dB: the coupling was the
+transmit line itself, on L1 about 0.2 mm from `C951` (the receive DC block) and 0.7 mm from the receive leg.
+`IF_TX_C` now drops to L8 next to `C952`, runs 3 mm or more from every receive barrel and from `IF_RX_C_AAF` on
+L6, and comes back up on the edge of `T802` pad 3, with GND return vias at both vias and a GND via fence on the
+receive side. Match after the change: port 2 S11 −27.0 / −19.6 dB at 100 / 250 MHz, port 3 −34.5 / −26.7 dB.
+
 ## 10. How it was checked
 
 The checks were scripts run on the board file, none by hand: a KiCad-style plane fill, the
