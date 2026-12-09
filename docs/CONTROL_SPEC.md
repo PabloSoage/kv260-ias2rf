@@ -401,16 +401,20 @@ MDIO stays open-drain from the FPGA, with R1213 as the pull-up. ETH_RSTN is driv
 - **The jack section is the weakest:** Sdd11 −22 / −16 dB and mode conversion Scd21 −30 / −24 dB at 0.5 / 1 GHz,
   against −38 to −46 dB of conversion for the other two sections, and 19 ps of skew. `ETH_MDI_P` ran over
   `R1203`'s pad on its way to the jack and met the pad and the jack's pin at their edges. Since then both legs
-  run from pad centre to pin centre, mirrored about the pair's axis, the same length (18.12 mm); the section is
-  re-simulated in the post-layout run `[E]`.
-- **SGRX skew, PHY to FPGA.** The batch measured −27 ps on the PHY-side section and −32 ps on the FPGA side (P
-  early). The PHY side is now matched: +4.0 mm on P, on In5. The FPGA side has no room for a bump without moving
-  other nets, so −32 ps stays (4 % of the 800 ps bit) `[E]`.
+  run from pad centre to pin centre, mirrored about the pair's axis, the same length (18.12 mm).
+- **The jack section as now routed (9 Dec) `[V]`:** skew 0 ps and mode conversion below −88 dB at 1.25 GHz, with
+  each end's ground return the mirror image for P and N. The skew and much of the conversion above came from the
+  one-sided ground of that first model, not from the board. Sdd11 is −18.9 / −14.1 dB at 0.5 / 1 GHz, so
+  −19 dB or better across the 1000BASE-T1 band (to 600 MHz); R1203 and R1204 change it by 0.2 dB.
+- **SGRX skew, PHY to FPGA `[V]`.** The PHY-side section went from −27 ps to −3 ps with +4.0 mm on P, on In5, and
+  its mode conversion from −20 to −39 dB at 1.25 GHz. The FPGA side has no room for a bump without moving other
+  nets, so its −32 ps stays (4 % of the 800 ps bit).
 - **SGMII eyes at 1.25 Gb/s, with TI's IBIS model of the PHY.** Height / width at ±50 mV, typical corner:
-  - PHY to FPGA: 301 mV / 321 ps of the 800 ps bit. That figure is set by the FPGA input model at its typical
-    corner, which rings after each edge. The same model's other corners give 438 and 681 ps. Its typical data
-    built from discrete parts gives 617 ps, and with an ideal 100 ohm receiver the eye is 693 ps. 321 ps stays
-    as the worst case `[E]`;
+  - PHY to FPGA: 280 mV / 277 ps of the 800 ps bit (301 mV / 321 ps before the PHY-side match). That figure
+    is set by the FPGA input model at its typical corner, which rings after each edge. The same model's other
+    corners give 467 and 683 ps. Its typical data built from discrete parts gives 617 ps, and with an ideal
+    100 ohm receiver the eye is 695 ps (693 ps before the match: the copper is no worse). 277 ps stays as the
+    worst case `[E]`;
   - FPGA to PHY: 653 mV / 689 ps.
 - **The PHY's SGMII output swing is a register:** `A2D_REG_40` (0x428) bits 14:13. It is 720 mV after reset;
   900, 1000 and 1260 mV are the other settings (SNLS604G 7.2.23). If the FPGA's receiver shows errors, set
