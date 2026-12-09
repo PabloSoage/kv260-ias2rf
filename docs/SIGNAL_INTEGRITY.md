@@ -1327,7 +1327,8 @@ receive side. Match after the change: port 2 S11 −27.0 / −19.6 dB at 100 / 2
 ### 9.12 Rev09: `J961` band edge (9 December 2026)
 
 `J961` is the only RF port with a band above 1 GHz (the converter path to 3 GHz). Full-wave on the routed board,
-from the HFM pin through the 3.0 mm void on In1 to In6, the F-B via and the B.Cu leg to `U1302` `[V]`:
+from the HFM pin through the 3.0 mm void on In1 to In6, the B.Cu leg, the F-B via and the F.Cu section to
+`U1302` `[V]`:
 
 | | 0.5 GHz | 1 GHz | 1.5 GHz | 2 GHz | 2.5 GHz | 3 GHz |
 |---|---|---|---|---|---|---|
