@@ -119,6 +119,11 @@ set_property PACKAGE_PIN A10 [get_ports {dacr_d[5]}]
 set_property PACKAGE_PIN A9  [get_ports {dacr_d[6]}]
 set_property PACKAGE_PIN A8  [get_ports {dacr_d[7]}]
 set_property IOSTANDARD  LVCMOS33 [get_ports {dacr_clk dacr_d[*]}]
+# DRIVE 4, SLEW SLOW on both DAC buses: with the default 12 mA the lines ring past the DACs' absolute maximum
+# (-0.3 V to DVDD + 0.3 V) behind the 22 ohm arrays, at 8 mA too; at 4 mA every line stays inside at every IBIS
+# corner with 1.8 ns of setup and 2.3 ns of hold margin at 125 MSPS (SIGNAL_INTEGRITY.md, DAC buses)
+set_property DRIVE 4 [get_ports {dacr_clk dacr_d[*]}]
+set_property SLEW SLOW [get_ports {dacr_clk dacr_d[*]}]
 
 # AD9767 Dual 14-bit Interleaved SDR DAC (Bank 15, VCCO = 3.3 V)
 set_property PACKAGE_PIN D11 [get_ports {dacs_d[0]}]
@@ -140,6 +145,8 @@ set_property PACKAGE_PIN D10 [get_ports dacs_iqreset]
 set_property PACKAGE_PIN G12 [get_ports dacs_iqsel]
 set_property PACKAGE_PIN F12 [get_ports dacs_iqwrt]
 set_property IOSTANDARD  LVCMOS33 [get_ports {dacs_d[*] dacs_iqclk dacs_iqreset dacs_iqsel dacs_iqwrt}]
+set_property DRIVE 4 [get_ports {dacs_d[*] dacs_iqclk dacs_iqreset dacs_iqsel dacs_iqwrt}]
+set_property SLEW SLOW [get_ports {dacs_d[*] dacs_iqclk dacs_iqreset dacs_iqsel dacs_iqwrt}]
 
 # RF Switches & Si549 Clock Mux/I2C (Bank 15, VCCO = 3.3 V)
 set_property PACKAGE_PIN C8  [get_ports {sw_ctrl[0]}]

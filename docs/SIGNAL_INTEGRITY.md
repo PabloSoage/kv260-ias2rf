@@ -1341,6 +1341,30 @@ at 3 GHz. S21 at 3 GHz is −1.63 dB. With the port on the F-B via instead of th
 Note: the next lever, if a later revision needs −14 dB to 3 GHz, is the bias tee (`D1301`, `C1301`, `L1301`)
 back on the top side with the leg on L1, so the path has no F-B via.
 
+### 9.13 Rev09: DAC buses, `U1101` to `U701` and `U801` (10 December 2026)
+
+All 27 lines of both buses on the routed board (the 22 Ω arrays `RN1101`-`RN1107` in place), every FPGA ball
+driving at once with the vendor IBIS models of the XC7A50T and of the DACs, 125 MSPS, three IBIS corners `[V]`.
+The AD9767 inputs are taken from the AD9765 model (same TxDAC family and input structure) `[E]`. Limits from
+both data sheets at DVDD 3.3 V: inputs −0.3 V to 3.6 V, VIH 2.1 V, VIL 0.9 V, setup 2.0 ns, hold 1.5 ns.
+
+| FPGA output | Bus | Lowest / highest at a DAC pin, typ | Same, fast corner | Setup / hold margin, worst |
+|---|---|---|---|---|
+| LVCMOS33, 12 mA (default) | `DACR` | −0.67 / 3.54 V | −0.86 / 4.10 V | 2.1 / 2.2 ns |
+| | `DACS` | −0.87 / 3.93 V | −0.97 / 4.48 V | 1.8 / 2.3 ns |
+| 8 mA | `DACR` | −0.34 / 3.31 V | −0.69 / 3.63 V | 2.0 / 2.2 ns |
+| | `DACS` | −0.62 / 3.44 V | −0.86 / 3.88 V | 1.9 / 2.4 ns |
+| **4 mA, SLEW SLOW** | `DACR` | **−0.09 / 3.29 V** | **−0.18 / 3.46 V** | 1.9 / 2.4 ns |
+| | `DACS` | **−0.18 / 3.32 V** | **−0.27 / 3.58 V** | 1.8 / 2.3 ns |
+
+- With the default drive every line rings below −0.3 V on each falling edge (up to 2 ns at a time) and, at the
+  fast corner, above 3.6 V: outside the absolute maximum. 8 mA is not enough. **At 4 mA every line stays inside
+  at every corner**, so `xc7a50t.xdc` now sets `DRIVE 4` and `SLEW SLOW` on both buses.
+- Every edge is monotonic through the 0.9-2.1 V band. Clock-to-data flight-time skew is under 0.3 ns, so the
+  margins assume only that the FPGA launches data half a clock period from the DAC's latching edge `[E]`.
+- The tightest case left is `DACS` at the fast corner, 30 mV inside the −0.3 V limit: worth a scope look on the
+  first board.
+
 ## 10. How it was checked
 
 The checks were scripts run on the board file, none by hand: a KiCad-style plane fill, the
