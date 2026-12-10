@@ -155,9 +155,12 @@ ADC_NF = 27.0
 ADC_FS = -17.0
 IF_LINE = [loss("stripline to SW2, 150 mm on L6", 0.5), loss("M3SWA2 (SW2)", 1.0)]
 
-LNA = ("SPF5043Z at 3 V, 100-500 MHz", 21.0, 0.8)           # 22.6 dB / 0.60 dB at 0.1 GHz, 18 dB at 0.9 GHz
-LNA_1G = ("SPF5043Z at 3 V, 1.1 GHz", 16.0, 0.9)
-IFAMP = ("second SPF5043Z as IF amplifier", 21.0, 0.8)
+# SPF5043Z at 3 V: gain from RFMD's de-embedded S-parameters (SPF5043Z_S-Parameters_3V), NF from the data sheet's
+# 3 V table (0.61 dB at 0.4 GHz, 0.73 dB at 0.9 GHz, 0.82 dB at 1.5 GHz). Rev09 G14 (10 Dec 2026): these replace the
+# rounded 21 / 16 / 21 dB, which made the converted gain 1.6-2.8 dB lower than the board's.
+LNA = ("SPF5043Z at 3 V, 300-480 MHz", 21.4, 0.61)          # 21.9 dB at 300 MHz, 21.0 dB at 446 MHz
+LNA_1G = ("SPF5043Z at 3 V, 1.1 GHz", 16.9, 0.76)
+IFAMP = ("second SPF5043Z as IF amplifier, 135 MHz", 22.6, 0.60)
 MIXER = ("RFFC5072 with its two baluns", -4.0, 12.0)        # -2 dB and 10-13 dB in the data sheet, 1 dB per balun
 
 
