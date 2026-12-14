@@ -1422,10 +1422,14 @@ clean (about 0.1 ns); the trouble is the reflection off the open end at the ball
 | Attenuator only (no `R1136`) | 405-560 mV | 2 of 6 |
 | `R1136` 100 Ω (68 / 150 Ω alike) | 327-459 mV | 3 of 6 (2 of 6) |
 | `R1136` and shunts at 100 Ω | 443-625 mV | 3 of 6 |
-| `R1136` and **`R1137` 100 Ω at the balls** | **228-315 mV** | **0 of 6** |
+| `R1136` and `R1137` 100 Ω at the balls, `R1137` lumped | 228-315 mV | 0 of 6 |
+| **`R1136` and `R1137` re-extracted with its pads and vias** | **236-324 mV** | **0 of 6** |
 
-`R1137` is a lumped 100 Ω across the balls in that run; the re-extraction with its vias and pads is queued. The swing stays inside LVDS_25's 100-600 mV (DS181). One corner is left slow: at 500 MHz with the max models
-the edge dwells 387 ps within ±50 mV of zero, with no extra crossing. It is listed for the bench (scope at
+The last row is the board as it stands: `R1137` on B.Cu with its two vias, `MODE_M0` and `ADCR_D4_P` moved
+around it, extracted again and run with the same models `[V]`. The swing stays inside LVDS_25's 100-600 mV
+(DS181). One corner is left slow: at 500 MHz with the max models the edge dwells 388 ps (401 ps at most)
+within ±50 mV of zero and turns back by more than 5 mV inside that band, without crossing zero again. Every
+other corner dwells 179 ps or less with monotonic edges. The slow corner is listed for the bench (scope at
 N11/N12 or the IDELAY eye at 500 MHz).
 
 **CAN (`U1506` to a 2 m harness, 120 Ω at the far end).** TCAN3403 IBIS, `D1531` as 11 pF (and 17 pF) per line,
