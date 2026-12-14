@@ -6957,16 +6957,6 @@
 			(uuid "1dd8aa4f-fe4a-4d49-8194-4208006144ee")
 		)
 		(fp_line
-			(start 0.64 1.9)
-			(end -0.64 1.9)
-			(stroke
-				(width 0.25)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "56cf1b52-aaba-4282-832a-903e0f3f3b53")
-		)
-		(fp_line
 			(start 1.91 1.9)
 			(end 1.9 -1.9)
 			(stroke
