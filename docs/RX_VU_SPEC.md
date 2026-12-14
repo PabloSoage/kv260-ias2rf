@@ -157,8 +157,10 @@ and the PE42442 and SKY13418 thresholds (1.17 V, 1.35 V) are far below it.
     hardware change.
   - **General coverage is a band limit above 1.5 GHz.** The SPF5043Z itself falls to 14.9 dB at 1.5 GHz and
     9.8 dB at 3 GHz, and the routed copper adds loss with frequency. The full-wave chain gives 24.7 dB / NF 6.4 dB
-    at 1.2 GHz, 22.2 / 8.3 dB at 1.5 GHz, 17.5 / 12.5 dB at 2 GHz and 4.0 / 25.6 dB at 3 GHz; with `C1321` moved
-    beside `T1301` pin 4 (a proposed layout change, not on the board yet) 18.8 / 11.3 dB at 2 GHz and
-    11.9 / 17.8 dB at 3 GHz `[V]`. The 300 MHz-3 GHz
-    converted range works, with sensitivity falling above 1.5 GHz.
+    at 1.2 GHz, 22.6 / 8.1 dB at 1.5 GHz, 18.8 / 11.3 dB at 2 GHz and 11.8 / 17.9 dB at 3 GHz `[V]`, with
+    `C1321` on F.Cu beside `T1301` (between pins 6 and 4, its own GND via). With `C1321` on B.Cu behind a through
+    via, as in Rev08, the same chain gave 17.5 / 12.5 dB at 2 GHz and 4.0 / 25.6 dB at 3 GHz: the via in the
+    primary's return resonates near 3 GHz. The mixer input now stays within 1 dB of 10 dB return loss from
+    300 MHz to 3 GHz (worst −9.1 dB at 2.3 GHz, the TC1-1-13M+ itself; a short at pin 4 gives −8.9 dB) `[V]`.
+    The 300 MHz-3 GHz converted range works, with sensitivity falling above 1.5 GHz.
 - **openEMS 3-D layout model (`HP300`, optional):** dropped per the 1 h solver budget. On the 8-layer `JLC08161H-2116C` stack (`40 um` vertical cell, `dt = 74.5 fs`, `~2.36M–3.5M` cells), a single non-resonant capacitor sanity test ran ~`3.0 ms/TS` (`520 MC/s`); ringing down `HP300`'s `112.5 MHz` (`22 nH + 91 pF`, `Q = 45`, `tau = 127 ns`) and `171.2 MHz` resonators to `-40 dB` requires ~`7.8M` timesteps (`~10–15 h`).
