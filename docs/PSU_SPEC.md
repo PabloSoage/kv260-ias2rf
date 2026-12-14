@@ -152,6 +152,30 @@ it. For Load Dump A the alternator's 1 ohm is applied while the dump is above 20
 1 ohm from 13.5 V at all (13.5^2 / 4 = 45 W at best), in any design. Cranking Level II at the worst load resets
 both boards because the input current limit (16.3 A) then leaves about 46 W; at the typical load (22.8 W) they run.
 
+### 4.5 Surge stopper SPICE verification (`psu_ltc4364_ltspice.py`, `docs/sim/psu_ltc4364.png`, `docs/sim/psu_ltc4364.json`)
+
+Batch LTspice 26.2.1 check using Analog Devices' `LTC4364-2.sub` macromodel, the board's `D1`+`D2` (`SMCJ100A`+`SMCJ24A`)
+clamp, `R4`/`D5` (`SMAJ51A`) `VCC` clamp, `R5`/`R6` `UV`, `R7`/`R8` `FB`, `C2` `4.7 uF` `TMR`, `L3`/`L2` input filter,
+fitted `IPB048N15N5` (`Q1`) / `BSC040N10NS5` (`Q2`) VDMOS models `[E]`, and a constant-power `LM5177` load (`54.7 W`
+worst, `23.8 W` typical `[V]`):
+
+| Event | `VBAT` min..max | `B0` min..max | `VCC_LTC` max | `TMR` max | `Q1` peak / energy | `TVS` peak / energy | Result |
+|---|---|---|---|---|---|---|---|
+| Load Dump A (87 V, worst) | 12.0..84.8 V | 11.91..48.04 V | 56.81 V | 0.157 V | 105.7 W / 2.89 J | 0 / 0 | Pass `[V]` |
+| Load Dump A (87 V, typ) | 13.1..85.8 V | 13.08..48.04 V | 56.81 V | 0.163 V | 59.9 W / 1.40 J | 0 / 0 | Pass `[V]` |
+| Load Dump B (35 V, worst) | 11.8..34.2 V | 11.74..34.11 V | 33.26 V | 0.000 V | 0.6 W / 0.01 J | 0 / 0 | Pass `[V]` |
+| ISO 7637-2 pulse 2a (+112 V) | 13.2..22.6 V | 13.20..22.09 V | 14.41 V | 0.000 V | 15.5 W / 0.00 J | 0 / 0 | Pass `[V]` |
+| ISO 7637-2 pulse 1 (-150 V) | -32.1..26.6 V | 2.08..13.32 V | 12.60 V | 0.000 V | 144.3 W / 0.26 J | 388.6 W / 0.19 J | Pass `[V]` |
+| Reverse battery (+13.5 -> -14 V) | -14.0..13.2 V | 2.20..13.12 V | 12.28 V | 0.000 V | 0.3 W / 0.00 J | 0 / 0 | Pass `[V]` |
+| Cold reverse battery (0 -> -14 V) | -14.0..0.0 V | 0.00..0.00 V | 0.00 V | 0.000 V | 0.0 W / 0.00 J | 0 / 0 | Pass `[V]` |
+
+Cross-check against section 4.4 and section 10: `B0` clamps cleanly at `48.04 V` in Load Dump A (`48.2 V` in section
+4.4); `TMR` reaches `0.157 V` (`0.163 V` typ) against the `1.25 V` fault threshold; `R4` peaks at `0.799 W` and `21.9 mJ`
+(`0.88 W` / `23.5 mJ` in section 10); the TVS pair takes `388.6 W` / `0.19 J` in Pulse 1 (`365 W` / `0.19 J` in section
+4.4); and `Q2` blocks reverse battery (`B0 >= 2.20 V` hot, `0.00 V` cold).
+
+![LTC4364-2 LTspice verification](sim/psu_ltc4364.png)
+
 ## 5. Thermal (`psu_thermal.py`, `docs/sim/psu_thermal.png`)
 
 The board as placed, a 2-D plate with its copper's conductance, convection and radiation from both faces to 70 C
