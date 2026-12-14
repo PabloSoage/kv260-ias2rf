@@ -376,6 +376,8 @@ module hk_i2c_master #(
     output reg         last_ack_err,
     output reg  [15:0] ack_err_cnt,
     output wire        busy,
+    output reg         poll_done,      // one-cycle pulse at the end of each background poll (cold hold)
+    output reg         poll_err,       // with poll_done: NACK, or the bus was found stuck low before the start
 
     // Physical pins (Bank 35 LVCMOS18)
     output wire        hk_scl_t,
@@ -436,6 +438,19 @@ module hk_i2c_master #(
     reg [1:0]  arb_state;
     reg [31:0] poll_cnt;
 
+    // Bus idle check before each poll: a line stuck low would otherwise read as a valid 0.0 C (SDA low ACKs
+    // every bit and returns 0x0000), which must never count toward releasing the cold hold.
+    (* ASYNC_REG = "TRUE" *) reg [1:0] scl_s, sda_s;
+    always @(posedge clk) begin
+        scl_s <= {scl_s[0], hk_scl_in};
+        sda_s <= {sda_s[0], hk_sda_in};
+    end
+`ifdef MUTATE_STUCK_LOW_OK
+    wire bus_idle_high = 1'b1;
+`else
+    wire bus_idle_high = scl_s[1] & sda_s[1];
+`endif
+
     assign req_ready = (arb_state == ARB_IDLE) && core_cmd_ready;
     assign busy      = (arb_state != ARB_IDLE);
 
@@ -455,9 +470,12 @@ module hk_i2c_master #(
             tmp_valid      <= 1'b0;
             last_ack_err   <= 1'b0;
             ack_err_cnt    <= 16'd0;
+            poll_done      <= 1'b0;
+            poll_err       <= 1'b0;
         end else begin
             core_cmd_valid <= 1'b0;
             req_done       <= 1'b0;
+            poll_done      <= 1'b0;
 
             if (poll_en) begin
                 if (poll_cnt != 32'd0)
@@ -476,6 +494,11 @@ module hk_i2c_master #(
                             core_wdata     <= req_wdata;
                             core_rd_len    <= req_rd_len;
                             arb_state      <= ARB_HOST;
+                        end else if (poll_en && (poll_cnt == 32'd0) && !bus_idle_high) begin
+                            // Bus stuck low (or busy with the PS): skip this poll and report it as failed
+                            poll_cnt  <= (POLL_DIV < 1) ? 32'd1 : POLL_DIV[31:0];
+                            poll_done <= 1'b1;
+                            poll_err  <= 1'b1;
                         end else if (poll_en && (poll_cnt == 32'd0)) begin
                             // TMP1075 Reg 0x00 temperature read (2 bytes)
                             core_cmd_valid <= 1'b1;
@@ -504,6 +527,8 @@ module hk_i2c_master #(
                 ARB_POLL: begin
                     if (core_resp_valid) begin
                         last_ack_err <= core_resp_ack_err;
+                        poll_done    <= 1'b1;
+                        poll_err     <= core_resp_ack_err;
                         if (core_resp_ack_err) begin
                             if (ack_err_cnt != 16'hFFFF)
                                 ack_err_cnt <= ack_err_cnt + 16'd1;

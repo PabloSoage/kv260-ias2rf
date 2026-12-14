@@ -32,6 +32,7 @@ module artix_top #(
     parameter [0:0]   ADAR_AUTO_INIT     = 1'b1,        // Auto-init all 8 ADAR1000 chips at boot
     parameter integer HK_CLK_DIV         = 250,         // ~125 kHz @ 125 MHz link_clk; <=97.5 kHz @ CFGMCLK
     parameter integer HK_POLL_DIV        = 12_500_000,  // 100 ms TMP1075 background poll interval
+    parameter integer COLD_STALE_CYC     = 125_000_000, // cold hold: no valid temperature for 1 s = sensor fault
     parameter integer XO_FCAL_WAIT_CYC   = 3_000_000,   // >=30.7 ms Si549 FCAL wait @ +50% CFGMCLK (97.5 MHz)
     parameter [0:0]   BOOT_FREQ_500M     = 1'b1,        // Safe boot target: 1 = 500 MHz SDR, 0 = 400 MHz Radar
     parameter integer XADC_POLL_DIV_P    = 125_000,     // 1 ms XADC poll @ 125 MHz
@@ -1645,6 +1646,10 @@ module artix_top #(
     reg  [31:0] reg_hk_i2c_cmd;
     reg         reg_hk_i2c_p;
     reg  [31:0] reg_hk_i2c_wdata;
+    // cold-start hold state (hk_cold_hold.v), declared early: it gates the DACs, the ADARs and the switches
+    wire       cold_hold_eff, cold_hold_raw, cold_hold_init, cold_sensor_fault, cold_fault_sticky, cold_override;
+    wire [7:0] cold_release_cnt;
+    reg        reg_cold_ovr_p;
 
     reg  [31:0] reg_xo_ctrl;
     reg         reg_xo_ctrl_wr_p;
@@ -2041,6 +2046,11 @@ module artix_top #(
     reg  [31:0] dacr_f0_dac, dacr_df_dac, dacr_plen_dac, dacr_pri_dac;
 
     (* ASYNC_REG = "TRUE" *) reg [2:0] dacs_ctrl_s1, dacs_ctrl_s2;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] cold_hold_dac = 2'b11;  // set at configuration: held until told otherwise
+    always @(posedge dac_clk or posedge dac_rst) begin
+        if (dac_rst) cold_hold_dac <= 2'b11;
+        else         cold_hold_dac <= {cold_hold_dac[0], cold_hold_eff};
+    end
 
     always @(posedge dac_clk or posedge dac_rst) begin
         if (dac_rst) begin
@@ -2086,7 +2096,7 @@ module artix_top #(
     dac_radar u_dac_radar (
         .dac_clk      (dac_clk),
         .dac_rst      (dac_rst),
-        .chirp_enable (dacr_en_dac),
+        .chirp_enable (dacr_en_dac & ~cold_hold_dac[1]),
         .chirp_trig   (dacr_trig_dac),
         .f0_ftw       (dacr_f0_dac),
         .df_ftw       (dacr_df_dac),
@@ -2111,7 +2121,7 @@ module artix_top #(
         .s_data          (dl_out_data),
         .dac_clk         (dac_clk),
         .dac_rst         (dac_rst),
-        .tx_enable       (dacs_ctrl_s2[0]),
+        .tx_enable       (dacs_ctrl_s2[0] & ~cold_hold_dac[1]),
         .hf_dac2_mode    (~dacs_ctrl_s2[1]),
         .dac1_mute       (dacs_ctrl_s2[2]),
         .underflow_cnt   (dacs_underflow_cnt_dac),
@@ -2232,7 +2242,7 @@ module artix_top #(
         .active_beam_id  (reg_adar_ctrl[4:0]),
         .scan_en         (reg_adar_ctrl[13]),
         .scan_last       (reg_adar_ctrl[20:16]),
-        .tr_req          (adar_tr_eff),
+        .tr_req          (adar_tr_eff & ~cold_hold_eff),
         .guard_pre       (reg_adar_guard[15:0]),
         .guard_post      (reg_adar_guard[31:16]),
         .spi_req_valid   (reg_adar_spi_p),
@@ -2273,7 +2283,7 @@ module artix_top #(
     ) u_rf_switch (
         .clk           (link_clk),
         .rst           (link_rst),
-        .sw_req        (reg_adar_ctrl[11:8]),
+        .sw_req        (cold_hold_eff ? {2'b00, reg_adar_ctrl[9:8]} : reg_adar_ctrl[11:8]),
         .settle_cycles (reg_adar_sw_settle),
         .sw_ready      (rf_sw_ready),
         .sw_ctrl       (sw_ctrl)
@@ -2284,6 +2294,7 @@ module artix_top #(
     wire [15:0] hk_req_rdata, hk_tmp_raw, hk_ack_err_cnt;
     wire        hk_tmp_valid, hk_alert_active, hk_last_ack_err, hk_busy;
     wire        hk_scl_t, hk_sda_t;
+    wire        hk_poll_done, hk_poll_err;
 
     hk_i2c_master #(
         .CLK_DIV  (HK_CLK_DIV),
@@ -2307,11 +2318,36 @@ module artix_top #(
         .last_ack_err (hk_last_ack_err),
         .ack_err_cnt  (hk_ack_err_cnt),
         .busy         (hk_busy),
+        .poll_done    (hk_poll_done),
+        .poll_err     (hk_poll_err),
         .hk_scl_t     (hk_scl_t),
         .hk_scl_in    (hk_scl_in),
         .hk_sda_t     (hk_sda_t),
         .hk_sda_in    (hk_sda_in),
         .hk_alert_n   (hk_alert_n)
+    );
+
+    // Cold-start hold (hk_cold_hold.v, BOARD_MANUAL section 7): while the board reads below -20 C, or the TMP1075
+    // does not answer, every transmit and RF enable is held off: both DACs, the ADAR1000s' T/R lines (receive),
+    // the transmit IF switches SW3/SW4 (default throw), and on U1313 the VU LNA, the converter and its RFFC5072
+    // (ENBL low), and the active-antenna bias tee. The GPS receiver's supply is not touched.
+
+    hk_cold_hold #(
+        .STALE_CYC (COLD_STALE_CYC)
+    ) u_cold_hold (
+        .clk          (link_clk),
+        .rst          (link_rst),
+        .poll_done    (hk_poll_done),
+        .poll_err     (hk_poll_err),
+        .tmp_raw      (hk_tmp_raw),
+        .ovr_set_p    (reg_cold_ovr_p),
+        .hold         (cold_hold_raw),
+        .hold_eff     (cold_hold_eff),
+        .hold_init    (cold_hold_init),
+        .sensor_fault (cold_sensor_fault),
+        .fault_sticky (cold_fault_sticky),
+        .override     (cold_override),
+        .release_cnt  (cold_release_cnt)
     );
     IOBUF #(.IOSTANDARD("LVCMOS18")) u_iobuf_hk_scl (.I(1'b0), .T(hk_scl_t), .O(hk_scl_in), .IO(hk_scl));
     IOBUF #(.IOSTANDARD("LVCMOS18")) u_iobuf_hk_sda (.I(1'b0), .T(hk_sda_t), .O(hk_sda_in), .IO(hk_sda));
@@ -2328,6 +2364,42 @@ module artix_top #(
     wire        xo_boot_done, xo_boot_err, xo_delta_clamped, xo_use_ext_clk_sync, xo_req_500m_sync;
     wire [15:0] xo_ack_err_cnt;
     wire        clk_sel_t, xo_scl_t, xo_scl_in, xo_sda_t, xo_sda_in;
+
+    // Cold hold on the front end (U1313, fe_ctrl EXP_OUT): while held, every EXP_OUT word, from FE_CMD or the AGC,
+    // goes out with the LNA (P05) and the converter (P06) off, the bias tee off (P07 high) and the RFFC5072's ENBL
+    // (bit 15) low; RFFC_WR is dropped, so no register write can enable the synthesiser. On entry to the hold one
+    // EXP_OUT with the safe values is sent as soon as fe_ctrl is free. Nothing is restored on release: the A53
+    // sets the front end up again (it refuses RF modes while the hold is on).
+    function [31:0] fe_cold_mask;
+        input [31:0] w;
+        input        hold;
+        begin
+            if (hold && w[31:28] == 4'h2)
+                fe_cold_mask = {w[31:16], 1'b0, w[14:8], (w[7:0] & ~8'h60) | 8'h80};
+            else
+                fe_cold_mask = w;
+        end
+    endfunction
+    wire        fe_reg_p_ok = reg_fe_cmd_p & ~(cold_hold_eff & (reg_fe_cmd[31:28] == 4'h4));
+    wire        fe_agc_p_ok = fe_agc_p     & ~(cold_hold_eff & (fe_agc_word[31:28] == 4'h4));
+    wire [31:0] cold_fe_word = fe_cold_mask({4'h2, 12'd0, fe_exp_sw}, 1'b1);
+    reg         cold_fe_pend, cold_fe_p, cold_hold_q;
+    always @(posedge link_clk) begin
+        if (link_rst) begin
+            cold_fe_pend <= 1'b0;   // after reset fe_ctrl's INIT already leaves everything off
+            cold_fe_p    <= 1'b0;
+            cold_hold_q  <= 1'b1;
+        end else begin
+            cold_fe_p   <= 1'b0;
+            cold_hold_q <= cold_hold_eff;
+            if (cold_hold_eff && !cold_hold_q)
+                cold_fe_pend <= 1'b1;
+            else if (cold_fe_pend && !fe_busy && !reg_fe_cmd_p && !fe_agc_p && !fe_led_p && !cold_fe_p) begin
+                cold_fe_p    <= 1'b1;
+                cold_fe_pend <= 1'b0;
+            end
+        end
+    end
 
     clk_mode_ctrl #(
         .BOOT_FREQ_500M   (BOOT_FREQ_500M),
@@ -2368,8 +2440,10 @@ module artix_top #(
         .raw_req_reg         (reg_xo_raw_cmd[7:0]),
         .raw_req_wdata       (reg_xo_raw_cmd[15:8]),
         .raw_req_dev         (reg_xo_raw_cmd[23:17]),
-        .fe_cmd_p            (reg_fe_cmd_p | fe_agc_p | fe_led_p),
-        .fe_cmd_word         (reg_fe_cmd_p ? reg_fe_cmd : fe_agc_p ? fe_agc_word : {4'h7, 20'd0, fe_led_want}),
+        .fe_cmd_p            (cold_fe_p | fe_reg_p_ok | fe_agc_p_ok | fe_led_p),
+        .fe_cmd_word         (cold_fe_p ? cold_fe_word :
+                              fe_reg_p_ok ? fe_cold_mask(reg_fe_cmd, cold_hold_eff) :
+                              fe_agc_p_ok ? fe_cold_mask(fe_agc_word, cold_hold_eff) : {4'h7, 20'd0, fe_led_want}),
         .fe_busy_link        (fe_busy),
         .fe_stat_link        (fe_stat),
         .fe_rffc_link        (fe_rffc),
@@ -2430,7 +2504,7 @@ module artix_top #(
             if (fe_led_hold != 24'd0)
                 fe_led_hold <= fe_led_hold - 24'd1;
             else if (reg_fe_led_ctrl[0] && fe_led_want != fe_led_sent && !fe_busy && !reg_fe_cmd_p && !fe_led_p &&
-                     !fe_csr_wr && !fe_agc_pending && !fe_agc_p) begin
+                     !fe_csr_wr && !fe_agc_pending && !fe_agc_p && !cold_fe_pend && !cold_fe_p) begin
                 fe_led_p    <= 1'b1;
                 fe_led_sent <= fe_led_want;
                 fe_led_hold <= FE_LED_HOLD;
@@ -2451,7 +2525,7 @@ module artix_top #(
         .clk(link_clk), .rst(link_rst), .ctrl(reg_fe_agc_ctrl),
         .peak_tog_async(d2_run_link ? d2_pk_tog : adcr_pk_tog),            // G-7: D2's peak at 500 MSPS
         .peak_set_async(d2_run_link ? d2_pk_set : adcr_pk), .exp_sw(fe_exp_sw), .att_sw(fe_att_sw), .fe_busy(fe_busy),
-        .cmd_block(reg_fe_cmd_p | fe_csr_wr), .cmd_p(fe_agc_p), .cmd_word(fe_agc_word), .stat(fe_agc_stat),
+        .cmd_block(reg_fe_cmd_p | fe_csr_wr | cold_fe_pend | cold_fe_p), .cmd_p(fe_agc_p), .cmd_word(fe_agc_word), .stat(fe_agc_stat),
         .pending(fe_agc_pending));
 
     // Register File Read Mux: page 0 (0x00..0xFC) and page 1 (0x100..0x1FC, Rev08); anything above reads 0
@@ -2521,7 +2595,9 @@ module artix_top #(
                 6'h24: reg_rd_word = {9'd0, sw_ctrl, adar_spi_req_ready, adar_spi_rdata_hold,
                                       adar_cur_beam_id, rf_sw_ready, adar_tr_ready,
                                       adar_load_busy, adar_init_err, adar_init_done};       // 0x90
-                6'h25: reg_rd_word = {31'd0, reg_hk_i2c_ctrl[0]};                           // 0x94
+                6'h25: reg_rd_word = {16'd0, cold_release_cnt, 1'b0, cold_override, cold_fault_sticky,
+                                      cold_sensor_fault, cold_hold_init, cold_hold_raw, cold_hold_eff,
+                                      reg_hk_i2c_ctrl[0]};                                  // 0x94 HK_CTRL + cold hold
                 6'h26: reg_rd_word = reg_hk_i2c_cmd;                                        // 0x98
                 6'h27: reg_rd_word = reg_hk_i2c_wdata;                                      // 0x9C
                 6'h28: reg_rd_word = {11'd0, hk_tmp_valid, hk_alert_active, hk_busy,
@@ -2681,6 +2757,7 @@ module artix_top #(
             reg_hk_i2c_ctrl        <= 32'h0000_0001;
             reg_hk_i2c_cmd         <= 32'd0;
             reg_hk_i2c_p           <= 1'b0;
+            reg_cold_ovr_p         <= 1'b0;
             reg_hk_i2c_wdata       <= 32'd0;
             reg_xo_ctrl            <= {30'd0, BOOT_FREQ_500M, 1'b0};
             reg_xo_ctrl_wr_p       <= 1'b0;
@@ -2720,6 +2797,7 @@ module artix_top #(
             reg_adar_tbl_p       <= 1'b0;
             reg_adar_spi_p       <= 1'b0;
             reg_hk_i2c_p         <= 1'b0;
+            reg_cold_ovr_p       <= 1'b0;
             reg_xo_ctrl_wr_p     <= 1'b0;
             reg_xo_prog_p        <= 1'b0;
             reg_xo_delta_p       <= 1'b0;
@@ -2872,7 +2950,10 @@ module artix_top #(
                         reg_adar_spi_cmd <= reg_wr_wdata;
                         reg_adar_spi_p   <= reg_wr_wdata[31];
                     end
-                    6'h25: reg_hk_i2c_ctrl <= reg_wr_wdata; // 0x94
+                    6'h25: begin // 0x94 HK_CTRL: [0] poll enable; [6] with key 0xC01D in [31:16] sets the bench override
+                        reg_hk_i2c_ctrl <= {31'd0, reg_wr_wdata[0]};
+                        reg_cold_ovr_p  <= (reg_wr_wdata[31:16] == 16'hC01D) & reg_wr_wdata[6];
+                    end
                     6'h26: begin // 0x98 HK_I2C_CMD
                         reg_hk_i2c_cmd <= reg_wr_wdata;
                         reg_hk_i2c_p   <= reg_wr_wdata[31];
@@ -3011,7 +3092,7 @@ module artix_top #(
         .st_adcs_clip_cnt (adcs_clip_cnt),
         .st_xadc_temp_raw (xadc_temp_raw),
         .st_hk_tmp_raw    (hk_tmp_raw),
-        .st_err_flags_lo  ({1'b0, adc_err_sync[1], adcs_ie_s[1], adcs_be_s[1],
+        .st_err_flags_lo  ({cold_hold_eff, adc_err_sync[1], adcs_ie_s[1], adcs_be_s[1],
                             ddc_ovf_sticky, ddc_sat_sticky, adcr_or_sticky}),
         .st_radar_dis     (radar_dis_link),
         .rx_idle_high     (uart_rx_idle_high),
