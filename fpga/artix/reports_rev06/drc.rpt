@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Mon Dec 14 11:20:56 2026
+| Date         : Mon Dec 14 13:48:45 2026
 | Host         : Akasha running 64-bit major release  (build 9200)
 | Command      : report_drc -file D:/Repos/kv260-ias2rf/fpga/artix/reports_rev06/drc.rpt
 | Design       : artix_top
@@ -64,12 +64,12 @@ Related violations: <none>
 
 DPIP-1#2 Warning
 Input pipelining  
-DSP u_d2/p_0_out__2 input u_d2/p_0_out__2/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP u_d2/p_0_out__1 input u_d2/p_0_out__1/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#3 Warning
 Input pipelining  
-DSP u_d2/p_0_out__4 input u_d2/p_0_out__4/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP u_d2/p_0_out__2 input u_d2/p_0_out__2/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#4 Warning
@@ -419,102 +419,102 @@ Related violations: <none>
 
 REQP-1840#1 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENARDEN (net: u_dac_radar/s1_vb_reg_ENARDEN_cooolgate_en_sig_5) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENARDEN (net: u_dac_radar/s1_vb_reg_ENARDEN_cooolgate_en_sig_5) which is driven by a register (cold_hold_dac_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#2 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENARDEN (net: u_dac_radar/s1_vb_reg_ENARDEN_cooolgate_en_sig_5) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENARDEN (net: u_dac_radar/s1_vb_reg_ENARDEN_cooolgate_en_sig_5) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#3 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENBWREN (net: u_dac_radar/s1_vb_reg_ENBWREN_cooolgate_en_sig_6) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENARDEN (net: u_dac_radar/s1_vb_reg_ENARDEN_cooolgate_en_sig_5) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#4 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENBWREN (net: u_dac_radar/s1_vb_reg_ENBWREN_cooolgate_en_sig_6) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENBWREN (net: u_dac_radar/s1_vb_reg_ENBWREN_cooolgate_en_sig_6) which is driven by a register (cold_hold_dac_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#5 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMARSTRAM (net: u_dac_radar/trig_d0) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENBWREN (net: u_dac_radar/s1_vb_reg_ENBWREN_cooolgate_en_sig_6) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#6 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMARSTRAM (net: u_dac_radar/trig_d0) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/ENBWREN (net: u_dac_radar/s1_vb_reg_ENBWREN_cooolgate_en_sig_6) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#7 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMB (net: u_dac_radar/trig_d0) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMARSTRAM (net: u_dac_radar/trig_d0) which is driven by a register (cold_hold_dac_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#8 Warning
 RAMB18 async control check  
-The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMB (net: u_dac_radar/trig_d0) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMARSTRAM (net: u_dac_radar/trig_d0) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#9 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/ENARDEN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMARSTRAM (net: u_dac_radar/trig_d0) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#10 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/ENBWREN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMB (net: u_dac_radar/trig_d0) which is driven by a register (cold_hold_dac_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#11 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/RSTRAMARSTRAM (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMB (net: u_dac_radar/trig_d0) which is driven by a register (dacr_en_dac_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#12 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/RSTRAMB (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_dac_radar/s1_vb_reg has an input control pin u_dac_radar/s1_vb_reg/RSTRAMB (net: u_dac_radar/trig_d0) which is driven by a register (u_clk_mode_ctrl/dac_rst_sync_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#13 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/ENARDEN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/ENARDEN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#14 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/ENBWREN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/ENBWREN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#15 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/RSTRAMARSTRAM (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/RSTRAMARSTRAM (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#16 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/RSTRAMB (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/cos_va_r_reg/RSTRAMB (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#17 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg/ENARDEN (net: u_sdr_ddc/u_ch_b/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/ENARDEN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#18 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg/ENBWREN (net: u_sdr_ddc/u_ch_b/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/ENBWREN (net: u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg_3) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#19 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg/RSTRAMARSTRAM (net: u_sdr_ddc/u_ch_b/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/RSTRAMARSTRAM (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#20 Warning
 RAMB18 async control check  
-The RAMB18E1 u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg has an input control pin u_sdr_ddc/u_ch_b/u_nco/cos_va_r_reg/RSTRAMB (net: u_sdr_ddc/u_ch_b/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg has an input control pin u_sdr_ddc/u_ch_a/u_nco/sin_va_r_reg/RSTRAMB (net: u_sdr_ddc/u_ch_a/u_nco/SR[0]) which is driven by a register (adcs_ddc_rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 RTSTAT-10#1 Warning

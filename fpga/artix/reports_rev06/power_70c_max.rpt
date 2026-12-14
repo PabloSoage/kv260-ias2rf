@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Mon Dec 14 11:21:17 2026
+| Date             : Mon Dec 14 13:49:07 2026
 | Host             : Akasha running 64-bit major release  (build 9200)
 | Command          : report_power -file D:/Repos/kv260-ias2rf/fpga/artix/reports_rev06/power_70c_max.rpt
 | Design           : artix_top
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.482        |
+| Total On-Chip Power (W)  | 1.470        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 1.169        |
-| Device Static (W)        | 0.313        |
+| Dynamic (W)              | 1.159        |
+| Device Static (W)        | 0.311        |
 | Effective TJA (C/W)      | 14.4         |
-| Max Ambient (C)          | 78.7         |
-| Junction Temperature (C) | 91.3         |
+| Max Ambient (C)          | 78.9         |
+| Junction Temperature (C) | 91.1         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,23 +52,23 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.157 |       31 |       --- |             --- |
-| Slice Logic              |     0.048 |    62867 |       --- |             --- |
-|   LUT as Logic           |     0.035 |    24800 |     32600 |           76.07 |
-|   CARRY4                 |     0.009 |     3311 |      8150 |           40.63 |
-|   Register               |     0.004 |    29060 |     65200 |           44.57 |
+| Clocks                   |     0.159 |       31 |       --- |             --- |
+| Slice Logic              |     0.047 |    63222 |       --- |             --- |
+|   LUT as Logic           |     0.034 |    25040 |     32600 |           76.81 |
+|   CARRY4                 |     0.009 |     3324 |      8150 |           40.79 |
+|   Register               |     0.004 |    29166 |     65200 |           44.73 |
 |   LUT as Distributed RAM |    <0.001 |      490 |      9600 |            5.10 |
-|   F7/F8 Muxes            |    <0.001 |      476 |     32600 |            1.46 |
+|   F7/F8 Muxes            |    <0.001 |      478 |     32600 |            1.47 |
 |   LUT as Shift Register  |    <0.001 |       11 |      9600 |            0.11 |
-|   Others                 |     0.000 |      141 |       --- |             --- |
-| Signals                  |     0.080 |    55787 |       --- |             --- |
+|   Others                 |     0.000 |      143 |       --- |             --- |
+| Signals                  |     0.072 |    56048 |       --- |             --- |
 | Block RAM                |     0.056 |       18 |        75 |           24.00 |
 | MMCM                     |     0.397 |        3 |         5 |           60.00 |
-| DSPs                     |     0.096 |      119 |       120 |           99.17 |
-| I/O                      |     0.332 |      132 |       170 |           77.65 |
+| DSPs                     |     0.095 |      119 |       120 |           99.17 |
+| I/O                      |     0.329 |      132 |       170 |           77.65 |
 | XADC                     |     0.003 |        1 |       --- |             --- |
-| Static Power             |     0.313 |          |           |                 |
-| Total                    |     1.482 |          |           |                 |
+| Static Power             |     0.311 |          |           |                 |
+| Total                    |     1.470 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -78,9 +78,9 @@ Table of Contents
 +-----------+-------------+------------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A)  | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+------------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |      0.669 |       0.458 |      0.211 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |      0.342 |       0.299 |      0.043 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.008* |       0.005 |      0.003 |       0.037 | Unspecified | NA         |
+| Vccint    |       1.000 |      0.661 |       0.451 |      0.210 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |      0.341 |       0.299 |      0.043 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.007* |       0.005 |      0.003 |       0.038 | Unspecified | NA         |
 | Vcco25    |       2.500 |      0.062 |       0.060 |      0.003 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.003* |       0.000 |      0.003 |       0.042 | Unspecified | NA         |
 | Vcco15    |       1.500 |      0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -176,55 +176,55 @@ Table of Contents
 +----------------------------+-----------+
 | Name                       | Power (W) |
 +----------------------------+-----------+
-| artix_top                  |     1.169 |
+| artix_top                  |     1.159 |
 |   gen_rev06_eth.u_dual_mux |     0.025 |
 |     u_fifo_eth             |     0.013 |
-|     u_fifo_ias             |     0.013 |
+|     u_fifo_ias             |     0.012 |
 |   gen_rev06_eth.u_eth_mac  |     0.003 |
 |   gen_rev06_eth.u_eth_phy  |     0.068 |
 |     u_dec                  |     0.001 |
 |     u_ibuf_diff            |     0.006 |
 |   u_adar_ctrl              |     0.006 |
-|   u_adc_cap                |     0.243 |
-|   u_adcr_peak              |     0.009 |
+|   u_adc_cap                |     0.244 |
+|   u_adcr_peak              |     0.008 |
 |   u_adcs_cap               |     0.041 |
 |   u_clk_mode_ctrl          |     0.010 |
 |     u_fe_ctrl              |     0.002 |
 |     u_hk_xo                |     0.003 |
 |       u_xo_i2c             |     0.001 |
-|   u_d2                     |     0.092 |
+|   u_conv_spi               |     0.001 |
+|   u_d2                     |     0.089 |
 |     g_rom[0].u_rom         |     0.002 |
 |     g_rom[1].u_rom         |     0.003 |
 |     g_rom[2].u_rom         |     0.003 |
-|     g_rom[3].u_rom         |     0.006 |
+|     g_rom[3].u_rom         |     0.005 |
 |     u_hb4                  |     0.007 |
 |       u_a                  |     0.002 |
 |       u_b                  |     0.005 |
 |   u_d2_peak                |     0.001 |
-|   u_dac_radar              |     0.008 |
+|   u_dac_radar              |     0.007 |
 |   u_dac_sdr                |     0.005 |
 |   u_dbg_uart               |     0.004 |
-|   u_ddc                    |     0.145 |
+|   u_ddc                    |     0.139 |
 |     g_hb4.u_hb4            |     0.006 |
 |       u_a                  |     0.002 |
 |       u_b                  |     0.004 |
-|     u_ddc                  |     0.137 |
-|       cic_i_inst           |     0.016 |
-|       cic_q_inst           |     0.017 |
-|       fir_i_inst           |     0.044 |
-|       fir_q_inst           |     0.042 |
-|       nco_core             |     0.007 |
+|     u_ddc                  |     0.131 |
+|       cic_i_inst           |     0.015 |
+|       cic_q_inst           |     0.016 |
+|       fir_i_inst           |     0.042 |
+|       fir_q_inst           |     0.041 |
+|       nco_core             |     0.006 |
 |   u_dl_pcs_rx              |     0.003 |
-|     u_deframer             |     0.002 |
-|       u_crc                |     0.001 |
+|     u_deframer             |     0.001 |
 |     u_gb_rx_l0             |     0.001 |
 |   u_fe_agc                 |     0.003 |
-|   u_hk_i2c                 |     0.001 |
+|   u_hk_i2c                 |     0.002 |
 |   u_pmod_spi               |     0.002 |
-|   u_sdr_ddc                |     0.054 |
-|     u_ch_a                 |     0.025 |
+|   u_sdr_ddc                |     0.052 |
+|     u_ch_a                 |     0.026 |
 |       u_nco                |     0.003 |
-|     u_ch_b                 |     0.028 |
+|     u_ch_b                 |     0.026 |
 |       u_nco                |     0.003 |
 |   u_ul_pcs_tx              |     0.006 |
 |     u_enc_l0               |     0.001 |
