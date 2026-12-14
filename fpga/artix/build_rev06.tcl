@@ -43,6 +43,13 @@ foreach dir {AlternateFlowWithRetiming AggressiveFanoutOpt Explore} {
     puts "post-route phys_opt_design -directive $dir"
     phys_opt_design -directive $dir
 }
+# 14 Dec (Rev09, DRIVE 4 / SLEW SLOW on the DAC buses): the same netlist landed at -0.04 to -0.24 ns on a different
+# 400 MHz DDC path each run. If setup is still negative here, re-route for TNS and run one more post-route pass.
+if {[get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]] < 0.0} {
+    puts "route_design -directive Explore -tns_cleanup"
+    route_design -directive Explore -tns_cleanup
+    phys_opt_design -directive AggressiveExplore
+}
 
 report_timing_summary    -delay_type min_max -report_unconstrained -check_timing_verbose -max_paths 10 -file [file join $rpt_dir "timing_summary.rpt"]
 report_pulse_width       -all_violators -file [file join $rpt_dir "pulse_width.rpt"]
@@ -62,4 +69,6 @@ set whs [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -hold]]
 # the routed design, for export_vivado_views.tcl (floorplan figures); git-ignored
 file mkdir [file join $fpga_dir "artix" ".build_rev06"]
 write_checkpoint -force [file join $fpga_dir "artix" ".build_rev06" "artix_top_routed.dcp"]
+# and a dated copy, so the routed design of a build of record is never overwritten by the next run
+write_checkpoint -force [file join $fpga_dir "artix" ".build_rev06" "artix_top_routed_${build_date}_${git_hash}.dcp"]
 puts [format "ARTIX_REV06_BUILD_DONE WNS=%s ns WHS=%s ns" $wns $whs]

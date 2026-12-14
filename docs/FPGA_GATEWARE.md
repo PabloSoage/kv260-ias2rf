@@ -69,7 +69,7 @@ The post-route floorplan below is plotted directly from Vivado 2026.1 placed lea
 <!-- fpga-figures:begin -->
 | Design (Vivado 2026.1) | Device | LUTs | FFs | BRAM36 eq. | DSPs | WNS / WHS | Failing endpoints | Reports |
 |---|---|---|---|---|---|---|---|---|
-| `artix_top` | XC7A50T-FTG256-2 | 25,279 (77.5 %) | 28,970 (44.4 %) | 18.0 (24.0 %) | 119 (99.2 %) | +0.007 / +0.033 ns | 0 of 83,391 | [`artix/reports_rev06/`](../fpga/artix/reports_rev06/) from [`build_rev06.tcl`](../fpga/artix/build_rev06.tcl) |
+| `artix_top` | XC7A50T-FTG256-2 | 25,279 (77.5 %) | 28,970 (44.4 %) | 18.0 (24.0 %) | 119 (99.2 %) | +0.074 / +0.044 ns | 0 of 83,518 | [`artix/reports_rev06/`](../fpga/artix/reports_rev06/) from [`build_rev06.tcl`](../fpga/artix/build_rev06.tcl) |
 | `ias2rf_k26_bd_wrapper` | XCK26-SFVC784-2LV-c | 53,336 (45.5 %) | 46,896 (20.0 %) | 44.0 (30.6 %), 1 URAM | 229 (18.3 %) | +1.043 / +0.010 ns | 0 of 188,554 | [`kria/reports/`](../fpga/kria/reports/) from [`bd.tcl`](../fpga/kria/bd.tcl) |
 
 *Post-route, generated from the Vivado reports by `_work/fpga_figures.py` (artix_top: Thu Nov 19 04:24:55 2026; ias2rf_k26_bd_wrapper: Thu Nov 19 09:53:51 2026).*
@@ -92,7 +92,7 @@ The post-route floorplan below is plotted directly from Vivado 2026.1 placed lea
 | `u_dac_radar` + `u_dac_sdr` + `u_adar_ctrl` + `u_rf_switch` | 914 | 624 | 3 | 1 | 1 | Non-MMCM DACs, `8x ADAR1000` beamformer, RF switches |
 <!-- fpga-artix-hier:end -->
 
-- **Timing (`fpga/artix/reports_rev06/timing_summary.rpt` & `pulse_width.rpt`, with post-route `phys_opt_design`):** Overall design worst slacks are `WNS = +0.007 ns` (`0 / 83,391` failing setup endpoints), `WHS = +0.033 ns` (`0 / 82,906` failing hold endpoints), and `WPWS = +0.008 ns` (`0 / 29,834` failing pulse-width endpoints) (Rev08 final re-audit, 19 November; the per-clock figures below are from the build of 18 November). Two changes closed it after the audit's gates had pushed it to `-0.186 ns`:
+- **Timing (`fpga/artix/reports_rev06/timing_summary.rpt` & `pulse_width.rpt`, with post-route `phys_opt_design`):** Overall design worst slacks are `WNS = +0.074 ns` (`0 / 83,518` failing setup endpoints), `WHS = +0.044 ns` (`0 / 83,033` failing hold endpoints), and `WPWS = +0.008 ns` (`0 / 29,924` failing pulse-width endpoints) (Rev09 build of 14 December, with `DRIVE 4` and `SLEW SLOW` on the DAC buses; the per-clock figures below are from the build of 18 November). The I/O attributes alone moved the placement: other runs of the same netlist landed at `-0.04` to `-0.24 ns` on a different 400 MHz DDC path each time, so the script now re-routes for TNS when setup is still negative after its post-route passes, and keeps a dated copy of the routed checkpoint. Before that, in Rev08 (19 November): `WNS = +0.007 ns`, `WHS = +0.033 ns`. Two changes closed it after the audit's gates had pushed it to `-0.186 ns`:
   - **`adc_capture`'s eye finder** rotates its pass mask instead of indexing it with `find_k`, which removes a 32:1 mux in front of `best_len`'s enable on `clk_trn_400`.
   - **The IDDR pipe flops take the IDDR's own (falling) edge** when the DCO is inverted. The ILOGIC-to-fabric route gets a full cycle at 500 MSPS instead of half; the rising-edge users see the data in the same cycle as before.
 
