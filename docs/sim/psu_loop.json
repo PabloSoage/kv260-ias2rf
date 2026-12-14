@@ -183,7 +183,166 @@
    "Qp": 0.8488263631567752
   }
  },
+ "corners": {
+  "worst_phase_margin": {
+   "pm_deg": 47.987879034895656,
+   "gm_dB": 5.09184247638515,
+   "fc_Hz": 12227.2953815481,
+   "vin_V": 4.3,
+   "load": "max",
+   "mode": "boost",
+   "L_fac": 1.2,
+   "C_fac": 0.8,
+   "ESR_fac": 1.0
+  },
+  "worst_gain_margin": {
+   "gm_dB": 5.09184247638515,
+   "pm_deg": 47.987879034895656,
+   "fc_Hz": 12227.2953815481,
+   "vin_V": 4.3,
+   "load": "max",
+   "mode": "boost",
+   "L_fac": 1.2,
+   "C_fac": 0.8,
+   "ESR_fac": 1.0
+  }
+ },
+ "load_steps": {
+  "4.3 V 1W->max": {
+   "mode": "boost",
+   "i_lo_A": 0.08333333333333333,
+   "i_hi_A": 4.34,
+   "di_A": 4.256666666666667,
+   "vout_min_V": 11.722634930377266,
+   "vout_max_V": 11.999999994455433,
+   "undershoot_mV": 277.36506962273387,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.23399999999999999
+  },
+  "4.3 V typ->max": {
+   "mode": "boost",
+   "i_lo_A": 1.9000000000000001,
+   "i_hi_A": 4.34,
+   "di_A": 2.4399999999999995,
+   "vout_min_V": 11.841009216159874,
+   "vout_max_V": 11.999999996821751,
+   "undershoot_mV": 158.9907838401263,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.106
+  },
+  "4.3 V max->1W": {
+   "mode": "boost",
+   "i_lo_A": 4.34,
+   "i_hi_A": 0.08333333333333333,
+   "di_A": -4.256666666666667,
+   "vout_min_V": 12.000000032619942,
+   "vout_max_V": 12.266238516322135,
+   "undershoot_mV": 0.0,
+   "overshoot_mV": 266.2385163221348,
+   "settle_1pct_ms": 0.242
+  },
+  "13.5 V 1W->max": {
+   "mode": "buck",
+   "i_lo_A": 0.08333333333333333,
+   "i_hi_A": 4.34,
+   "di_A": 4.256666666666667,
+   "vout_min_V": 11.898841238224286,
+   "vout_max_V": 11.999999967703275,
+   "undershoot_mV": 101.15876177571437,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.0
+  },
+  "13.5 V typ->max": {
+   "mode": "buck",
+   "i_lo_A": 1.9000000000000001,
+   "i_hi_A": 4.34,
+   "di_A": 2.4399999999999995,
+   "vout_min_V": 11.942013928253859,
+   "vout_max_V": 11.999999981486921,
+   "undershoot_mV": 57.98607174614112,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.0
+  },
+  "13.5 V max->1W": {
+   "mode": "buck",
+   "i_lo_A": 4.34,
+   "i_hi_A": 0.08333333333333333,
+   "di_A": -4.256666666666667,
+   "vout_min_V": 12.000000002091303,
+   "vout_max_V": 12.102030580334771,
+   "undershoot_mV": 0.0,
+   "overshoot_mV": 102.03058033477141,
+   "settle_1pct_ms": 0.0
+  },
+  "24.0 V 1W->max": {
+   "mode": "buck",
+   "i_lo_A": 0.08333333333333333,
+   "i_hi_A": 4.34,
+   "di_A": 4.256666666666667,
+   "vout_min_V": 11.897941388773722,
+   "vout_max_V": 11.999999967736711,
+   "undershoot_mV": 102.05861122627802,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.0
+  },
+  "24.0 V typ->max": {
+   "mode": "buck",
+   "i_lo_A": 1.9000000000000001,
+   "i_hi_A": 4.34,
+   "di_A": 2.4399999999999995,
+   "vout_min_V": 11.941498117918844,
+   "vout_max_V": 11.999999981506086,
+   "undershoot_mV": 58.50188208115625,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.0
+  },
+  "24.0 V max->1W": {
+   "mode": "buck",
+   "i_lo_A": 4.34,
+   "i_hi_A": 0.08333333333333333,
+   "di_A": -4.256666666666667,
+   "vout_min_V": 12.000000002083711,
+   "vout_max_V": 12.102949372738554,
+   "undershoot_mV": 0.0,
+   "overshoot_mV": 102.94937273855354,
+   "settle_1pct_ms": 0.0
+  },
+  "48.0 V 1W->max": {
+   "mode": "buck",
+   "i_lo_A": 0.08333333333333333,
+   "i_hi_A": 4.34,
+   "di_A": 4.256666666666667,
+   "vout_min_V": 11.89712457209777,
+   "vout_max_V": 11.999999967757873,
+   "undershoot_mV": 102.87542790223014,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.0
+  },
+  "48.0 V typ->max": {
+   "mode": "buck",
+   "i_lo_A": 1.9000000000000001,
+   "i_hi_A": 4.34,
+   "di_A": 2.4399999999999995,
+   "vout_min_V": 11.94102990350475,
+   "vout_max_V": 11.999999981518217,
+   "undershoot_mV": 58.970096495249535,
+   "overshoot_mV": 0.0,
+   "settle_1pct_ms": 0.0
+  },
+  "48.0 V max->1W": {
+   "mode": "buck",
+   "i_lo_A": 4.34,
+   "i_hi_A": 0.08333333333333333,
+   "di_A": -4.256666666666667,
+   "vout_min_V": 12.000000002079158,
+   "vout_max_V": 12.103785584483557,
+   "undershoot_mV": 0.0,
+   "overshoot_mV": 103.7855844835569,
+   "settle_1pct_ms": 0.0
+  }
+ },
  "worst_phase_margin_deg": 57.65420520413099,
+ "worst_gain_margin_dB": 8.453469767318559,
  "input_filter": {
   "4.3 V 52 W": {
    "zin_ohm": 0.31952764976958525,

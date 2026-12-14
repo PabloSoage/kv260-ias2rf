@@ -94,12 +94,29 @@ input path's resistance: Level I (8.0 V) 7.6 V and 7.7 A at the worst load; Leve
 (under the 16.3 A limit); Level IV (6.0 V) 5.5 V and 10.8 A; Level III (3.0 V) leaves 2.5 V, under the LM5177's
 2.9 V floor.
 
-### 4.2 Loop stability (`psu_loop.py`, `docs/sim/psu_loop.png`)
+### 4.2 Loop stability and load-step response (`psu_loop.py`, `docs/sim/psu_loop.png`, `docs/sim/psu_load_step.png`)
 
-Peak current mode, Ridley's model as TI's design equations use it, at 4.3 to 48 V and 1 W to the worst load: the
-lowest phase margin is 57.7 degrees and the lowest gain margin 8.5 dB (4.3 V, boost, worst load). Crossover 9 to
-18 kHz in boost, 23 kHz in buck. The slope ramp is modelled as half the buck dead-beat slope [E]; the transition
-region near VIN = VOUT is the LM5177's own and is not modelled.
+Peak current mode, Ridley's model as TI's design equations use it, at 4.3 to 48 V and 1 W to the worst load `[V]`/`[E]`: the
+lowest nominal phase margin is 57.7 degrees (9.0 V, boost, worst load) and the lowest nominal gain margin is 8.5 dB
+(4.3 V, boost, worst load). Crossover 8.6 to 17.6 kHz in boost, 23.2 to 23.4 kHz in buck. Over component-tolerance
+corners (`L` +-20 % `[V]`, `COUT_EFF` +-20 % `[E]`, `COUT_ESR` x1/x2 `[E]`), the worst corner (`L` +20 %, `COUT_EFF`
+-20 %, `4.3 V` boost, worst load) holds 48.0 degrees phase margin and 5.1 dB gain margin at 12.2 kHz crossover. The
+slope ramp is modelled as half the buck dead-beat slope `[E]`; the transition region near VIN = VOUT is the LM5177's
+own and is not modelled.
+
+Closed-loop load-step response (`Z_cl(s) = Z_ol(s) / (1 + T(s))`, 10 us edge `[E]`):
+
+| Input | 1 W -> max (0.08 -> 4.34 A): min, 1 % settle | typ -> max (1.90 -> 4.34 A): min, 1 % settle | max -> 1 W (4.34 -> 0.08 A): max, 1 % settle |
+|---|---|---|---|
+| 4.3 V (boost) | 11.723 V (-277 mV), 0.234 ms | 11.841 V (-159 mV), 0.106 ms | 12.266 V (+266 mV), 0.242 ms |
+| 13.5 V (buck) | 11.899 V (-101 mV), < 0.01 ms | 11.942 V (-58 mV), < 0.01 ms | 12.102 V (+102 mV), < 0.01 ms |
+| 24.0 V (buck) | 11.898 V (-102 mV), < 0.01 ms | 11.941 V (-59 mV), < 0.01 ms | 12.103 V (+103 mV), < 0.01 ms |
+| 48.0 V (buck) | 11.897 V (-103 mV), < 0.01 ms | 11.941 V (-59 mV), < 0.01 ms | 12.104 V (+104 mV), < 0.01 ms |
+
+Worst unload peak (`12.266 V` at 4.3 V) stays below the `12.4 V` transient overshoot limit in [POWER_SPEC.md](POWER_SPEC.md)
+and the KV260's `13.2 V` `MP5016` cut-off `[V]`.
+
+![LM5177 load-step response](sim/psu_load_step.png)
 
 ### 4.3 Input filter (Middlebrook)
 
