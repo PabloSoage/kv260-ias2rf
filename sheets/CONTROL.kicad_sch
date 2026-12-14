@@ -19493,6 +19493,46 @@
 		)
 		(uuid "1a9baa2f-886e-5aee-80e3-ebdc16a01a9f")
 	)
+	(wire
+		(pts
+			(xy 124.46 194.31) (xy 124.46 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02798606-f363-42fa-897a-4f756361f42f")
+	)
+	(wire
+		(pts
+			(xy 124.46 201.93) (xy 124.46 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcf2f887-be7a-401b-94f3-3c4a714f4a4b")
+	)
+	(label "FPGA_CLK_P"
+		(at 124.46 191.77 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3d0108e5-e1b6-4cfe-8de9-d9d974a17854")
+	)
+	(label "FPGA_CLK_N"
+		(at 124.46 204.47 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7cb77b6a-d609-432c-b993-a964506e21b1")
+	)
 	(label "FPGA_CLK_P"
 		(at 172.72 175.26 180)
 		(effects
@@ -30831,6 +30871,77 @@
 			(project "KV260-IAS2RF"
 				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
 					(reference "R1135")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 124.46 198.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "293beffd-32af-49ec-a284-72f7eb4a84ec")
+		(property "Reference" "R1136"
+			(at 127.0 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100"
+			(at 127.0 199.39000000000001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 124.46 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "43ba0390-d4d7-4e78-98f5-a249eccfb47c")
+		)
+		(pin "2"
+			(uuid "8d4c3779-d35b-4f1e-9325-e9fc794fc9ef")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1136")
 					(unit 1)
 				)
 			)

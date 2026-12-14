@@ -30,3 +30,9 @@
 (rule "J961 front solder area to the edge"
 	(condition "A.Type == 'Pad' && A.memberOfFootprint('J961')")
 	(constraint edge_clearance (min 0.2mm)))
+
+# R1136, the FPGA_CLK 100 ohm across P and N, sits on F.Cu just past the BGA body (G14 E7x): inside U1101's
+# 1 mm courtyard margin, outside its body and ball field.
+(rule "R1136 at the FPGA's edge"
+	(condition "(A.Reference == 'R1136' && B.Reference == 'U1101') || (A.Reference == 'U1101' && B.Reference == 'R1136')")
+	(constraint courtyard_clearance (min -2mm)))
