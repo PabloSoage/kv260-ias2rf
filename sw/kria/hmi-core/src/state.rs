@@ -134,6 +134,20 @@ pub struct TxView {
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
+pub struct ColdHoldView {
+    pub hold_eff: bool,
+    pub hold: bool,
+    pub hold_init: bool,
+    pub sensor_fault: bool,
+    pub fault_sticky: bool,
+    pub override_on: bool,
+    pub release_cnt: u8,
+    pub temp_c: Option<f64>,
+    pub release_c: f64,
+    pub held_s: f64,
+}
+
+#[derive(Clone, Debug, Default, Serialize)]
 pub struct SystemView {
     pub link_up: bool,
     pub packets: u64,
@@ -151,6 +165,7 @@ pub struct SystemView {
     pub rec_file: String,
     pub rec_bytes: u64,
     pub platform: String,
+    pub cold_hold: ColdHoldView,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -196,6 +211,7 @@ pub struct Hmi {
     last_seq: Option<u16>,
     plan: Option<Plan>,
     words_t0: (f64, u64),
+    cold_hold_since: Option<f64>,
     /// Audio for the I/O layer to play: interleaved left, right.
     pub audio_out: Vec<i16>,
     /// While recording: the spectrum stream's I/Q for the I/O layer to write.
@@ -208,6 +224,7 @@ impl Default for Hmi {
         snap.radio.presets = presets();
         snap.radar.alpha_q8 = 1536;
         snap.tx = TxView { mode: "am".into(), level: 0.5, reason: "idle".into(), freq_hz: 7.1e6, ..Default::default() };
+        snap.system.cold_hold.release_c = -20.0;
         Self {
             snap,
             dsp_ctrl: 0,
@@ -218,6 +235,7 @@ impl Default for Hmi {
             last_seq: None,
             plan: None,
             words_t0: (0.0, 0),
+            cold_hold_since: None,
             audio_out: Vec::new(),
             rec_out: Vec::new(),
         }
@@ -235,8 +253,8 @@ impl Hmi {
         let want_iq = self.snap.spectrum.stream;
         let mut audio_n = 0usize;
         let mut audio_pow = 0f64;
-        let (rds, adsb, radar_cfg, snap, audio_out) =
-            (&mut self.rds, &mut self.adsb, &self.radar_cfg, &mut self.snap, &mut self.audio_out);
+        let (rds, adsb, radar_cfg, snap, audio_out, cold_hold_since) =
+            (&mut self.rds, &mut self.adsb, &self.radar_cfg, &mut self.snap, &mut self.audio_out, &mut self.cold_hold_since);
         let st = frame::parse_block(block, &mut self.last_seq, |p| {
             if p.crc_error {
                 snap.system.crc_errors += 1;
@@ -272,6 +290,32 @@ impl Hmi {
                     if let Some(m) = radar::decode_map(p.words) {
                         snap.radar.map = Some(m);
                         snap.radar.map_cpi = snap.radar.cpi;
+                    }
+                }
+                tid::ARTIX_STATUS if !p.words.is_empty() => {
+                    let w = p.words[0];
+                    let op = (w >> 48) as u16;
+                    let addr = ((w >> 32) & 0xFFFF) as u16;
+                    let val = w as u32;
+                    if op == 0x0002 && addr == modes::artix_reg::HK_CTRL {
+                        let ch = &mut snap.system.cold_hold;
+                        ch.hold_eff = val & (1 << 1) != 0;
+                        ch.hold = val & (1 << 2) != 0;
+                        ch.hold_init = val & (1 << 3) != 0;
+                        ch.sensor_fault = val & (1 << 4) != 0;
+                        ch.fault_sticky = val & (1 << 5) != 0;
+                        ch.override_on = val & (1 << 6) != 0;
+                        ch.release_cnt = ((val >> 8) & 0xFF) as u8;
+                        if ch.hold_eff {
+                            let t0 = *cold_hold_since.get_or_insert(now_s);
+                            ch.held_s = (now_s - t0).max(0.0);
+                        } else {
+                            *cold_hold_since = None;
+                            ch.held_s = 0.0;
+                        }
+                    } else if op == 0x0002 && addr == modes::artix_reg::HK_TEMP_ERR {
+                        let raw = (val & 0xFFFF) as i16;
+                        snap.system.cold_hold.temp_c = Some((raw >> 4) as f64 * 0.0625);
                     }
                 }
                 t if t == want_iq => frame::iq_samples(p.words, &mut iq),
@@ -356,6 +400,27 @@ impl Hmi {
     }
 
     fn command_writes(&mut self, c: Command) -> Vec<Write> {
+        if self.snap.system.cold_hold.hold_eff {
+            let blocked = matches!(
+                c,
+                Command::Function { .. }
+                    | Command::Tune { .. }
+                    | Command::Step { .. }
+                    | Command::SetMode { .. }
+                    | Command::Preset { .. }
+                    | Command::Gain { .. }
+                    | Command::Radar { .. }
+                    | Command::TxSet { .. }
+                    | Command::TxRequest { on: true }
+                    | Command::ListenAtMarker
+                    | Command::RadarAlphaStep { .. }
+            );
+            if blocked {
+                self.snap.tx.requested = false;
+                self.snap.tx.reason = "cold hold: RF held".into();
+                return vec![];
+            }
+        }
         let mode = self.snap.radio.mode.unwrap_or(Mode::Wbfm);
         let freq = if self.snap.radio.freq_hz > 0.0 { self.snap.radio.freq_hz } else { 98.1e6 };
         match c {
@@ -515,5 +580,45 @@ mod tests {
         assert_eq!(h.snap.spectrum.trace.len(), 512);
         assert_eq!(h.snap.system.packets, 4);
         assert!(h.snapshot_json().contains("\"callsign\":\"IBE3213\""));
+    }
+
+    #[test]
+    fn cold_hold_demux_refuses_rf_and_tracks_duration() {
+        let mut h = Hmi::default();
+        let csr_word = |addr: u16, val: u32| -> u64 { (2u64 << 48) | ((addr as u64) << 32) | (val as u64) };
+        let mut b = Vec::new();
+        // 0x94: hold_eff=1[1], hold=1[2], sensor_fault=1[4], release_cnt=12[15:8]; 0xA4: -25.0 C (0xE700)
+        let ctrl_val = (12u32 << 8) | (1 << 4) | (1 << 2) | (1 << 1) | 1;
+        encode_packet(&mut b, tid::ARTIX_STATUS, 0, 0, 1, &[csr_word(modes::artix_reg::HK_CTRL, ctrl_val)]);
+        encode_packet(&mut b, tid::ARTIX_STATUS, 0, 1, 2, &[csr_word(modes::artix_reg::HK_TEMP_ERR, 0x0000_E700)]);
+        h.on_block(&b, 10.0);
+
+        let ch = &h.snap.system.cold_hold;
+        assert!(ch.hold_eff && ch.hold && ch.sensor_fault && !ch.override_on);
+        assert_eq!(ch.release_cnt, 12);
+        assert_eq!(ch.temp_c, Some(-25.0));
+        assert_eq!(ch.held_s, 0.0);
+
+        // RF commands are refused while held
+        assert!(h.command(Command::Preset { index: 0 }).is_empty());
+        assert!(h.command(Command::Function { function: Function::Radar }).is_empty());
+        assert!(h.command(Command::TxRequest { on: true }).is_empty());
+        assert!(!h.snap.tx.requested);
+        assert_eq!(h.snap.tx.reason, "cold hold: RF held");
+
+        // Still held at t=15.5 s -> held_s == 5.5
+        b.clear();
+        encode_packet(&mut b, tid::ARTIX_STATUS, 0, 2, 3, &[csr_word(modes::artix_reg::HK_CTRL, ctrl_val)]);
+        h.on_block(&b, 15.5);
+        assert!((h.snap.system.cold_hold.held_s - 5.5).abs() < 1e-6);
+
+        // Override clears hold_eff and resets held_s
+        b.clear();
+        let ovr_val = (1 << 6) | (1 << 2) | 1;
+        encode_packet(&mut b, tid::ARTIX_STATUS, 0, 3, 4, &[csr_word(modes::artix_reg::HK_CTRL, ovr_val)]);
+        h.on_block(&b, 16.0);
+        assert!(!h.snap.system.cold_hold.hold_eff && h.snap.system.cold_hold.override_on);
+        assert_eq!(h.snap.system.cold_hold.held_s, 0.0);
+        assert!(!h.command(Command::Preset { index: 0 }).is_empty());
     }
 }

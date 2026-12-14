@@ -85,6 +85,10 @@ export global Hmi {
     in property <string> doa-text: "no fix yet";
     // system
     in property <[Row]> rows;
+    in property <bool> cold-hold;
+    in property <bool> cold-hold-fault;
+    in property <bool> cold-hold-override;
+    in property <string> cold-hold-text: "";
     callback send(string);
 }
 
@@ -549,6 +553,14 @@ export component AppWindow inherits Window {
                 background: Theme.red.with-alpha(0.9);
                 Text { text: "No data from kria-hmid"; color: #111; font-size: 22px; font-weight: 700;
                     horizontal-alignment: center; vertical-alignment: center; } }
+            if Hmi.connected && (Hmi.cold-hold || Hmi.cold-hold-override) : Rectangle {
+                x: (parent.width - 860px) / 2; y: 16px; width: 860px; height: 52px; border-radius: 26px;
+                background: Hmi.cold-hold ? (Hmi.cold-hold-fault ? Theme.red.with-alpha(0.92) : Theme.amber.with-alpha(0.92)) : Theme.panel2;
+                border-width: 2px;
+                border-color: Hmi.cold-hold-fault ? Theme.red : Theme.amber;
+                Text { text: Hmi.cold-hold-text; color: Hmi.cold-hold ? #111 : Theme.amber; font-size: 20px; font-weight: 700;
+                    horizontal-alignment: center; vertical-alignment: center; }
+            }
         }
         NavBar { }
     }

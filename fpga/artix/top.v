@@ -124,7 +124,7 @@ module artix_top #(
     output wire [7:0] adar_tx_load,
     output wire [7:0] adar_tr,
 
-    // Rev06 Dedicated Ethernet SGMII PHY (U1201 RTL8211FSI-CG, Final Pins)
+    // Rev09 Dedicated 1000BASE-T1 Ethernet SGMII PHY (U1201 DP83TG720S-Q1, Final Pins)
     //   Bank 34 (2.5V): ETH_SGTX (R2/R1), ETH_SGRX (R3/T2, DIFF_TERM=TRUE + DC bias),
     //                   ETH_MDC (P1 LVCMOS25), INTB unrouted (polled via MDIO)
     //   Bank 14 (3.3V): ETH_MDIO (M15 LVCMOS33 open-drain only, 2.2k R1213 to 3.3V VDDIO; EMCCLK disabled),

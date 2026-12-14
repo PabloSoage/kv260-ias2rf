@@ -83,6 +83,8 @@ pub mod kria_reg {
 pub mod artix_reg {
     pub const SDR_NCO_B: u16 = 0x48;
     pub const SDR_DECIM: u16 = 0x4C;
+    pub const HK_CTRL: u16 = 0x094;
+    pub const HK_TEMP_ERR: u16 = 0x0A4;
     pub const RADAR_CTRL: u16 = 0xE4;
     pub const FE_CMD: u16 = 0x110;
 }

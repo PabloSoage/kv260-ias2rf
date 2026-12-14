@@ -149,6 +149,7 @@ fn main() {
     let mut sim_t = 0.0f64;
     let fast = a.dump.is_some(); // a dump run goes as fast as the machine does
     let mut last_bc = 0.0f64;
+    let mut _last_hk_poll = -1.0f64;
     loop {
         let dt = 0.02;
         let now = if fast { sim_t } else { t0.elapsed().as_secs_f64() };
@@ -161,6 +162,11 @@ fn main() {
             }
             #[cfg(all(feature = "hw", target_os = "linux"))]
             Board::Hw(b) => {
+                if now - _last_hk_poll >= 1.0 {
+                    b.read_artix(kria_hmi_core::modes::artix_reg::HK_CTRL);
+                    b.read_artix(kria_hmi_core::modes::artix_reg::HK_TEMP_ERR);
+                    _last_hk_poll = now;
+                }
                 while let Some(blk) = b.poll_block() {
                     hmi.on_block(&blk, now);
                 }

@@ -370,10 +370,30 @@ pub fn apply(ui: &AppWindow, m: &mut Model, snap: &Value) {
     }
 
     let sy = &snap["system"];
+    let ch = &sy["cold_hold"];
+    let ch_eff = b(ch, "hold_eff");
+    let ch_fault = b(ch, "sensor_fault");
+    let ch_ovr = b(ch, "override_on");
+    let ch_temp = f(ch, "temp_c").map(|t| format!("{t:.1} C")).unwrap_or_else(|| "--".into());
+    let ch_rel = f(ch, "release_c").unwrap_or(-20.0);
+    let ch_s = f(ch, "held_s").unwrap_or(0.0);
+    let mut ch_txt = format!("COLD HOLD: Warming up, RF held | {ch_temp} / {ch_rel:.0} C | {ch_s:.0} s");
+    if ch_fault {
+        ch_txt.push_str(" [SENSOR FAULT]");
+    }
+    if ch_ovr {
+        ch_txt.push_str(" [OVERRIDE]");
+    }
+    h.set_cold_hold(ch_eff);
+    h.set_cold_hold_fault(ch_fault);
+    h.set_cold_hold_override(ch_ovr);
+    h.set_cold_hold_text(ss(ch_txt.clone()));
+
     let row = |k: &str, v: String, ok: bool| Row { key: ss(k), value: ss(v), ok };
     let opt = |k: &str| f(sy, k).map(|x| format!("{x:.1} °C")).unwrap_or("--".into());
     let rows = vec![
         row("IAS1 link", if b(sy, "link_up") { "up".into() } else { "down".into() }, b(sy, "link_up")),
+        row("Cold hold", if ch_eff || ch_ovr { ch_txt } else { format!("released ({ch_temp})") }, !ch_eff && !ch_fault),
         row("Packets / blocks", format!("{} / {}", sy["packets"].as_u64().unwrap_or(0), sy["blocks"].as_u64().unwrap_or(0)), true),
         row("Sequence gaps", format!("{}", sy["seq_gaps"].as_u64().unwrap_or(0)), sy["seq_gaps"].as_u64().unwrap_or(0) == 0),
         row("CRC errors", format!("{}", sy["crc_errors"].as_u64().unwrap_or(0)), sy["crc_errors"].as_u64().unwrap_or(0) == 0),

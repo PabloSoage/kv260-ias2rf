@@ -101,30 +101,36 @@ impl Board {
         Some(words)
     }
 
+    fn send_artix_cmd(&mut self, op: u8, addr: u16, val: u32) {
+        // stream 0x10 command word {op, flags 0, addr, data} through MM2S (sw/ias2rf_dma_test.c)
+        let word = (op as u64) << 56 | (addr as u64) << 32 | val as u64;
+        self.link.wr(REG_TX_AXIS_SID, 0x10);
+        self.buf.wr(1 << 17, word as u32);
+        self.buf.wr((1 << 17) + 4, (word >> 32) as u32);
+        let pa = self.buf_phys + (1 << 17);
+        self.dma.wr(MM2S_SA, pa as u32);
+        self.dma.wr(MM2S_SA_MSB, (pa >> 32) as u32);
+        self.dma.wr(MM2S_LENGTH, 8);
+        for _ in 0..10_000 {
+            if self.dma.rd(MM2S_SR) & 0x2 != 0 {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_micros(10));
+        }
+        if op == 1 && addr == kria_hmi_core::modes::artix_reg::FE_CMD {
+            std::thread::sleep(std::time::Duration::from_millis(30)); // fe_ctrl: about 26 ms a register
+        }
+    }
+
+    pub fn read_artix(&mut self, addr: u16) {
+        self.send_artix_cmd(0x02, addr, 0);
+    }
+
     pub fn write(&mut self, w: &Write) {
         match *w {
             // DSP_CTRL is written whole: its bit 1 only reads back TX_KEY (0x38), R5F core 0's own register
             Write::Kria { off, val } => self.link.wr(off as usize, val),
-            Write::Artix { addr, val } => {
-                // stream 0x10 command word {op 0x01 write, flags 0, addr, data} through MM2S (sw/ias2rf_dma_test.c)
-                let word = 1u64 << 56 | (addr as u64) << 32 | val as u64;
-                self.link.wr(REG_TX_AXIS_SID, 0x10);
-                self.buf.wr(1 << 17, word as u32);
-                self.buf.wr((1 << 17) + 4, (word >> 32) as u32);
-                let pa = self.buf_phys + (1 << 17);
-                self.dma.wr(MM2S_SA, pa as u32);
-                self.dma.wr(MM2S_SA_MSB, (pa >> 32) as u32);
-                self.dma.wr(MM2S_LENGTH, 8);
-                for _ in 0..10_000 {
-                    if self.dma.rd(MM2S_SR) & 0x2 != 0 {
-                        break;
-                    }
-                    std::thread::sleep(std::time::Duration::from_micros(10));
-                }
-                if addr == kria_hmi_core::modes::artix_reg::FE_CMD {
-                    std::thread::sleep(std::time::Duration::from_millis(30)); // fe_ctrl: about 26 ms a register
-                }
-            }
+            Write::Artix { addr, val } => self.send_artix_cmd(0x01, addr, val),
         }
     }
 
