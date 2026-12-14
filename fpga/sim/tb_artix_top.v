@@ -655,6 +655,10 @@ module tb_artix_top;
         wr_reg(16'h0034, 32'h0000_000D); // adcs_enable=1, ch_enable=2'b11
 
         // 5. AD9708 Chirp (0x54..0x6C) + AD9767 SDR TX (0x70 + 8'h12 IQ stream)
+        // Release the cold-start hold with the keyed bench override so DACs and RF switches run before the first 100 ms poll
+        wr_reg(16'h0094, 32'hC01D_0041);
+        rd_reg(16'h0094, rval);
+        repeat (32) @(posedge kria_tx_clk);
         wr_reg(16'h0058, 32'h28F5_C28F); // 20 MHz @ 125 MHz
         wr_reg(16'h005C, 32'h0014_0000);
         wr_reg(16'h0060, 32'd32);
@@ -815,6 +819,9 @@ module tb_artix_top;
         end
 
         // Re-trigger AD9708 chirp after XO reprogram sys_rst/dac_rst cycle (and re-enable ADCS 0x34/0x44/0x48/0x4C)
+        wr_reg(16'h0094, 32'hC01D_0041);
+        rd_reg(16'h0094, rval);
+        repeat (32) @(posedge kria_tx_clk);
         wr_reg(16'h0044, 32'h2000_0000);
         wr_reg(16'h0048, 32'h4000_0000);
         wr_reg(16'h004C, 32'h0008_0004);

@@ -12,7 +12,7 @@
 //   - Fail safe: ERR_LIMIT consecutive failed polls (NACK, or the bus found stuck low before the start), or no
 //     valid reading for STALE_CYC clock cycles (polling disabled, or the bus hung), engage the hold and set
 //     sensor_fault. The release dwell then starts again from zero.
-//   - Readings outside -55 C to +130 C (the TMP1075's range) count as failed polls.
+//   - Readings outside -55 C to +127.9375 C (the 12-bit TMP1075's range) count as failed polls.
 //   - Bench override: ovr_set_p sets override, which keeps hold_eff low whatever the sensor says. Only a reset
 //     clears it. The CSR write that raises ovr_set_p carries a key (top.v), so a stray write cannot set it.
 //
@@ -27,7 +27,7 @@ module hk_cold_hold #(
     parameter signed [11:0] ENGAGE_RAW    = -12'sd368,   // -23.0 C
     parameter signed [11:0] RELEASE_RAW   = -12'sd320,   // -20.0 C
     parameter signed [11:0] MIN_RAW       = -12'sd880,   // -55.0 C
-    parameter signed [11:0] MAX_RAW       = 12'sd2080,   // +130.0 C
+    parameter signed [11:0] MAX_RAW       = 12'sd2047,   // +127.9375 C (max 12-bit signed)
     parameter integer       RELEASE_READS = 100,         // 10 s of 100 ms polls
     parameter integer       ERR_LIMIT     = 3,           // consecutive failed polls
     parameter integer       STALE_CYC     = 125_000_000  // 1 s at the 125 MHz link clock
