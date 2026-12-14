@@ -49,6 +49,7 @@ module dbg_uart #(
     input  wire        st_dl_link_up,
     input  wire        st_eth_link_up,
     input  wire        st_eth_copper_up,
+    input  wire [2:0]  st_eth_sqi,
     input  wire        st_adcr_trained,
     input  wire        st_adcs_aligned,
     input  wire [15:0] st_adcr_clip_cnt,
@@ -261,6 +262,7 @@ module dbg_uart #(
     reg [2:0]  snap_dl_state;
     reg        snap_dl_l0, snap_dl_up;
     reg        snap_eth_up, snap_eth_cu;
+    reg [2:0]  snap_eth_sqi;
     reg        snap_adcr_tr, snap_adcs_al;
     reg [15:0] snap_adcr_clip, snap_adcs_clip;
     reg [11:0] snap_xadc_raw;
@@ -379,7 +381,7 @@ module dbg_uart #(
             end
 
             MSG_STAT: begin
-                msg_len = 7'd95;
+                msg_len = 7'd101;
                 case (msg_idx)
                     7'd0:  msg_char = "S"; 7'd1:  msg_char = "T"; 7'd2:  msg_char = "A"; 7'd3:  msg_char = "T";
                     7'd4:  msg_char = " "; 7'd5:  msg_char = "x"; 7'd6:  msg_char = "o"; 7'd7:  msg_char = "=";
@@ -424,8 +426,10 @@ module dbg_uart #(
                     7'd85: msg_char = hex_char(snap_err_flags[3:0]);
                     7'd86: msg_char = " "; 7'd87: msg_char = "r"; 7'd88: msg_char = "d"; 7'd89: msg_char = "i"; 7'd90: msg_char = "s"; 7'd91: msg_char = "=";
                     7'd92: msg_char = snap_radar_dis ? "1" : "0";
-                    7'd93: msg_char = 8'h0D;
-                    7'd94: msg_char = 8'h0A;
+                    7'd93: msg_char = " "; 7'd94: msg_char = "s"; 7'd95: msg_char = "q"; 7'd96: msg_char = "i"; 7'd97: msg_char = "=";
+                    7'd98: msg_char = hex_char({1'b0, snap_eth_sqi});
+                    7'd99: msg_char = 8'h0D;
+                    7'd100: msg_char = 8'h0A;
                     default: msg_char = 8'h0A;
                 endcase
             end
@@ -538,6 +542,7 @@ module dbg_uart #(
             snap_dl_up     <= 1'b0;
             snap_eth_up    <= 1'b0;
             snap_eth_cu    <= 1'b0;
+            snap_eth_sqi   <= 3'd0;
             snap_adcr_tr   <= 1'b0;
             snap_adcs_al   <= 1'b0;
             snap_adcr_clip <= 16'd0;
@@ -880,6 +885,7 @@ module dbg_uart #(
                         snap_dl_up     <= st_dl_link_up;
                         snap_eth_up    <= st_eth_link_up;
                         snap_eth_cu    <= st_eth_copper_up;
+                        snap_eth_sqi   <= st_eth_sqi;
                         snap_adcr_tr   <= st_adcr_trained;
                         snap_adcs_al   <= st_adcs_aligned;
                         snap_adcr_clip <= st_adcr_clip_cnt;
@@ -903,6 +909,7 @@ module dbg_uart #(
                     snap_dl_up     <= st_dl_link_up;
                     snap_eth_up    <= st_eth_link_up;
                     snap_eth_cu    <= st_eth_copper_up;
+                    snap_eth_sqi   <= st_eth_sqi;
                     snap_adcr_tr   <= st_adcr_trained;
                     snap_adcs_al   <= st_adcs_aligned;
                     snap_adcr_clip <= st_adcr_clip_cnt;

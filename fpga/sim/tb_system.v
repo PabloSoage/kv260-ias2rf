@@ -4,7 +4,7 @@
 //   Connected through Rev06 PCB/package/SOM LVDS channel models with exact
 //   lvds_skew.py delays, SIGNAL_INTEGRITY.md jitter budgets, +/-100 ppm clock
 //   skews, behavioral AD9484/AD9253/AD9708/AD9767/8xADAR1000/TMP1075/CAT24C02/
-//   Si549/PPS peripherals, and behavioral RTL8211FSI + PS GEM3 SGMII/UDP peer.
+//   Si549/PPS peripherals, and behavioral DP83TG720S-Q1 + PS GEM3 SGMII/UDP peer.
 //
 // Simulation speed scaling:
 //   - Hardware-default TAP_DWELL_CYCLES = 1800 on both train FSMs (no dwell defparam)
@@ -1286,7 +1286,13 @@ module tb_system;
         peer_half_ui_fs = 32'd400040;
         u_phy_peer.send_udp_frame(16'hA55A, 16'h0000, 32'h0000_0005, 32'd3, 1'b0); // MIRROR_1P1
         u_phy_peer.send_udp_frame(16'hA55A, 16'h0004, {10'd0, 1'b1, 5'd16, 16'h1234}, 32'd4, 1'b0);
-        #65_000_000; // Wait for MDIO write completion
+        tmo_cnt = 0;
+        while ((mdio_custom_wrs == 32'd0 || u_phy_peer.phy_regs[16] !== 16'h1234) && (tmo_cnt < 300)) begin
+            #1_000_000; // 1 us polling interval -> up to 300 us timeout
+            if (tmo_cnt == 100)
+                u_phy_peer.send_udp_frame(16'hA55B, 16'h0000, 32'd0, 32'd40, 1'b0); // keepalive inside 200 us window
+            tmo_cnt = tmo_cnt + 1;
+        end
         if (mdio_custom_wrs == 32'd0 || u_phy_peer.phy_regs[16] !== 16'h1234)
             fail_msg("S5: UDP MDIO write to PHY reg 16 failed");
 

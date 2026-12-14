@@ -236,6 +236,7 @@ module tb_dbg_uart;
         .st_dl_link_up    (1'b1),
         .st_eth_link_up   (1'b1),
         .st_eth_copper_up (1'b1),
+        .st_eth_sqi       (3'd7),
         .st_adcr_trained  (1'b0),
         .st_adcs_aligned  (1'b1),
         .st_adcr_clip_cnt (16'd0),

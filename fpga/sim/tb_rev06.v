@@ -2,9 +2,9 @@
 // Concurrent Rev06 Dual-Path Testbench:
 //   - Full artix_top (ENABLE_ETH=1, BYPASS_AN=0, 2-lane IAS1 + 1.25 Gb/s SGMII ETH)
 //   - Behavioral Kria IAS1 RX/TX (IDELAYE3 + ISERDESE3 + link_rx_train_fsm + link_pcs_rx)
-//   - Behavioral RTL8211FSI PHY + KV260 PS GEM3 UDP Peer with dynamic +/-100 ppm clock skew:
+//   - Behavioral DP83TG720S-Q1 PHY + KV260 PS GEM3 UDP Peer with dynamic +/-100 ppm clock skew:
 //       * Clause 37 /C1/,/C2/ Auto-Negotiation handshake
-//       * Clause 22 MDIO slave (PHYAD=1, BMSR link up + UDP-initiated R/W)
+//       * Clause 22 MDIO slave (PHYAD=0, direct + MMD1/MMD1F via REGCR/ADDAR + UDP-initiated R/W)
 //       * SGMII TX/RX 8b/10b + IEEE 802.3 CRC-32 FCS check & injection
 //       * Behavioral Kria (stream_id, seq_num) merge & deduplication scoreboard
 //   - Phases tested:
@@ -447,17 +447,28 @@ module tb_rev06;
     assign dl_rx_d0_n  = dl_rx_d0_n_r;
 
     // -------------------------------------------------------------------------
-    // Behavioral RTL8211FSI Clause 22 MDIO Slave (PHYAD=5'd1)
+    // Behavioral DP83TG720S-Q1 Clause 22 MDIO Slave (PHYAD=5'd0)
     // -------------------------------------------------------------------------
     reg [15:0] phy_regs [0:31];
+    reg [15:0] mmd1_1834, mmd1f_0428, mmd1f_0608, mmd1f_0871;
+    reg [4:0]  mmd_devad;
+    reg [15:0] mmd_addr;
+    integer    mdio_soft_restarts = 0;
     integer mdio_idx;
     initial begin
         for (mdio_idx = 0; mdio_idx < 32; mdio_idx = mdio_idx + 1)
             phy_regs[mdio_idx] = 16'h0000;
-        phy_regs[0] = 16'h1140; // BMCR: AN enable, 1G FD
-        phy_regs[1] = 16'h796D; // BMSR: Link Up, AN Complete, 1000BASE-T
-        phy_regs[2] = 16'h001C; // PHYID1 Realtek
-        phy_regs[3] = 16'hC916; // PHYID2 RTL8211F
+        phy_regs[0]  = 16'h1140; // BMCR: AN enable, 1G FD
+        phy_regs[1]  = 16'h0145; // BMSR: Link Up, ext_stat, ext_cap
+        phy_regs[2]  = 16'h2000; // PHYID1 DP83TG720S-Q1
+        phy_regs[3]  = 16'hA284; // PHYID2 DP83TG720S-Q1
+        phy_regs[16] = 16'h2005; // MII_REG_10: descr_lock[13], full_duplex[2], link_up[0]
+        mmd1_1834    = 16'h8001; // PMA_PMD_CONTROL: strapped slave (bit 14 = 0)
+        mmd1f_0428   = 16'h6002; // A2D_REG_40: 720 mV reset swing
+        mmd1f_0608   = 16'h007B; // SGMII_CTRL_1 reset
+        mmd1f_0871   = 16'h00AE; // SQI_REG_1: sqi_cur=7, sqi_worst=5
+        mmd_devad    = 5'd0;
+        mmd_addr     = 16'd0;
     end
 
     reg        mdio_drv_en  = 1'b0;
@@ -496,25 +507,50 @@ module tb_rev06;
                 else if (mdio_bit >= 6'd9 && mdio_bit <= 6'd13)
                     mdio_ra <= {mdio_ra[3:0], eth_mdio};
                 else if (mdio_bit == 6'd14) begin
-                    if (mdio_op == 2'b10 && mdio_pa == 5'd1) begin
-                        mdio_rd_buf <= phy_regs[mdio_ra];
-                    end
-                end else if (mdio_bit == 6'd15) begin
-                    if (mdio_op == 2'b10 && mdio_pa == 5'd1) begin
+                    if (mdio_op == 2'b10 && mdio_pa == 5'd0) begin
+                        if (mdio_ra == 5'h0E && phy_regs[13][15:14] != 2'b00) begin
+                            if (mmd_devad == 5'h01 && mmd_addr == 16'h0834)      mdio_rd_buf <= mmd1_1834;
+                            else if (mmd_devad == 5'h1F && mmd_addr == 16'h0428) mdio_rd_buf <= mmd1f_0428;
+                            else if (mmd_devad == 5'h1F && mmd_addr == 16'h0608) mdio_rd_buf <= mmd1f_0608;
+                            else if (mmd_devad == 5'h1F && mmd_addr == 16'h0871) mdio_rd_buf <= mmd1f_0871;
+                            else mdio_rd_buf <= 16'h0000;
+                        end else begin
+                            mdio_rd_buf <= phy_regs[mdio_ra];
+                        end
                         mdio_drv_en  <= 1'b1;
                         mdio_drv_val <= 1'b0; // TA drive 0 then data on subsequent clocks
                     end
+                end else if (mdio_bit >= 6'd15 && mdio_bit <= 6'd30 && mdio_op == 2'b10 && mdio_pa == 5'd0) begin
+                    mdio_drv_en  <= 1'b1;
+                    mdio_drv_val <= mdio_rd_buf[30 - mdio_bit];
+                end else if (mdio_bit == 6'd31 && mdio_op == 2'b10 && mdio_pa == 5'd0) begin
+                    mdio_drv_en <= 1'b0;
+                    if (mdio_ra == 5'h01)
+                        mdio_poll_reads <= mdio_poll_reads + 1;
                 end else if (mdio_bit >= 6'd16 && mdio_bit <= 6'd31) begin
-                    if (mdio_op == 2'b10 && mdio_pa == 5'd1) begin
-                        mdio_drv_en  <= 1'b1;
-                        mdio_drv_val <= mdio_rd_buf[31 - mdio_bit];
-                        if (mdio_bit == 6'd31)
-                            mdio_poll_reads <= mdio_poll_reads + 1;
-                    end else if (mdio_op == 2'b01 && mdio_pa == 5'd1) begin
+                    if (mdio_op == 2'b01 && mdio_pa == 5'd0) begin
                         mdio_wr_buf <= {mdio_wr_buf[14:0], eth_mdio};
                         if (mdio_bit == 6'd31) begin
-                            phy_regs[mdio_ra] <= {mdio_wr_buf[14:0], eth_mdio};
-                            mdio_custom_wrs   <= mdio_custom_wrs + 1;
+                            if (mdio_ra == 5'h0D) begin
+                                phy_regs[13] <= {mdio_wr_buf[14:0], eth_mdio};
+                                mmd_devad    <= {mdio_wr_buf[3:0], eth_mdio};
+                            end else if (mdio_ra == 5'h0E) begin
+                                phy_regs[14] <= {mdio_wr_buf[14:0], eth_mdio};
+                                if (phy_regs[13][15:14] == 2'b00) begin
+                                    mmd_addr <= {mdio_wr_buf[14:0], eth_mdio};
+                                end else begin
+                                    if (mmd_devad == 5'h01 && mmd_addr == 16'h0834)      mmd1_1834  <= {mdio_wr_buf[14:0], eth_mdio};
+                                    else if (mmd_devad == 5'h1F && mmd_addr == 16'h0428) mmd1f_0428 <= {mdio_wr_buf[14:0], eth_mdio};
+                                    else if (mmd_devad == 5'h1F && mmd_addr == 16'h0608) mmd1f_0608 <= {mdio_wr_buf[14:0], eth_mdio};
+                                    else if (mmd_devad == 5'h1F && mmd_addr == 16'h0871) mmd1f_0871 <= {mdio_wr_buf[14:0], eth_mdio};
+                                end
+                            end else begin
+                                phy_regs[mdio_ra] <= {mdio_wr_buf[14:0], eth_mdio};
+                                if (mdio_ra == 5'h1F && {mdio_wr_buf[14:0], eth_mdio} == 16'h4000)
+                                    mdio_soft_restarts <= mdio_soft_restarts + 1;
+                                else
+                                    mdio_custom_wrs <= mdio_custom_wrs + 1;
+                            end
                         end
                     end
                 end else if (mdio_bit >= 6'd32) begin
@@ -968,23 +1004,18 @@ module tb_rev06;
         peer_an_mode = 2'd2; // Enter /I/ DATA mode
 
         wait_cyc = 0;
-        while (((u_artix.eth_link_up_stat !== 1'b1) || (mdio_poll_reads < 1)) && wait_cyc < 50000) begin
+        while (((u_artix.eth_link_up_stat !== 1'b1) || (mdio_poll_reads < 1) ||
+                (u_artix.eth_phy_init_done !== 1'b1) || (u_artix.eth_t1_descr_lock !== 1'b1) ||
+                (u_artix.eth_sqi_cur !== 3'd7)) && wait_cyc < 350000) begin
             @(posedge fpga_clk_100m);
             wait_cyc = wait_cyc + 1;
         end
-        if (!u_artix.eth_link_up_stat || mdio_poll_reads < 1) begin
-            $display("FAIL: tb_rev06 SGMII link_up=%b comma=%b an=%b an_st=%0d an_m=%0d lp=%04x cerr=%0d derr=%0d mdio_reads=%0d rst125=%b idc=%b",
-                     u_artix.eth_link_up_stat,
-                     u_artix.gen_rev06_eth.u_eth_phy.rx_comma_aligned,
-                     u_artix.gen_rev06_eth.u_eth_phy.an_complete,
-                     u_artix.gen_rev06_eth.u_eth_phy.an_state,
-                     u_artix.gen_rev06_eth.u_eth_phy.an_match_cnt,
-                     u_artix.gen_rev06_eth.u_eth_phy.an_lp_ability,
-                     u_artix.gen_rev06_eth.u_eth_phy.code_err_cnt,
-                     u_artix.gen_rev06_eth.u_eth_phy.disp_err_cnt,
-                     mdio_poll_reads,
-                     u_artix.gen_rev06_eth.eth_rst_125,
-                     u_artix.gen_rev06_eth.b34_idc_rdy);
+        if (!u_artix.eth_link_up_stat || mdio_poll_reads < 1 || !u_artix.eth_phy_init_done ||
+            mdio_soft_restarts < 1 || mmd1f_0608 !== 16'h027B || mmd1f_0428 !== 16'h6002 ||
+            !u_artix.eth_t1_descr_lock || u_artix.eth_sqi_cur !== 3'd7) begin
+            $display("FAIL: tb_rev06 SGMII/DP83TG720S link_up=%b init=%b rst_cnt=%0d sgmii_ctrl1=%04x a2d_40=%04x dlock=%b sqi=%0d mdio_reads=%0d",
+                     u_artix.eth_link_up_stat, u_artix.eth_phy_init_done, mdio_soft_restarts,
+                     mmd1f_0608, mmd1f_0428, u_artix.eth_t1_descr_lock, u_artix.eth_sqi_cur, mdio_poll_reads);
             $finish;
         end
 
@@ -1140,7 +1171,7 @@ module tb_rev06;
             $finish;
         end
         wait_cyc = 0;
-        while ((mdio_custom_wrs <= snap_mdio_wr || phy_regs[4] != 16'h01E1) && wait_cyc < 40000) begin
+        while ((mdio_custom_wrs <= snap_mdio_wr || phy_regs[4] != 16'h01E1) && wait_cyc < 160000) begin
             @(posedge fpga_clk_100m);
             wait_cyc = wait_cyc + 1;
         end

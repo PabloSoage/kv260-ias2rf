@@ -127,8 +127,8 @@ module artix_top #(
     // Rev06 Dedicated Ethernet SGMII PHY (U1201 RTL8211FSI-CG, Final Pins)
     //   Bank 34 (2.5V): ETH_SGTX (R2/R1), ETH_SGRX (R3/T2, DIFF_TERM=TRUE + DC bias),
     //                   ETH_MDC (P1 LVCMOS25), INTB unrouted (polled via MDIO)
-    //   Bank 14 (3.3V): ETH_MDIO (M15 LVCMOS33 open-drain only, 1.5k to 2.5V DVDDRG; EMCCLK disabled),
-    //                   ETH_RST_N (K13 LVCMOS33)
+    //   Bank 14 (3.3V): ETH_MDIO (M15 LVCMOS33 open-drain only, 2.2k R1213 to 3.3V VDDIO; EMCCLK disabled),
+    //                   ETH_RST_N (K13 LVCMOS33 push-pull)
     output wire       eth_sgtx_p,
     output wire       eth_sgtx_n,
     input  wire       eth_sgrx_p,
@@ -1039,9 +1039,16 @@ module artix_top #(
     end
 
     wire [7:0] pcs_tx_byte_l0, pcs_tx_byte_l1;
-    wire       eth_link_up_stat;
-    wire       eth_remote_alive_stat;
-    wire       eth_copper_up_stat;
+    wire        eth_link_up_stat;
+    wire        eth_remote_alive_stat;
+    wire        eth_copper_up_stat;
+    wire        eth_phy_rst_done;
+    wire        eth_phy_init_done;
+    wire        eth_t1_descr_lock;
+    wire        eth_t1_is_master;
+    wire [2:0]  eth_sqi_cur;
+    wire [2:0]  eth_sqi_worst;
+    wire [15:0] eth_bmsr_val;
     wire [15:0] local_status_word = {
         eth_remote_alive_stat,
         eth_link_up_stat,
@@ -1247,28 +1254,37 @@ module artix_top #(
             wire       mdio_req_ready;
 
             eth_mdio #(
-                .PHY_ADDR (5'd1),
+                .PHY_ADDR (5'd0),
                 .MDC_DIV  (64),
                 .RST_CYC  (ETH_MDIO_RST_CYC),
                 .POLL_DIV (ETH_MDIO_POLL_DIV)
             ) u_eth_mdio (
-                .clk            (link_clk),
-                .rst            (link_rst),
-                .req_valid      (mdio_req_vld),
-                .req_write      (mdio_req_wr),
-                .req_reg        (mdio_req_reg),
-                .req_wdata      (mdio_req_wdata),
-                .req_ready      (mdio_req_ready),
-                .resp_valid     (),
-                .resp_rdata     (),
-                .phy_rst_done   (),
-                .copper_link_up (eth_copper_up_stat),
-                .bmsr_val       (),
-                .int_pending    (),
-                .eth_mdc        (eth_mdc),
-                .eth_mdio       (eth_mdio),
-                .eth_rst_n      (eth_rst_n),
-                .eth_int_n      (1'b1)
+                .clk             (link_clk),
+                .rst             (link_rst),
+                .req_valid       (mdio_req_vld),
+                .req_write       (mdio_req_wr),
+                .req_reg         (mdio_req_reg),
+                .req_wdata       (mdio_req_wdata),
+                .req_ready       (mdio_req_ready),
+                .resp_valid      (),
+                .resp_rdata      (),
+                .ms_override_en  (reg_eth_phy_ctrl[0]),
+                .ms_force_master (reg_eth_phy_ctrl[1]),
+                .sgmii_swing     (reg_eth_phy_ctrl[3:2]),
+                .reinit_p        (reg_eth_phy_reinit_p),
+                .phy_rst_done    (eth_phy_rst_done),
+                .phy_init_done   (eth_phy_init_done),
+                .copper_link_up  (eth_copper_up_stat),
+                .t1_descr_lock   (eth_t1_descr_lock),
+                .t1_is_master    (eth_t1_is_master),
+                .sqi_cur         (eth_sqi_cur),
+                .sqi_worst       (eth_sqi_worst),
+                .bmsr_val        (eth_bmsr_val),
+                .int_pending     (),
+                .eth_mdc         (eth_mdc),
+                .eth_mdio        (eth_mdio),
+                .eth_rst_n       (eth_rst_n),
+                .eth_int_n       (1'b1)
             );
 
             // Runtime Redundancy Policy & Fault Injection Registers (written via UDP Control)
@@ -1419,6 +1435,13 @@ module artix_top #(
             assign eth_link_up_stat      = 1'b0;
             assign eth_remote_alive_stat = 1'b0;
             assign eth_copper_up_stat    = 1'b0;
+            assign eth_phy_rst_done      = 1'b0;
+            assign eth_phy_init_done     = 1'b0;
+            assign eth_t1_descr_lock     = 1'b0;
+            assign eth_t1_is_master      = 1'b0;
+            assign eth_sqi_cur           = 3'd0;
+            assign eth_sqi_worst         = 3'd0;
+            assign eth_bmsr_val          = 16'd0;
             assign ias_mux_valid         = s0_arb_valid;
             assign s0_arb_ready          = ias_mux_ready;
             assign ias_mux_sop           = s0_arb_sop;
@@ -1669,6 +1692,8 @@ module artix_top #(
     wire [15:0] fe_rffc;
     wire [7:0]  fe_led_want;
     reg  [31:0] reg_fe_agc_ctrl;          // 0x120 FE_AGC_CTRL (fe_agc.v)
+    reg  [31:0] reg_eth_phy_ctrl;         // 0x128 ETH_PHY_CTRL (DP83TG720S-Q1)
+    reg         reg_eth_phy_reinit_p;
     reg  [15:0] fe_exp_sw;                // last EXP_OUT word software wrote
     reg  [5:0]  fe_att_sw;                // last ATT code software wrote
     wire        fe_agc_p, fe_agc_pending;
@@ -2544,6 +2569,11 @@ module artix_top #(
                     6'h07: reg_rd_word = {fe_led_sent, reg_fe_led_ctrl[23:0]};          // 0x11C FE_LED_CTRL
                     6'h08: reg_rd_word = reg_fe_agc_ctrl;                               // 0x120 FE_AGC_CTRL
                     6'h09: reg_rd_word = fe_agc_stat;                                   // 0x124 FE_AGC_STAT
+                    6'h0A: reg_rd_word = {28'd0, reg_eth_phy_ctrl[3:0]};                // 0x128 ETH_PHY_CTRL
+                    6'h0B: reg_rd_word = {eth_bmsr_val, 5'd0, eth_sqi_worst, eth_sqi_cur,
+                                          eth_t1_is_master, eth_t1_descr_lock,
+                                          eth_copper_up_stat, eth_phy_init_done,
+                                          eth_phy_rst_done};                            // 0x12C ETH_PHY_STAT
                     default: reg_rd_word = 32'd0;
                 endcase
             end else if (addr[15:8] != 8'h00) begin
@@ -2773,6 +2803,8 @@ module artix_top #(
             reg_d2_clr_p           <= 1'b0;
             reg_fe_led_ctrl        <= 32'h0000_0001;     // LED auto-map on
             reg_fe_agc_ctrl        <= 32'd0;             // AGC off
+            reg_eth_phy_ctrl       <= 32'h0000_000C;     // SGMII swing 2'b11 (720 mV reset), M/S from strap
+            reg_eth_phy_reinit_p   <= 1'b0;
             fe_exp_sw              <= 16'h2080;          // INIT's values: RESETX high, bias tee off
             fe_att_sw              <= 6'h3F;             // the PE4312's power-up 31.5 dB
             reg_xo_raw_p           <= 1'b0;
@@ -2805,6 +2837,7 @@ module artix_top #(
             reg_fe_cmd_p         <= 1'b0;
             reg_d2_retrain_p     <= 1'b0;
             reg_d2_clr_p         <= 1'b0;
+            reg_eth_phy_reinit_p <= 1'b0;
             reg_pps_clear_p      <= 1'b0;
             reg_clip_ovf_clr_p   <= 1'b0;
             reg_uart_force_stat_p<= 1'b0;
@@ -2897,6 +2930,10 @@ module artix_top #(
                     end
                     6'h07: reg_fe_led_ctrl <= reg_wr_wdata; // 0x11C FE_LED_CTRL
                     6'h08: reg_fe_agc_ctrl <= reg_wr_wdata; // 0x120 FE_AGC_CTRL
+                    6'h0A: begin // 0x128 ETH_PHY_CTRL
+                        reg_eth_phy_ctrl     <= {28'd0, reg_wr_wdata[3:0]};
+                        reg_eth_phy_reinit_p <= reg_wr_wdata[4];
+                    end
                     default: ;
                 endcase
             end
@@ -3086,6 +3123,7 @@ module artix_top #(
         .st_dl_link_up    (dl_up_sync[1]),
         .st_eth_link_up   (eth_link_up_stat),
         .st_eth_copper_up (eth_copper_up_stat),
+        .st_eth_sqi       (eth_sqi_cur),
         .st_adcr_trained  (adc_tr_sync[1]),
         .st_adcs_aligned  (adcs_al_s[1]),
         .st_adcr_clip_cnt (adcr_clip_cnt),
