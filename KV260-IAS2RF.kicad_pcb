@@ -124529,6 +124529,159 @@
 			)
 		)
 	)
+	(footprint "Resistor_SMD:R_0402_1005Metric"
+		(layer "B.Cu")
+		(uuid "f2dd6f40-2100-4edb-a4e4-3fea5967803f")
+		(at 162.5 147 90)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
+		(property "Reference" "R1137"
+			(at 0 -1.17 90)
+			(layer "B.Fab")
+			(uuid "949ba5b0-011c-48da-8fe0-f0bbd3e4390b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "100"
+			(at 0 1.17 90)
+			(layer "B.Fab")
+			(uuid "1e14d02d-69e6-4cdf-8c76-a2b019023f7e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0fd73406-0d51-4105-acb7-7776ff98a52a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b8f0529-fe16-4d60-a0e9-a21bf95a1b8f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "cb69c4fe-508e-43e9-ba4b-655b72f44221")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/bc106418-3615-506a-a32b-ff6e1a94f8d2/12cef0ca-aa31-4453-be45-c03180da932b")
+		(sheetname "/CONTROL/")
+		(sheetfile "sheets/CONTROL.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "01791893-5ad8-44ac-9269-cf871142b0b0")
+		)
+		(fp_line
+			(start -0.153641 0.38)
+			(end 0.153641 0.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "2ffdc57c-a6c0-4b19-a739-2ee86bb39da4")
+		)
+		(fp_rect
+			(start -0.93 -0.47)
+			(end 0.93 0.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "001514ac-7696-4400-9b2b-da6095f9b584")
+		)
+		(fp_rect
+			(start -0.525 -0.27)
+			(end 0.525 0.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "0c64d6de-654f-45e5-bf26-0eb230b04d72")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(uuid "5f719749-71e3-47b0-afde-8bafe6185a67")
+			(effects
+				(font
+					(size 0.26 0.26)
+					(thickness 0.04)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.51 0 90)
+			(size 0.54 0.64)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "/CONTROL/FPGA_CLK_P")
+			(uuid "72c22da8-f5ee-4f6d-93a6-720090ac712b")
+		)
+		(pad "2" smd roundrect
+			(at 0.51 0 90)
+			(size 0.54 0.64)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "/CONTROL/FPGA_CLK_N")
+			(uuid "e7122088-1fdb-43c8-a358-17500a474e82")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "7d3cee78-f870-41c3-9572-69367a61fc5f")
@@ -141532,6 +141685,30 @@
 		)
 	)
 	(segment
+		(start 160.9 146.4)
+		(end 161.19 146.11)
+		(width 0.1)
+		(layer "In2.Cu")
+		(net "/CONTROL/MODE_M0")
+		(uuid "0de67a56-b78a-401a-b4dc-2ee7f769c852")
+	)
+	(segment
+		(start 161.19 146.11)
+		(end 162.6 146.11)
+		(width 0.1)
+		(layer "In2.Cu")
+		(net "/CONTROL/MODE_M0")
+		(uuid "1c4bcb54-47ab-453f-a5e6-7fd5eadca1cb")
+	)
+	(segment
+		(start 162.6 146.11)
+		(end 163 145.7)
+		(width 0.1)
+		(layer "In2.Cu")
+		(net "/CONTROL/MODE_M0")
+		(uuid "49da0b0e-b919-4197-a597-7e79541de991")
+	)
+	(segment
 		(start 167 140.56)
 		(end 167.925 140.56)
 		(width 0.183)
@@ -141570,6 +141747,22 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "87213c44-d3fc-4e03-9f66-cea781847e63")
+	)
+	(via
+		(at 162.5 147.5)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "/CONTROL/FPGA_CLK_P")
+		(uuid "db0cd7c4-eab2-4120-ba90-d152fa0f0330")
+	)
+	(via
+		(at 162.5 146.5)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "/CONTROL/FPGA_CLK_N")
+		(uuid "f78bae85-1e02-49e4-82d7-1b614405ae5c")
 	)
 	(via
 		(at 138.04 121.6)
@@ -231879,14 +232072,6 @@
 		(uuid "db69ba23-d2b1-406b-9084-ed8d59234cb6")
 	)
 	(segment
-		(start 162.3 146.4)
-		(end 163 145.7)
-		(width 0.1)
-		(layer "In2.Cu")
-		(net "/CONTROL/MODE_M0")
-		(uuid "097b1893-67bd-4b7f-bb78-a72c9e7df60e")
-	)
-	(segment
 		(start 163.3 145)
 		(end 165.95 145)
 		(width 0.1)
@@ -231949,14 +232134,6 @@
 		(layer "In2.Cu")
 		(net "/CONTROL/MODE_M0")
 		(uuid "eea74f59-e6e8-419f-b199-a36ba53113e0")
-	)
-	(segment
-		(start 160.9 146.4)
-		(end 162.3 146.4)
-		(width 0.1)
-		(layer "In2.Cu")
-		(net "/CONTROL/MODE_M0")
-		(uuid "fd635ded-0f20-4f8a-a172-91845df3ca02")
 	)
 	(segment
 		(start 161.3 149.1)
@@ -238795,7 +238972,7 @@
 		(uuid "37368524-6778-443a-a69c-55e836b728c6")
 	)
 	(segment
-		(start 162.975 146.266667)
+		(start 162.975 146.1)
 		(end 162.975 144.222222)
 		(width 0.13)
 		(layer "B.Cu")
@@ -238844,8 +239021,8 @@
 	)
 	(segment
 		(start 162.975 146.777778)
-		(end 162.975 146.266667)
-		(width 0.183)
+		(end 162.975 146.1)
+		(width 0.1)
 		(layer "B.Cu")
 		(net "/ADCR_D4_P")
 		(uuid "b63b9673-e073-4aa8-82fd-b3f71830c234")

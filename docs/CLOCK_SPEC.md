@@ -72,7 +72,7 @@ datasheet page 12.
 |---|---|---|
 | ADCLK948 output pull-downs (R404–R411) | 200 Ω | Datasheet Figure 17, AC-coupled LVPECL |
 | Output series capacitors (C414–C421) | 100 pF | Figure 17: "0.1 nF" |
-| **Receiver** termination | 100 Ω across each pair | Figure 17; drawn on the **consuming** sheet, next to the receiver |
+| **Receiver** termination | 100 Ω across each pair | Figure 17; drawn on the **consuming** sheet, next to the receiver. For the FPGA's clock that is R1137 at balls N11/N12, plus R1136 at the FPGA's edge (CONTROL_SPEC §3): the attenuator alone left the end at the balls open, and the board transient showed extra crossings there |
 | Unused outputs Q4–Q7 | left open | Output stage is an open emitter (Figure 13): no pull-down, no current |
 | CLK1 input (Si549) | series 100 nF, VT1 tied to VREF1, 100 nF to ground | Figure 21, AC-coupled differential input |
 | CLK0 input (SMA) | series 100 nF; CLK0-bar, VT0 and VREF0 tied, 100 nF to ground | Figure 22, AC-coupled single-ended input |

@@ -30948,6 +30948,117 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 134.62 198.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "12cef0ca-aa31-4453-be45-c03180da932b")
+		(property "Reference" "R1137"
+			(at 137.16 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100"
+			(at 137.16 199.39000000000001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 134.62 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6952a64-4262-4503-9582-41fc95c3a106")
+		)
+		(pin "2"
+			(uuid "3733cf53-7689-4e3e-934d-e1531fff3060")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1137")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "FPGA_CLK_P"
+		(at 134.62 191.77 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bdc997cb-9256-48d3-948d-1fa12e205022")
+	)
+	(label "FPGA_CLK_N"
+		(at 134.62 204.47 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5c47900e-d51e-403e-bbf7-600e9799b66d")
+	)
+	(wire
+		(pts
+			(xy 134.62 194.31) (xy 134.62 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c35274c4-fa38-48ee-b1f7-e705ab12ec2f")
+	)
+	(wire
+		(pts
+			(xy 134.62 201.93) (xy 134.62 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef06f2f9-2463-4e89-8ad2-fa1b07557693")
+	)
+	(symbol
 		(lib_id "power:+1V8")
 		(at 510.54 447.04 0)
 		(unit 1)

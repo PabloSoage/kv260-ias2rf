@@ -352,6 +352,10 @@ skew time at every edge; that much of each bit is lost and cannot be tuned out a
 (R1101–R1116, CONTROL_SPEC §3, no DIFF_TERM in a 3.3 V bank), and one across each ADC clock at the
 ADC (R514, R642). What matters is the copper between the termination and the receiver's pin: it
 is an unterminated stub, as is a branch from the leg to a resistor the leg does not pass through.
+`FPGA_CLK` (14 Dec) got its own at the balls: R1137 on B.Cu under U1101, its pads on two new
+vias in the pads of N11/N12, the same pattern as R106. For room, `MODE_M0` on In2 moved 0.3 mm to
+y 146.11 past the N12 via, and the 0.4 mm of `ADCR_D4_P` beside R1137's pad on B.Cu was necked from
+0.183 to 0.1 mm (ADCR_D4 skew unchanged at +4 ps; `CLK_FPGA` legs 465 / 466 ps as before).
 At 1 Gb/s with edges of about 300 ps, up to about 8 mm (50 ps) is harmless; longer rounds the
 edges. `lvds_skew.py --stubs PS` lists every branch longer than PS and where it goes.
 

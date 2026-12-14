@@ -1365,6 +1365,74 @@ both data sheets at DVDD 3.3 V: inputs −0.3 V to 3.6 V, VIH 2.1 V, VIL 0.9 V, 
 - The tightest case left is `DACS` at the fast corner, 30 mV inside the −0.3 V limit: worth a scope look on the
   first board.
 
+### 9.14 Rev09: mixer ports, receive cascade, link lanes, clock tree and CAN (14 December 2026)
+
+Full-wave extractions of the routed board, with the vendor S-parameter and IBIS models of the parts on them
+`[V]`; where a vendor gives no model, the data sheet figures, marked `[E]`.
+
+**Mixer ports (`U1312`, RFFC5072).** `TC1-1-13M+` and `TC4-1W+` measured files on the copper; the mixer's
+input as 0.5 nH a pin into 85 Ω ∥ 0.5 pF and its output into a 200 Ω differential load, from its data sheet `[E]`.
+
+| Port | 300 MHz | 1 GHz | 2 GHz | 2.5 GHz | 3 GHz | Worst in band |
+|---|---|---|---|---|---|---|
+| RF input S11, `C1321` on B.Cu (Rev08 placement) | −11.2 dB | −23.1 dB | −6.9 dB | −5.6 dB | −2.8 dB | −2.8 dB at 3 GHz |
+| **RF input S11, `C1321` on F.Cu beside `T1301` (Rev09)** | **−10.8 dB** | **−16.6 dB** | **−10.3 dB** | **−9.4 dB** | **−13.6 dB** | **−9.1 dB at 2.32 GHz** |
+
+The Rev08 placement put a through via in series with the transformer's primary return (`T1301` pin 4 to
+`C1321` on B.Cu); near 3 GHz that via resonated with the primary. `C1321` is now on F.Cu between `T1301` pins 6
+and 4 with its own GND via (the shield fence leaves no room at pin 4 itself). What is left near 2.3 GHz is the
+transformer: pin 4 shorted straight to GND gives −8.9 dB. The IF output (`T1302` side) is −11.6 dB or better
+against 200 Ω from 100 to 170 MHz.
+
+**Receive cascade (`J961` to `/IF_RX_B`).** Built from the board netlist: each net's copper from the
+extraction that holds all its pins, vendor files for the SPF5043Z (3 V, de-embedded), SKY13418, M3SWA2-34DR+,
+LFCN/HFCN-1000+ and both transformers; data sheet blocks for PE4259, PE42442, PE4312, TA1090EC and the mixer
+`[E]`; NF by Friis, the ADC as NF 27 dB.
+
+| Mode | Gain | NF | Budget (RX_VU_SPEC) |
+|---|---|---|---|
+| UHF 300-480 MHz | 29.8 to 31.0 dB | 3.0 to 3.4 dB | 28.2 / 4.2 dB |
+| ADS-B 1090 MHz | 24.0 dB | 6.9 dB | 22.3 / 7.9 dB |
+| General, 300-900 MHz | 26.9 to 31.1 dB | 2.9 to 5.0 dB | 23.8 / 6.8 dB |
+| General, 1.2 / 1.5 / 2 / 2.5 / 3 GHz | 24.9 / 22.6 / 18.8 / 16.8 / 11.8 dB | 6.3 / 8.1 / 11.3 / 13.2 / 17.9 dB | |
+| Direct 50-170 MHz | 37.5 to 41.0 dB | 1.1 to 1.3 dB | 34.9 / 1.5 dB |
+
+UHF, ADS-B and general coverage to 1.2 GHz meet the budget or beat it; the extra 1.6 to 2.8 dB of gain is the
+measured SPF5043Z, and the PE4312 takes it back. Above 1.5 GHz the SPF5043Z's own gain falls (9.8 dB at 3 GHz in
+its file): a band limit, stated in RX_VU_SPEC. With `C1321` in the Rev08 place, 3 GHz read 4.0 dB / NF 25.6 dB.
+
+**IAS1 link lanes (`U1101` to `J101`), each in one piece.** Mixed-mode Sdd21 within 0.18 dB of the two halves
+joined. Eyes with the XC7A50T and K26 IBIS models, 1 Gb/s, height / width at ±50 mV:
+
+| Lane | typ | min | max |
+|---|---|---|---|
+| RX_CLK / RX_D0 / RX_D1 | 534-560 mV / 857-865 ps | 508-559 mV / 755-770 ps | 555-570 mV / 868-876 ps |
+| TX_CLK / TX_D0 | 946-955 mV / 659-679 ps | 820-830 mV / 748-762 ps | 740-785 mV / 404-418 ps |
+
+Mode conversion (Scd21) is −14.0 dB on RX_D0 and −22.5 dB on RX_D1, from the P/N skew of §3.4; it does not
+show in the eyes. The TX width at the fast corner is the K26 driver's edge, the same as §3.3.
+
+**FPGA clock (`U401` ADCLK948 to `U1101` balls N11/N12).** The leg extracted with `R1136` on it, the ADCLK948
+and XC7A50T IBIS at min / typ / max, 400 and 500 MHz, read at the balls after 40 cycles. The driver's edge is
+clean (about 0.1 ns); the trouble is the reflection off the open end at the balls (bank 14 at 3.3 V: no
+`DIFF_TERM`). Extra zero crossings would clock the FPGA twice:
+
+| Termination | Swing at the balls | Corners with extra crossings |
+|---|---|---|
+| Attenuator only (no `R1136`) | 405-560 mV | 2 of 6 |
+| `R1136` 100 Ω (68 / 150 Ω alike) | 327-459 mV | 3 of 6 (2 of 6) |
+| `R1136` and shunts at 100 Ω | 443-625 mV | 3 of 6 |
+| `R1136` and **`R1137` 100 Ω at the balls** | **228-315 mV** | **0 of 6** |
+
+`R1137` is a lumped 100 Ω across the balls in that run; the re-extraction with its vias and pads is queued. The swing stays inside LVDS_25's 100-600 mV (DS181). One corner is left slow: at 500 MHz with the max models
+the edge dwells 387 ps within ±50 mV of zero, with no extra crossing. It is listed for the bench (scope at
+N11/N12 or the IDELAY eye at 500 MHz).
+
+**CAN (`U1506` to a 2 m harness, 120 Ω at the far end).** TCAN3403 IBIS, `D1531` as 11 pF (and 17 pF) per line,
+the harness as a 120 Ω line `[E]`. At 2 and 5 Mb/s, every corner: dominant 2.07 V or more at `J1503` (2.04 V at
+the far end), recessive 0.044 V or less, settled within 27 % of the bit. The 17 pF case changes nothing
+visible.
+
 ## 10. How it was checked
 
 The checks were scripts run on the board file, none by hand: a KiCad-style plane fill, the

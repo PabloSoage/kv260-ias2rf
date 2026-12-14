@@ -97,7 +97,8 @@ the FPGA's constraint file.
 | R1101–R1114 | 100 Ω across each received pair | UG471: no DIFF_TERM in a 3.3 V bank. AERIS R2–R12 for the AD9484 |
 | RN1101–RN1107 | 4 × 22 Ω arrays, 27 lines, 1 spare | AERIS R23–R30 on the AD9708 |
 | R1115–R1118, C1101 | 24.9 Ω × 4, 100 nF at the bias | §2 |
-| R1136 | 100 Ω across FPGA_CLK_P/N, F.Cu at the FPGA's edge | Board transient of the ADCLK948 to FPGA leg: without it the fast corner gives a double crossing at the balls; with it, one crossing at every corner at 400 and 500 MHz (SIGNAL_INTEGRITY) |
+| R1136 | 100 Ω across FPGA_CLK_P/N, F.Cu at the FPGA's edge | First fix for the double crossing of the ADCLK948 to FPGA leg. On the extraction with R1136 in place (SIGNAL_INTEGRITY §9.14) it still left extra crossings in 3 of 6 corners, so R1137 was added |
+| R1137 | 100 Ω across FPGA_CLK_P/N at balls N11/N12: B.Cu under U1101, its pads on two vias in the balls' pads (as R106 on LINK_TX_CLK) | Bank 14 is at 3.3 V, so no `DIFF_TERM`; this is the external 100 Ω at the balls that every other received pair has. With R1136 and R1137, 0 extra crossings in 6 corners, 228-315 mV at the balls (SIGNAL_INTEGRITY §9.14) |
 | R1119–R1128 | see §2 | UG470 Table 2-4, Figure 2-14; CCLK 22 Ω as AERIS (Figure 2-14 note 4: termination may be needed) |
 | R1129 | 10 kΩ to +1V8_D | Holds FPGA_PROG_B high while the Kria is not driving it (the carrier also has 10 kΩ, R208) |
 | R1131, R1132 | 10 kΩ to +1V8_D | HK I²C pull-ups, §2 |
