@@ -47057,7 +47057,7 @@
 			)
 		)
 	)
-		(footprint "Resistor_SMD:R_0402_1005Metric"
+	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "a496527c-fed7-40ec-9cca-8d2b1c3b637f")
 		(at 167 140.05 90)
