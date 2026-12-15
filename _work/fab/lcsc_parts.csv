@@ -64,7 +64,7 @@ Comment,Footprint,Qty,LCSC,MPN,Manufacturer,Description,Library,Stock,Searched,N
 13p,C_0402_1005Metric,1,C130119,CC0402JRNPO9BN130,YAGEO,13pF 50V NP0 ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,11376,2026-12-04,
 36p,C_0402_1005Metric,2,C114394,CC0402JRNPO9BN360,YAGEO,36pF 50V NP0 ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,173178,2026-12-04,
 91p,C_0402_1005Metric,2,C541440,CC0402FRNPO9BN910,YAGEO,50V 91pF NP0 ±1% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,extended,9222,2026-12-04,
-PESD5V0F1BL,D_SOD-882,14,C45961,"PESD5V0F1BL,315",Nexperia,-40℃~+125℃ 0.4pF 15V 1nA 2.5A@8/20us 5.5V 6V Bidirectional ESD IEC 61000-4-2 Single-channel DFN1006-2 ESD and Surge Protection (TVS/ESD) ROHS,extended,97864,2026-12-04,
+PESD5V0F1BL,D_SOD-882,13,C45961,"PESD5V0F1BL,315",Nexperia,-40℃~+125℃ 0.4pF 15V 1nA 2.5A@8/20us 5.5V 6V Bidirectional ESD IEC 61000-4-2 Single-channel DFN1006-2 ESD and Surge Protection (TVS/ESD) ROHS,extended,97864,2026-12-04,
 5.6V,D_SOD-123,8,C19077423,MMSZ5232B,hongjiacheng,-55℃~+150℃ 1 Independent 11Ω 5.32V~5.88V 5.4V 500mW 5uA@3V SOD-123 Zener Diodes ROHS,extended,31760,2026-12-04,
 SMBJ18CA,D_SMB,1,C78413,SMBJ18CA/TR13,Brightking,18V 1uA 20.6A 20V 29.2V 600W Bidirectional TVS SMB(DO-214AA) ESD and Surge Protection (TVS/ESD) ROHS,extended,471247,2026-12-04,
 SMCJ33CA,D_SMC,1,C310048,SMCJ33CA/TR13,Brightking,-65℃~+150℃ 1.5kW 1uA 28.2A 33V 36.7V 53.3V Bidirectional TVS SMC(DO-214AB) ESD and Surge Protection (TVS/ESD) ROHS,extended,78681,2026-12-04,
@@ -238,3 +238,4 @@ TCAN3403DDFRQ1,SOT-23-8,1,C35926232,TCAN3403DDFRQ1,Texas Instruments,-40℃~+150
 Si549 LVPECL 3V3 pinout C,Oscillator_SMD_SI570_SI571_Standard,1,,,,,,,2026-12-04,Si549 ordering codes are built per configuration at Skyworks; not a catalogue part
 25MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,1,C1985412,ABM8AIG-25.000MHZ-12-2Z-T3,Abracon LLC,-40℃~+125℃ 12pF 25MHz 50Ω ±20ppm ±50ppm SMD3225-4P Crystals ROHS,extended,6398,2026-12-04,
 26MHz 1XXD26000MAA,OSC-SMD_4P-L2.0-W1.6-BL,1,C135223,1XXD26000MAA,KDS Daishinku,-40℃~+85℃ 1.5mA 1.7V~3.6V 26MHz ±1.5ppm SMD2016-4P Temperature Compensated Crystal Oscillators (TCXO) ROHS,extended,15455,2026-12-04,
+PESD3V3T1BL-Q,D_SOD-882,1,C20235783,PESD3V3T1BL-QYL,Nexperia,"AEC-Q101 bidirectional ESD, 3.3 V stand-off, 4.7 V breakdown, 20 pF, DFN1006-2 (SOD-882)",extended,0,2026-12-15,"D1530 (GPS PPS, G6-04). 0 in stock on 15 Dec: order ahead. PESD3V3T1BLYL (C552527, 8207 in stock) is the same part without AEC-Q101"

@@ -1437,6 +1437,18 @@ the harness as a 120 Ω line `[E]`. At 2 and 5 Mb/s, every corner: dominant 2.07
 the far end), recessive 0.044 V or less, settled within 27 % of the bit. The 17 pF case changes nothing
 visible.
 
+### 9.15 Rev09: what the bench must confirm (15 December 2026)
+
+These pass in simulation with little margin, or rest on an estimated model. They change no copper; the
+first board measures them.
+
+| Item | Simulation | Measure on the bench | If it fails |
+|---|---|---|---|
+| `FPGA_CLK` at 500 MHz, max corner (§9.14) | 388 ps within ±50 mV of zero, no extra crossing `[V]` | `N11`/`N12` differential with an active probe, and MMCM lock and the IDELAY eye at 500 MHz | Retune `R1115`/`R1116` |
+| `AD9484` `AVDD` (`+1V8_A`), DC drop | 113 mV worst from the regulator to the pins: 1.737 V, 1.718 V with the LDO's 1 % against the ADC's 1.70 V minimum `[E]` | `+1V8_A` at `U501`'s decoupling at full load, against `TP6` | Thicker `+1V8_A` copper or more vias on its feed in the next revision |
+| `+1V8_D` impedance above 22 MHz | Crosses the 0.7 Ω target at 22 MHz, 3.1 Ω at 100 MHz, a plane resonance at 708 MHz `[E]` | Ripple on `+1V8_D` at Bank 35's decoupling with the ADAR SPI and the DAC buses busy | Add one or two 100 nF 0402 near `U1101` Bank 35 (helps 22 to 100 MHz; does nothing for the 708 MHz resonance) |
+| `SGRX` eye and `AD9253` at 1 Gb/s | `SGRX` 250 to 290 ps open of an 800 ps UI at typ and min, the narrowest eye that passes; `AD9253` passes at 875 Mb/s (43 to 69 % of the UI) `[E]` | The IDELAY eye scan in the gateware on both | Retune the IDELAY taps from the scan |
+
 ## 10. How it was checked
 
 The checks were scripts run on the board file, none by hand: a KiCad-style plane fill, the

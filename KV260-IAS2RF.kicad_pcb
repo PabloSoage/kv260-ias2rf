@@ -122873,7 +122873,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "PESD5V0F1BL"
+		(property "Value" "PESD3V3T1BL-Q"
 			(at 0 -1.35 0)
 			(layer "B.Fab")
 			(uuid "fb446449-3d2d-439d-a00d-369cba6d55dc")

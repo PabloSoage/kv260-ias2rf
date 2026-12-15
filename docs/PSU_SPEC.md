@@ -193,6 +193,14 @@ board warms its own air: 82 C seen by the board at 13.5 V (U2 99 C, Q3 98 C, C17
 over its 125 C). The vented case holds U2 to 125 C at 6.0 V and the worst load up to 65 C ambient; the car
 running (13.5 V) stays within every rating to 85 C ambient.
 
+**The input electrolytics `C17`/`C18` stay 105 C parts, with their life derated.** The Rev09 3-D enclosure model
+puts them at 100.0 and 101.7 C at 70 C ambient and the 5.2 W weak-battery load (`[E]`), 3 to 5 K under their
+rating. At 10 K per halving, the EEE-FK1J101P's 5,000 h at 105 C becomes about 6,300 h held at that worst point,
+and about 12,000 h at 92 C (13.5 V, 70 C ambient). Both are far beyond the hours a unit spends at 70 C ambient.
+A 125 C part of the same 10 x 10 footprint and height (EEE-TG1J101UP) was rejected: its 0.8 ohm ESR, against 0.35,
+is the filter's damping resistor, and it cuts the Middlebrook margin at 4.3 V from 6.7 dB to 1.3 dB (section 4.3).
+Hybrid-polymer parts fail the other way (20 to 30 mohm, no damping). Taller parts do not clear the lid.
+
 ## 6. Conducted noise (`psu_emi.py`, `docs/sim/psu_emi.png`)
 
 Into the vehicle harness, CISPR 25 voltage method, Class 5 peak limits as TI SLLA569B (April 2025) Table 3 gives

@@ -23,8 +23,8 @@ connector panels instead (section 3).*
 | Mounting place | In the cabin, sheltered: not in direct sun, not near heater outlets | owner, 4 Dec |
 | Ingress | **IP5K4** (ISO 20653): dust protected, splashing water | stands for that place |
 | Impact | IK08 (4 mm aluminium walls) | `[E]` |
-| **Operating limit (outside ambient)** | **56 °C** with the KV260's stock fan-sink. Above it the commercial K26 (Tj 85 °C) runs out of margin | `[E]` from [ENCLOSURE_V2_THERMAL.md §8](ENCLOSURE_V2_THERMAL.md) until F5 runs on this housing |
-| Why there is a limit | Cabin air reaches **85 °C** in a parked car (ISO 16750-4). The KV260 stays as it is, commercial K26 on its own carrier: the owner's justified exception (G2), since the whole board is built on that carrier. So the unit is specified to 56 °C ambient, and above that it must stay off or throttle | owner, 4 Dec |
+| **Operating limit (outside ambient)** | **54 °C**, published until the bench measures it. At 56 °C outside, F5 puts the K26 at 84.5 °C worst case with its fan-sink base tied to the lid (section 2, K26 block), 0.5 K under its 85 °C: too thin to publish. The 2 K step and the 6 W/(m K) pad give it margin | F5 on this housing `[E]`; re-run with the 6 W/(m K) pad pending; bench |
+| Why there is a limit | Cabin air reaches **85 °C** in a parked car (ISO 16750-4). The KV260 stays as it is, commercial K26 on its own carrier: the owner's justified exception (G2), since the whole board is built on that carrier. So the unit is specified to 54 °C ambient (section 1 above), and above that it must stay off or throttle | owner, 4 Dec |
 | Ways to raise the limit | the industrial K26I (Tj 100 °C, about 70 °C ambient per §8), and the cooling upgrades in section 4 | options, not the plan; F5 ranks them |
 | Vibration | The housing hangs on four elastomer isolators (M6), sized for the vehicle profile `[E]`. The boards are fixed rigidly inside it, so the KV260 and the adapter see the vehicle only through that damping | F13/F14 check the stack's modes clear of the vehicle band, and that the BM20 board-to-board joint and the SOM connector are not overstressed |
 
@@ -32,7 +32,7 @@ Nothing rigid bypasses the isolation:
 
 - **Cables** leave through parts fixed to the housing.
 - **The harness outside** gets slack and strain relief at the vehicle side.
-- **The lid** touches the boards only through compliant gap pads. Its pedestals rest on the adapter's hot parts, never on the KV260.
+- **The lid** touches the boards only through compliant gap pads. Its pedestals rest on the adapter's hot parts. On the KV260 it touches only the base of the fan-sink, through the K26 block's gap pad (section 2).
 
 ## 2. Construction
 
@@ -59,6 +59,9 @@ Nothing rigid bypasses the isolation:
   - `U1001`, `U1002`, `U1005`, `U1006` (supplies).
 
   The outside fins (2 mm, 8 mm pitch, 10 mm high) are placeholders; F5 sizes them.
+- **K26 block (required).** An aluminium block on the lid presses on the base of the KV260's fan-sink through a gap
+  pad of **at least 6 W/(m K)**, 1.0 mm. The pad is compliant, so the KV260 still sees the lid only through it.
+  Without the block the K26 reaches 125.9 °C at 56 °C outside; with it, 84.5 °C (F5 with a 3 W/(m K) pad `[E]`).
 - **Vehicle mounting.** Four ears at the floor, two on each long side, M6 through the isolators.
 
 ## 3. Wall by wall
@@ -100,6 +103,12 @@ flanges:
 | Back | `J1103` to the ADAR boards (owner, 4 Dec) | The ADAR boards go in their own radome housing: they cannot radiate from inside a metal box. The link uses an M12 17-pin A-coded panel receptacle (M16 x 1.5) and a shielded cable `[E]`; details below |
 | Back | GPS and vehicle CAN (`J1503`) | A sealed 6-way flange receptacle (DT04-6P-L012 class) `[E]`. Inside, the Gecko lead is tied down at the KV260 / adapter corner screw (−5, −5), 8.3 mm from the header (the rule is within 20 mm) |
 | East | Vent | Membrane vent M12 x 1.5, sideways so water does not pool on it (Gore PolyVent class, e.g. PMF100320 black `[V]`) |
+
+The USB and DP feed-throughs carry no ESD parts of their own: the KV260 carrier's protection is behind them. A
+discharge to their shells (F10: 12.8 A peak, 8.6 A/ns at 8 kV contact `[E]`) must go to the housing, so each
+feed-through's metal body bonds to the aluminium wall all the way round (360°): bare metal under its nut or flange
+(masked from the bead blast and any coating), a toothed washer, and no gasket between body and wall. The gasket seals
+on the outside face. Check it on the first unit: under 10 mΩ from each shell to the tray.
 
 **Signals for the ADAR link.** `J1103` has 40 pins: 35 signals and 5 grounds. Each ADAR1000 has its own
 `CS`, `TR`, `TX_LOAD` and `RX_LOAD` on the board (32 per-chip lines), plus `SCLK`, `SDIO` and `SDO`. The
