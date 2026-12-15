@@ -49781,11 +49781,11 @@
 			)
 		)
 	)
-	(footprint "Fuse:Fuse_1812_4532Metric"
+	(footprint "Fuse:Fuse_1206_3216Metric"
 		(layer "F.Cu")
 		(uuid "736796fe-dc4b-5635-a461-24c04642d136")
 		(at 107.5 149.5 90)
-		(descr "Fuse SMD 1812 (4532 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://www.nikhef.nl/pub/departments/mt/projects/detectorR_D/dtddice/ERJ2G.pdf)")
+		(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "fuse")
 		(property "Reference" "F1001"
 			(at -3.625 0 0)
@@ -49798,7 +49798,7 @@
 				)
 			)
 		)
-		(property "Value" "PTC 2A hold"
+		(property "Value" "3A T 63V"
 			(at 0 2.65 90)
 			(layer "F.Fab")
 			(uuid "1dd3e9a1-9266-4f88-a84a-73e764dada50")
@@ -49849,76 +49849,76 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -1.386252 -1.71)
-			(end 1.386252 -1.71)
+			(start -0.602064 -0.91)
+			(end 0.602064 -0.91)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c8f8c123-8730-471b-9c9f-84cc06c7d01f")
+			(uuid "0b806805-1738-40d2-9a66-1c9c9c671319")
 		)
 		(fp_line
-			(start -1.386252 1.71)
-			(end 1.386252 1.71)
+			(start -0.602064 0.91)
+			(end 0.602064 0.91)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6c4fde1e-b7d6-4773-b357-6036702ab549")
+			(uuid "e0f56526-1343-47e9-9bbc-4cd4f6ec3dfb")
 		)
 		(fp_rect
-			(start -2.95 -1.95)
-			(end 2.95 1.95)
+			(start -2.28 -1.13)
+			(end 2.28 1.13)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "50242c75-4659-4332-b849-79aba34cd4e2")
+			(uuid "89c88724-480b-4194-a8a3-fb71eacaaaa9")
 		)
 		(fp_rect
-			(start -2.25 -1.6)
-			(end 2.25 1.6)
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "e3418d09-966b-4878-84fd-1a653fb7ddb6")
+			(uuid "f271af1a-0b11-45e8-bbef-79af4be5c28b")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
 			(layer "F.Fab")
-			(uuid "a889aec9-b541-4540-9381-b2a5b3a514c1")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
+			(uuid "98d7a769-cc14-4589-8fd5-819669328095")
 		)
 		(pad "1" smd roundrect
-			(at -2.1375 0 90)
-			(size 1.125 3.4)
+			(at -1.4 0 90)
+			(size 1.25 1.75)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.222222)
+			(roundrect_rratio 0.2)
 			(net "/KVPWR/VIN_J")
-			(uuid "28e2e940-9208-4968-b386-6f47ffed032a")
+			(uuid "1ebee308-0a85-4eef-b617-b1e0ccfa8ccc")
 		)
 		(pad "2" smd roundrect
-			(at 2.1375 0 90)
-			(size 1.125 3.4)
+			(at 1.4 0 90)
+			(size 1.25 1.75)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.222222)
+			(roundrect_rratio 0.2)
 			(net "/POWER/VIN_F")
-			(uuid "f27c86b3-c38b-4cbb-a57b-32f93e1536f9")
+			(uuid "e36c9c41-0688-466c-bca7-1bad2d841715")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/_work/mech/cache/models3d/F1812_L4.5-W3.2-H1.0.wrl"
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -255334,7 +255334,7 @@
 		(uuid "b210375f-155a-4eb0-a43d-b38b06afe796")
 	)
 	(segment
-		(start 107.5 147.4)
+		(start 107.5 148.1)
 		(end 107.5 144.255)
 		(width 1)
 		(layer "F.Cu")
@@ -377359,7 +377359,7 @@
 		(uuid "874fbb1f-567b-4af7-84d6-e493588d8cff")
 	)
 	(segment
-		(start 107.5 151.637)
+		(start 107.5 150.9)
 		(end 107.5 154.75)
 		(width 1.5)
 		(layer "F.Cu")

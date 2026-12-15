@@ -172,7 +172,7 @@ pins in one place for a plane to be worth it.
   almost anywhere on the PCB, but the best placement is as close as possible to the FPGA."*
 
 **The POWER block follows the flow of the power** (POWER_SPEC §1), from the jack's pin 1:
-- **Input chain, going up from the jack:** PTC F1001 at the jack's VIN, MOSFET Q1001 above it
+- **Input chain, going up from the jack:** fuse F1001 (a 1812 PTC until Rev09 G6, now a 1206 time-lag fuse in the same place) at the jack's VIN, MOSFET Q1001 above it
   (drain down, sources up), then the LMR33630 with its inductor L1001 to its left. The switch pin
   faces the inductor, and the input pins face the MOSFET.
 - **+5V0 feeds three buck cells in a row below the jack:** chip, inductor below, output capacitors
@@ -529,7 +529,9 @@ The fixes of [AUDIT_Rev08.md](AUDIT_Rev08.md) that touch the copper are text edi
   - `R1031` 3.24 k, `R1542`/`R1543` 330 Ω.
 - **The front end's rail** is `+2V8_RF` (it was `+3V0_RF`).
 
-A 2920 PTC was tried for `F1001` and dropped: its courtyard would overlap `J1001`, `Q1001`, `R1004` and `TP4`.
+A 2920 PTC was tried for `F1001` and dropped: its courtyard would overlap `J1001`, `Q1001`, `R1004` and `TP4`. In Rev09 (G6,
+solder-joint fatigue) `F1001` became a 1206 time-lag fuse (Bel 0685T3000-01) at the same place and rotation; the two
+tracks at its pads were shortened to the smaller pads ([POWER_SPEC.md](POWER_SPEC.md)).
 
 The board now has 802 footprints, 13,709 track segments and 2,612 vias. DRC with zones refilled and schematic
 parity gives **the same report as before the edits**: 0 errors, 0 unconnected, 0 parity problems, and the same

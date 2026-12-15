@@ -427,30 +427,6 @@
       "notes": "Si549 LVPECL 3V3 7x5mm XO"
     },
     {
-      "ref": "F1001",
-      "value": "PTC 1.5A hold",
-      "footprint": "Fuse:Fuse_1812_4532Metric",
-      "bucket": "cache",
-      "model_path": "../kv260-ias2rf/_work/mech/cache/models3d/F1812_L4.5-W3.2-H1.0.wrl",
-      "source": "EasyEDA / LCSC C369174 (1812 PTC Fuse)",
-      "offset_mm": [
-        0,
-        0,
-        0
-      ],
-      "rotate_deg": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "notes": "PTC 1.5A hold 1812"
-    },
-    {
       "ref": "L1001",
       "value": "SRP7028A-8R2M",
       "footprint": "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm",

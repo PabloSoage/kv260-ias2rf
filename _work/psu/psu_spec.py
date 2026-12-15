@@ -7,7 +7,7 @@ Signal path
      -> U1 LTC4364-2: Q1 IPB048N15N5 (HGATE, 150 V pass FET) and Q2 BSC040N10NS5 (DGATE, ideal diode), common
         source VS; output B0 clamped at 48 V by R7/R8; VCC OR-ed from VBAT (D3) and +12V (D4) through R4, clamped
         by D5 SMAJ51A; UV 3.0 V (R5/R6); TMR 4.7 uF; HGATE 10 nF; 15 V zeners HGATE-VS and DGATE-VS (D6, D7)
-     -> B0 (47 uF + 2 x 4.7 uF + 2 x 100 nF) -> L3 0.47 uH -> B (2 x 4.7 uF) -> L2 1.0 uH -> B2 -> R2 3 mOhm
+     -> B0 (47 uF + 2 x 4.7 uF + 2 x 100 nF) -> L3 0.47 uH -> B (2 x 4.7 uF) -> L2 1.0 uH -> B2 -> R2 || R30 3 mOhm
         (LM5177 input current limit, 16.3 A) -> VIN (4 x 4.7 uF + 2 x 100 uF, the filter's damping)
      -> U2 LM5177: Q3/Q4 BSC0805LS (input half bridge, SW1), R1 2 mOhm (peak current sense, SW1 to LX), L1 2.2 uH,
         Q5/Q6 BSC026N04LS (output half bridge, SW2) -> +12V (6 x 22 uF + 2 x 100 uF polymer)
@@ -15,6 +15,7 @@ Signal path
 """
 
 R0603, R1206, R2512 = "Resistor_SMD:R_0603_1608Metric", "Resistor_SMD:R_1206_3216Metric", "Resistor_SMD:R_2512_6332Metric"
+R1225 = "Resistor_SMD:R_1225_3264Metric"     # wide terminal (Rev09 G6: solder-joint fatigue of the 2512s)
 C0603, C0805, C1206, C1210 = ("Capacitor_SMD:C_0603_1608Metric", "Capacitor_SMD:C_0805_2012Metric",
                               "Capacitor_SMD:C_1206_3216Metric", "Capacitor_SMD:C_1210_3225Metric")
 GND = "GND"
@@ -146,7 +147,8 @@ for ref in ("C9", "C10"):
     two(ref, C("100n 100V", "B0, high frequency", C0603), "B0", GND)
 for ref in ("C11", "C12"):
     two(ref, C("4.7u 100V", "B, between L3 and L2", C1210), "B", GND)
-two("R2", R("3m", "U2 input current sense: 50 mV / 3 mOhm = 16.7 A (16.3 A min)", R2512), "B2", "VIN")
+two("R2", R("6m", "U2 input current sense, with R30 in parallel (3 mOhm): 50 mV / 3 mOhm = 16.7 A (16.3 A min)", R1206), "B2", "VIN")
+two("R30", R("6m", "U2 input current sense, in parallel with R2", R1206), "B2", "VIN")
 for ref in ("C13", "C14", "C15", "C16"):
     two(ref, C("4.7u 100V", "VIN, the power stage's input", C1210), "VIN", GND)
 for ref in ("C17", "C18"):
@@ -166,7 +168,7 @@ two("R13", R("0", "Q3 gate (raise for slower SW1 edges)", R0603), "HO1", "G_HO1"
 two("R14", R("0", "Q4 gate", R0603), "LO1", "G_LO1")
 two("R15", R("0", "Q5 gate", R0603), "LO2", "G_LO2")
 two("R16", R("0", "Q6 gate", R0603), "HO2", "G_HO2")
-two("R1", R("2m", "Peak current sense, SW1 to L1: limit 19.3 / 25 / 29.3 A", R2512), "SW1", "LX")
+two("R1", R("2m", "Peak current sense, SW1 to L1: limit 19.3 / 25 / 29.3 A", R1225), "SW1", "LX")
 two("R17", R("10", "CSA filter", R0603), "SW1", "CSA")
 two("R18", R("10", "CSB filter", R0603), "LX", "CSB")
 two("C25", C("150p 50V", "CSA-CSB filter: 197 ns / (2 pi x 20 ohm x 10) = 157 pF (eq. 15)", C0603), "CSA", "CSB")

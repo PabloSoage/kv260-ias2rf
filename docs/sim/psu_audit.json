@@ -554,16 +554,26 @@
   },
   {
    "ref": "R1",
-   "what": "2m shunt at 14.6 A",
+   "what": "2m shunt at 14.60 A",
    "worst_W": 0.426,
-   "rating_W": 2.0,
+   "rating_W": 3.0,
+   "rating_95C_W": 3.0,
    "ok": true
   },
   {
    "ref": "R2",
-   "what": "3m shunt at 17.2 A",
-   "worst_W": 0.888,
-   "rating_W": 3.0,
+   "what": "6m shunt at 9.03 A",
+   "worst_W": 0.489,
+   "rating_W": 1.0,
+   "rating_95C_W": 0.75,
+   "ok": true
+  },
+  {
+   "ref": "R30",
+   "what": "6m shunt at 9.03 A",
+   "worst_W": 0.489,
+   "rating_W": 1.0,
+   "rating_95C_W": 0.75,
    "ok": true
   },
   {

@@ -65,8 +65,8 @@ BSC040N10NS5 = dict(vds=100.0, rds_10=4.0e-3, tc=1.7, rth_ja=50.0)
 L1 = dict(part="KOHERelec MDA1870-2R2M", lcsc="C3015590", l=2.2e-6, tol=0.20, isat=35.0, irms=32.0,
           dcr=1.8e-3, dcr_max=2.2e-3, size=(17.8, 16.9, 6.7))
 L1_ALT = dict(part="KOHERelec MDA1870-3R3M", lcsc="C3015591", l=3.3e-6, isat=32.0, irms=30.0, dcr_max=3.3e-3)
-R_CS = 2.0e-3                # [C] peak current sense (between SW1 and L1), 2512, 1 %
-R_ISNS = 3.0e-3              # [C] input average current sense, 2512, 1 %
+R_CS = 2.0e-3                # [C] peak current sense (between SW1 and L1), 1225 wide terminal, 1 %
+R_ISNS = 3.0e-3              # [C] input average current sense, 2 x 6 mOhm 1206 in parallel, 1 %
 R_DIFF, C_DIFF = 10.0, 150e-12  # [C] CSA/CSB filter, from eq. 15 with the 197 ns minimum on-time
 
 # ---------------------------------------------------------------- protection [V]

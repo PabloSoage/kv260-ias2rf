@@ -10,7 +10,7 @@ for the tree as drawn.
 
 ```
 J1001 (12 V, 5 A) -> L1004 (6 A CMC, both lines) -> VIN_J
-  |-- F1001 PTC -> SMCJ33CA -> Q1001/Q1003 (LM74502-Q1 U1009, OVP 18.3 V) -> SMBJ18CA -> +12V  (adapter, 1.12 A worst)
+  |-- F1001 3 A fuse -> SMCJ33CA -> Q1001/Q1003 (LM74502-Q1 U1009, OVP 18.3 V) -> SMBJ18CA -> +12V  (adapter, 1.12 A worst)
   +-- Q1010 (DMT10H015LFG) -> U1010 (TPS26631, OVP 14.4 V, ILIM 3.0 A) -> SS34 -> +12V_KV -> J1004 (§1.4)
 +12V   ─ U1001 LMR33630  buck ─► +5V0    2410 mA   (3 A part)
 +5V0   ─ U1002 TPS563201 buck ─► +3V3_D  1891 mA   (3 A part; a 2 A TPS562201 until the Rev08 audit)
@@ -58,7 +58,7 @@ SNOSDE0A, Figure 10-1), oversized where the board allows it:
 
 | Part | Value | Why |
 |---|---|---|
-| F1001 | PTC **2.0 A hold**, 24 V, mSMD200-24V (1.5 A until the Rev08 audit, P3: that one tripped above 60 °C at the audited load) | Ahead of everything. It holds 1.32 A at 70 °C, against 1.12 A worst case at 12 V and 1.28 A at 10.5 V ([AUDIT_Rev08.md](AUDIT_Rev08.md) §2.3). Only a sustained input above the TVS breakdown (36.7 V) can trip it: an abnormal fault, see the limits below |
+| F1001 | **3 A time-lag fuse**, 1206, Bel 0685T3000-01 (C1T series, AEC-Q compliant, 63 V AC/DC at 50 A, 50 mΩ cold, 1.64 A²s melting at 10 In). Rev09 G6: the 1812 PTC (mSMD200-24V, 2.0 A hold) reached only 14.4 years at 1 % failure in the solder-joint fatigue analysis, against 15 | Ahead of everything. It carries 2.40 A continuously at 25 °C (80 % of rating, Bel C1T datasheet) and 2.28 A at 125 °C, against 1.13 A worst case at 12 V and 1.30 A at 10.5 V (1.76× at 125 °C). It is the backstop for sustained TVS conduction and hard shorts only; overloads are limited by the regulators. It does not reset: a blown F1001 is replaced. See the fuse checks below the transient table |
 | D1003 | **SMCJ33CA**, bidirectional, 1500 W, at VIN_F | Breakdown ≥ 36.7 V: above the 24 V jump start and the 35 V suppressed load dump (ISO 16750-2 test B), as §10.2.3 requires; ≥ 16 V reverse battery. Clamps pulse 1 to about 47–53 V at 15 A. TI's design uses the 600 W SMBJ33CA; the SMC part doubles its energy rating |
 | Q1001, Q1003 | **DMT10H015LFG**, 100 V, 13.5 mΩ at 10 V, PowerDI3333-8 | Back to back, common source. With the TVS clamping pulse 1 at −53 V and the output held at +12 V by its capacitors, the blocking FET sees about 65 V: TI's 60 V example would have no margin. VGS(max) ±20 V > the 13.9 V gate drive (§10.2.2.2). Q1001 keeps its footprint |
 | U1009 | **LM74502-Q1** (SOT-23-8) | 3.2–65 V, −65 V reverse (Features), charge pump 12.4 V, 60 µA gate source, 2 A sink |
@@ -77,8 +77,7 @@ D1002's and R1001's place on the top. DRC with zones refilled and schematic pari
 
 **Limits, said plainly.**
 - A sustained input above 36.7 V (an unsuppressed load dump, or a 24 V system's alternator fault) makes D1003
-  conduct; the PTC then trips with more than its 24 V rating across it. An 1812 PTC rated 60 V at 2.0 A does
-  not exist (the 1812 `mSMD200-24V` is 24 V). Fit the vehicle harness with a **5 A** inline fuse (updated from 3 A
+  conduct; F1001 (63 V, 50 A interrupting rating) then opens and has to be replaced. Fit the vehicle harness with a **5 A** inline fuse (updated from 3 A
   for the single power entry in §1.4) in any case.
 - The new parts are not in [JLCPCB_QUOTE.md](JLCPCB_QUOTE.md) yet; LCSC stock of the DMT10H015LFG was not
   confirmed (alternative: any 80–100 V N-FET, ≤ 20 mΩ at 10 V, VGS ±20 V, in PowerDI3333-8).
@@ -162,19 +161,48 @@ Topology (`KVPWR` sheet). `J1001` passes both +12 V and return through `L1004` (
 
 Transients (`_work/power/power_audit.py`, `docs/sim/power_transients.png`, `docs/sim/power_audit.json`). The 4-node
 backward-Euler solver models `J1001 -> L1004 -> VIN_J -> F1001/LM74502 (+12V)` in parallel with `Q1010/U1010 (+12V_KV)`
-(`D1003` SMCJ33CA clamping through `F1001`'s 40 mΩ and `L1004`'s 16 mΩ):
+(`D1003` SMCJ33CA clamping through `F1001`'s 50 mΩ and `L1004`'s 16 mΩ):
 
 | Pulse / Fault | `VIN_J` min..max | `Q1010` VDS max | `+12V_KV` min..max | `U1010` OVP / `SMAJ16A` | Result |
 |---|---|---|---|---|---|
-| ISO 7637-2 Pulse 1 (-150 V, 10 Ω, 2 ms) | -44.4..+13.4 V | 57.3 V (< 100 V) | 4.00..13.34 V | No trip / 0 J | **PASS** |
-| ISO 7637-2 Pulse 2a (+112 V, 2 Ω, 50 us) | +11.4..+58.8 V | 34.6 V | 7.60..13.88 V | OVP at 11.7 us / 0 J | **PASS** |
+| ISO 7637-2 Pulse 1 (-150 V, 10 Ω, 2 ms) | -44.5..+13.4 V | 57.4 V (< 100 V) | 4.00..13.34 V | No trip / 0 J | **PASS** |
+| ISO 7637-2 Pulse 2a (+112 V, 2 Ω, 50 us) | +11.4..+59.1 V | 34.8 V | 7.60..13.88 V | OVP at 11.7 us / 0 J | **PASS** |
 | ISO 7637-2 Pulse 3a (-220 V, 50 Ω, 0.1 us) | +13.3..+13.4 V | 0 V | 13.29..13.34 V | No trip / 0 J | **PASS** |
 | ISO 7637-2 Pulse 3b (+150 V, 50 Ω, 0.1 us) | +13.3..+13.4 V | 0 V | 13.29..13.34 V | No trip / 0 J | **PASS** |
-| ISO 16750-2 Load Dump B (suppressed 35 V) | +6.4..+35.0 V | 31.0 V | 3.99..14.45 V | OVP at 480 us / 0 J | **PASS** |
-| ISO 16750-2 Load Dump A (87 V unsuppressed) | +12.6..+55.8 V | 52.0 V | 3.78..14.55 V | OVP at 275 us / `D1003` 116.5 J (> 29.7 J) | **FAIL** (`D1003` energy) |
-| Jump start (24 V, 60 s, first 50 ms) | +13.4..+24.0 V | 20.0 V | 4.00..14.49 V | OVP at 116 us / 0 J | **PASS** |
-| Reverse battery (-14 V, first 50 ms) | -30.3..+12.9 V | 43.3 V | 4.00..13.19 V | Reverse blocked / 0 J | **PASS** |
+| ISO 16750-2 Load Dump B (suppressed 35 V) | +6.0..+35.0 V | 31.0 V | 3.99..14.45 V | OVP at 480 us / 0 J | **PASS** |
+| ISO 16750-2 Load Dump A (87 V unsuppressed) | +12.6..+56.0 V | 52.2 V | 3.78..14.55 V | OVP at 275 us / `D1003` 116 J (> 29.7 J) without the fuse opening | **F1001 opens** (below) |
+| Jump start (24 V, 60 s, first 50 ms) | +13.4..+24.0 V | 20.0 V | 4.00..14.50 V | OVP at 117 us / 0 J | **PASS** |
+| Reverse battery (-14 V, first 50 ms) | -29.4..+12.9 V | 42.4 V | 4.00..13.18 V | Reverse blocked / 0 J | **PASS** |
 | ISO 16750-2 Cranking Level II (4.5 V, 15 ms) | +4.3..+13.4 V | 5.4 V | 3.93..13.34 V | Survives sag / 0 J | **PASS** |
+
+**F1001 against the same pulses** (Rev09 G6, `power_audit.py` section 6: the fuse current above the steady load,
+squared and integrated over each pulse, against the 1.64 A²s melting I²t at 10 In):
+
+| Pulse | F1001 peak | Pulse I²t | Share of 1.64 A²s |
+|---|---|---|---|
+| ISO 7637-2 pulse 1 | 16.1 A | 0.033 A²s | 2.0 % |
+| ISO 7637-2 pulse 2a | 46.3 A | 0.012 A²s | 0.7 % |
+| ISO 7637-2 pulses 3a, 3b | 1.1 A | 0 | 0 % |
+| ISO 16750-2 load dump B | 11.1 A | 0.021 A²s | 1.3 % |
+| Jump start | 2.4 A | 0.0003 A²s | 0 % |
+| Reverse battery | 38.8 A | 0.011 A²s | 0.7 % |
+| Cranking level II | 6.2 A | 0.39 A²s over 80 ms | 24 % of the 10 In figure; under 5 % of the ≥ 8.1 A²s the fuse needs at 300 % (0.1 s minimum) |
+
+- **Repeated pulses** stay at or below 2 % of the melting I²t, well under the usual 20 % for 100,000 pulses. The
+  cranking sag is a slow event at about 2 In: the time-lag fuse needs at least 1 s at 200 % and 0.1 s at 300 %
+  (Bel C1T time-current table), so it is not near opening [V on the datasheet table, E on the pulse model].
+- **Inrush at plug-in.** The LM74502 turns its FETs on in about 0.5 ms [E], so the +12V capacitors (47 + 10 + 0.22 µF)
+  charge at about 1.4 A: 0.001 A²s, 0.06 %. Even with no ramp at all, through the 0.13 Ω of the source, harness,
+  L1004, F1001 and the FETs, C·V²/(2R) = 0.032 A²s, 2 % [E].
+- **Load dump A (87 V unsuppressed)** puts about 30 A through D1003 and F1001: the fuse reaches its 1.64 A²s in
+  about 2 ms and opens, after D1003 has taken about 3 J of its 29.7 J [E: I²t / I², no thermal model of the fuse].
+  The vehicle build feeds the board through the PSU board's LTC4364 surge stopper, which never lets this through.
+- **Breaking capacity.** 50 A at 63 V DC. The largest sustained current the input can deliver into a fault is about
+  30 A (load dump A through D1003); the PSU board's LM5177 output is current-limited well below that (29.3 A inductor
+  peak, [PSU_SPEC.md](PSU_SPEC.md)), and the adapter's own limit is lower still.
+- **What it protects.** F1001 is the backstop for sustained TVS conduction and a hard short on the adapter path. It
+  does not protect against slow overloads, which the regulators limit, and the KV260 branch has its own eFuse
+  (`U1010`, 3.0 A). Unlike the PTC, it does not reset.
 
 In every fault, `+12V_KV` peaks at or below 14.55 V (never reaching the KV260 `SMAJ16A` clamp) and `VIN_J` stays inside
 `U1010`'s -60 to +67 V (75 V for 10 ms) limits. PASS means nothing is damaged, not that the KV260 keeps running: in

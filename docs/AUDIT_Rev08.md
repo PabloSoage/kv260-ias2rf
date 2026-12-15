@@ -45,7 +45,7 @@ stated bench check. On the board as committed:
 | P2 | The Pmod back-powers whichever board is off: eight 3.3 V lines with 0 Ω at both ends (the KV260's R276-R283), up to about 100 mA a line into the unpowered FPGA's clamp diodes | Damage (latent) | **Gateware on both FPGAs**. The Artix drives `PMOD_MISO` only while a Kria is present, and `PMOD_SPARE2` (the debug UART) open-drain. The K26 keeps its Pmod outputs high-Z until the adapter is alive | Gateware; no copper (the lines run as a 0.2-0.3 mm bus with no room for resistors) |
 | P2b | The GPS PPS into an unpowered K26 through 220 Ω: 11 mA while the pulse is high | Damage (latent) | `R1542`/`R1543` 330 Ω: 7.6 mA | BOM |
 | P2c | `FPGA_IRQ`, push-pull 1.8 V into the K26's HPA bank: up to about 48 mA while an alert holds it high with the KV260 off | Damage (latent) | Gateware: driven only once the IAS1 link has trained | Gateware |
-| P3 | `F1001` (PTC, 1.5 A hold) trips in a hot car: 1.12 A worst case at 12 V, 1.28 A at 10.5 V, against 1.15 A held at 56 °C | Function (resets) | **mSMD200-24V, 2.0 A hold**, same 1812 footprint: worst case trips above 84 °C at 12 V and 73 °C at 10.5 V. A 2920 part does not fit | BOM |
+| P3 | `F1001` (PTC, 1.5 A hold) trips in a hot car: 1.12 A worst case at 12 V, 1.28 A at 10.5 V, against 1.15 A held at 56 °C | Function (resets) | **mSMD200-24V, 2.0 A hold**, same 1812 footprint: worst case trips above 84 °C at 12 V and 73 °C at 10.5 V. A 2920 part does not fit. Rev09: a 3 A time-lag 1206 fuse (§2.3) | BOM |
 | P4 | `U1006` (+1V8_D LDO) dissipates 0.91-0.94 W, not 0.50 W: VCCAUX is 0.31-0.37 A (Vivado), not 0.1 A. Through its single path to the balls (184-263 mΩ, SI 4.4), VCCAUX could sag to 1.665 V against 1.71 V | Margin | **+1V8_D at 1.85 V** (the 50 mV ANY-OUT pin grounded, as on `U1005`): VCCAUX 1.714-1.873 V at the balls. The LDO keeps its 0.91 W, checked in the CFD (P6) | Schematic, a 0.2 mm stub |
 | P5 | +3V3_D carries 1.78-1.89 A from a 2 A TPS562201 (89-95 %) | Margin | **`U1002` TPS563201**: 3 A, pin for pin, with the same divider and inductor (63 %) | BOM |
 | R1 | **The converter has no IF rejection.** The UHF image filter is a low-pass, so 30-480 MHz reached the mixer, the 100-170 MHz IF window included (≤ 0.4 dB). FM broadcast, airband, 2 m, marine VHF and PMR leaked through the mixer onto the UHF tuning; the 1 GHz low-pass path did the same for 480-1000 MHz | **Design gap** | **A 300 MHz high-pass ahead of preselector B** (5th-order elliptic, seven 0402 parts in frame A). IF rejection goes from 31-46 dB to 84-99 dB. Converted coverage now starts at 300 MHz | Schematic, board (LAYOUT 6.9) |
@@ -229,6 +229,14 @@ With the 1.5 A part, the worst-case load tripped it above 60 °C at 12 V and abo
 an enclosure rated to 56 °C ambient. With the 2.0 A part the same load trips it above 84 °C at 12 V and above 73 °C at
 10.5 V. The typical load never trips it below 85 °C. A 2920 part would hold more, but its courtyard overlaps `J1001`,
 `Q1001`, `R1004` and `TP4`.
+
+**Rev09 follow-up (G6, solder fatigue).** The 1812 PTC reached only 14.4 years at 1 % failure in the solder-joint fatigue
+analysis (LV 124 / ZVEI 15-year cold-start collective), against 15. `F1001` is now a 1206 time-lag fuse, Bel
+0685T3000-01 (3 A, 63 V at 50 A, AEC-Q compliant): it carries 2.40 A continuously at 25 °C and 2.28 A at 125 °C,
+1.76 times the worst case at 10.5 V, so the hot-car trip of P3 cannot happen at all. The trade-off is that it does
+not reset; it only opens on sustained TVS conduction or a hard short, and the vehicle build feeds the board through
+the PSU board's surge stopper. The pulse, inrush and breaking-capacity checks are in
+[POWER_SPEC.md](POWER_SPEC.md) (fuse checks below the transient table).
 
 ### 2.4 Start-up
 

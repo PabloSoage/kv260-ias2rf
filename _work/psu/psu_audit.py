@@ -161,15 +161,21 @@ def main():
                          "worst_W": round(p, 4), "rating_W": pr, "ok": ok})
             if not ok:
                 issues.append(f"{ref} {value}: {p:.3f} W of {pr} W")
-    # the two sense shunts (LR2512, 2 W and 3 W at LCSC): R1 carries the inductor current, worst 15.9 A peak and
-    # about 14.6 A rms at 4.3 V in boost (psu_design.json); R2 the input current, at most its 17.2 A limit
-    for ref, i_rms, pr in (("R1", 14.6, 2.0), ("R2", 17.2, 3.0)):
+    # the sense shunts (Rev09 G6, solder-joint fatigue): R1 RLPL12FEGMR002, 1225 wide terminal, 3 W; R2 and R30 two
+    # Vishay WSLP12066L000FEA (1206, 6 mOhm, 1 W at 70 C, derated linearly to 0 at 170 C [V]) in parallel. R1 carries
+    # the inductor current, worst 15.9 A peak and about 14.6 A rms at 4.3 V in boost (psu_design.json); R2 || R30 the
+    # input current, at most its 17.2 A limit, each taking half plus 5 % for unequal sharing (1 % parts, copper) [E].
+    # Rule as before: at most half the rated power; and, new, within the rating derated to a 95 C board
+    # (psu_thermal.json, 6.0 V weak battery case): 1 W x (170 - 95) / 100 = 0.75 W for the WSLP1206
+    for ref, i_rms, pr, pd in (("R1", 14.6, 3.0, 3.0), ("R2", 17.2 / 2 * 1.05, 1.0, 0.75),
+                               ("R30", 17.2 / 2 * 1.05, 1.0, 0.75)):
         r = ohms(S.PARTS[ref][1])
         pw = i_rms * i_rms * r
-        rows.append({"ref": ref, "what": f"{S.PARTS[ref][1]} shunt at {i_rms} A", "worst_W": round(pw, 3),
-                     "rating_W": pr, "ok": pw <= 0.5 * pr})
-        if pw > 0.5 * pr:
-            issues.append(f"{ref}: {pw:.2f} W of {pr} W")
+        ok = pw <= 0.5 * pr and pw <= pd
+        rows.append({"ref": ref, "what": f"{S.PARTS[ref][1]} shunt at {i_rms:.2f} A", "worst_W": round(pw, 3),
+                     "rating_W": pr, "rating_95C_W": pd, "ok": ok})
+        if not ok:
+            issues.append(f"{ref}: {pw:.2f} W of {pr} W ({pd} W at 95 C)")
     for ref, (vds, vgs) in FET.items():
         pins = S.PINS[ref]
         d, s_ = (pins["2"], pins["3"]) if "D2PAK" in S.PARTS[ref][0] else (pins["5"], pins["1"])

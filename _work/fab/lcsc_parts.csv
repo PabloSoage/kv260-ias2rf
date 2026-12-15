@@ -85,7 +85,7 @@ HB blue,LED_0402_1005Metric,1,C434447,SZYY0402B,Yongyu Photoelectric,-40℃~+85�
 +1V8_D green,LED_0402_1005Metric,1,C5476329,150040VS73240,Wurth Elektronik,-40℃~+85℃ 120° 20mA 2V 50mcd 570nm 572nm Discrete Diode Green Water Clear 0402 LED Indication - Discrete ROHS,extended,3217,2026-12-04,
 +1V0 green,LED_0402_1005Metric,1,C5476329,150040VS73240,Wurth Elektronik,-40℃~+85℃ 120° 20mA 2V 50mcd 570nm 572nm Discrete Diode Green Water Clear 0402 LED Indication - Discrete ROHS,extended,3217,2026-12-04,
 PESD1CAN,SOT-23,1,C343993,PESD1CAN,BORN,-55℃~+125℃ 12pF 2 24V 26.7V 280W@8/20us 48V 500nA 6A Bidirectional ESD IEC 61000-4-2、IEC 61000-4-5、IEC 61000-4-4 SOT-23 ESD and Surge Protection (TVS/ESD) ROHS,extended,122772,2026-12-04,
-PTC 2A hold,Fuse_1812_4532Metric,1,C143954,mSMD200-24V,TECHFUSE,-40℃~+85℃ 100A 100mΩ 200A 20mΩ 24V 4A 800mW 8s 1812 Resettable Fuses ROHS,extended,1073,2026-12-04,
+3A T 63V,Fuse_1206_3216Metric,1,C5456894,0685T3000-01,Bel Fuse,"-55℃~+125℃ 3A 63V 50A Slow Blow Surface Mount Fuse 1206, AEC-Q compliant",extended,5134,2026-12-16,F1001 (G6 solder fatigue: replaces the 1812 PTC)
 PTC 0.5A hold,Fuse_1206_3216Metric,1,C20799,SMD1206P050TF,RUILON(Shenzhen Ruilongyuan Elec),-40℃~+85℃ 0.8mm 1.9mm 100ms 150mΩ 1A 3.6mm 35A 400mA 600mW 6V 700mΩ 1206 Resettable Fuses ROHS,extended,13344,2026-12-04,
 PTC 0.2A hold,Fuse_0805_2012Metric,1,C516070,JK-SMD0805-020-30V,Jinrui Electronic Materials Co.,-40℃~+85℃ 1.2mm 1.5mm 2.2mm 200mA 20ms 30V 4.5Ω 40A 500mA 500mW 500mΩ 0805 Resettable Fuses ROHS,extended,484800,2026-12-04,
 220R@100MHz,L_0603_1608Metric,5,C304314,HCB1608KF-221T20,TAI-TECH,-55℃~+125℃ 1 100mΩ 220Ω@100MHz 2A ±25% 0603 Ferrite Beads ROHS,extended,785300,2026-12-04,

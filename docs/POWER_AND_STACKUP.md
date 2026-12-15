@@ -103,7 +103,7 @@ budget is the clock, as drawn: the ADCLK948 (330 mA max) and the Si549 (153 mA) 
 ADCLK944 (165 mA) and a TCXO (20 mA), see [CLOCK_SPEC.md](CLOCK_SPEC.md). Then, when the radar
 ADC sheet was drawn, the AD8352 drivers moved from `+3V3_A` to 5 V, the only supply their
 datasheet characterises (Table 1) and the one AERIS-10 uses; there are four of them, two per ADC
-([ADC_RADAR_SPEC.md](ADC_RADAR_SPEC.md), [ADC_SDR_SPEC.md](ADC_SDR_SPEC.md)). The jack, the PTC and the
+([ADC_RADAR_SPEC.md](ADC_RADAR_SPEC.md), [ADC_SDR_SPEC.md](ADC_SDR_SPEC.md)). The jack, the input fuse and the
 reverse-polarity MOSFET want ≥ 1.0 A, and 2 A costs nothing extra.
 
 **Rev08 single power entry ([POWER_SPEC.md](POWER_SPEC.md) §1.4):** `J1001` (`5 A` rating) and `L1004` (`6 A` rating)

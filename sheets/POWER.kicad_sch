@@ -6629,7 +6629,7 @@
 				)
 			)
 		)
-		(property "Value" "PTC 2A hold"
+		(property "Value" "3A T 63V"
 			(at 58.42 80.01 90)
 			(effects
 				(font
@@ -6637,7 +6637,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
 			(at 58.42 76.2 90)
 			(hide yes)
 			(effects

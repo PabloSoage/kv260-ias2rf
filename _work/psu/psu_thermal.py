@@ -61,8 +61,9 @@ PARTS = {
     "L1": ((15.0, 12.5), 2.0, 155, "MDA1870 (with self-heating) [E] winding to pads"),
     "L2": ((10.0, 5.0), 3.0, 155, "MDA1365 [E]"),
     "L3": ((10.0, 5.0), 3.0, 155, "MDA1365 [E]"),
-    "R1": ((6.3, 3.2), 10.0, 155, "2512 sense resistor [E]"),
-    "R2": ((6.3, 3.2), 10.0, 155, "2512 sense resistor [E]"),
+    "R1": ((3.2, 6.4), 10.0, 170, "1225 wide-terminal sense resistor [E]"),
+    "R2": ((3.2, 1.6), 15.0, 170, "1206 sense resistor (WSLP1206), half of the input current [E]"),
+    "R30": ((3.2, 1.6), 15.0, 170, "1206 sense resistor (WSLP1206), half of the input current [E]"),
     "C17": ((10.0, 10.0), 5.0, 105, "EEE-FK1J101P, 105 C rated (life halves each 10 C above)"),
     "C18": ((10.0, 10.0), 5.0, 105, "EEE-FK1J101P"),
 }
@@ -77,7 +78,7 @@ def losses(vin, pout):
     ef = D.efuses()
     out = {"Q1": m * r1 / (r1 + r2), "Q2": m * r2 / (r1 + r2), "Q3": l["Q2"], "Q4": l["Q3"], "Q5": l["Q4"],
            "Q6": l["Q5"], "U2": l["U2 drivers + LDO"], "L1": l["L1 copper"] + l["L1 core"],
-           "L2": l["L2 filter"] * 1.5 / 2.38, "L3": l["L2 filter"] * 0.88 / 2.38, "R1": l["R_CS"], "R2": l["R_ISNS"],
+           "L2": l["L2 filter"] * 1.5 / 2.38, "L3": l["L2 filter"] * 0.88 / 2.38, "R1": l["R_CS"], "R2": l["R_ISNS"] / 2, "R30": l["R_ISNS"] / 2,
            "C17": l["C_IN ESR"] / 2, "C18": l["C_IN ESR"] / 2,
            "U3": ef["loss_W"]["U3 at 1.13 A"], "U4": ef["loss_W"]["U4 at 3.19 A"]}
     return out, op

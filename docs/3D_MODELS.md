@@ -34,7 +34,7 @@ All **26** missing or broken functional component instances (across **14** uniqu
 | **Third-Party Vendor Cache (outside Git)** | `../kv260-ias2rf/_work/mech/cache/models3d/` | 7 EasyEDA / LCSC fetched `.wrl` + `.step` pairs (`easyeda2kicad` v1.0.1) whose upstream license terms prevent direct repo redistribution |
 
 > [!NOTE]
-> For EasyEDA-sourced parts (`T701`/`T801`/`T802`, `Y401`, `F1001`, `L1001`–`L1030`, `J1001`, `J101`–`J102`, `J1201`), [mapping.json](../mech/models3d/mapping.json) points to the `.wrl` file because `easyeda2kicad`'s raw `.step` exports retain an internal `AXIS2_PLACEMENT_3D` construction Z-offset, whereas the `.wrl` geometry is pre-normalized to `Z = 0.00 mm` at the board surface. Both `.wrl` and `.step` remain cached side-by-side in `_work/mech/cache/models3d/`.
+> For EasyEDA-sourced parts (`T701`/`T801`/`T802`, `Y401`, `L1001`–`L1030`, `J1001`, `J101`–`J102`, `J1201`), [mapping.json](../mech/models3d/mapping.json) points to the `.wrl` file because `easyeda2kicad`'s raw `.step` exports retain an internal `AXIS2_PLACEMENT_3D` construction Z-offset, whereas the `.wrl` geometry is pre-normalized to `Z = 0.00 mm` at the board surface. Both `.wrl` and `.step` remain cached side-by-side in `_work/mech/cache/models3d/`.
 
 ---
 
@@ -52,7 +52,6 @@ All **26** missing or broken functional component instances (across **14** uniqu
 | `U901`–`U904` | `M3SWA2-34DR+` | `MiniCircuits_DQ3005` | `WQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step` (KiCad 10) | `repo` | `0, 0, 0` | `0, 0, 0` | Pin-1 dot matches silkscreen circle; all 16 RF switch pads aligned |
 | `T701`, `T801`, `T802` | `ADT2-1T+` | `Mini-Circuits_CD542_H2.84mm` | `SMD-6_L7.9-W5.6-P2.54-LS7.0-BL.wrl` (LCSC `C3304975`, `ADT1.5-17+` CD542) | `cache` | `0, 0, 0` | `0, 0, 0` | Exact CD542 height (`2.84 mm`) & 6-lead span (`7.87 mm`) seated flush on pads |
 | `Y401` | `Si549` XO | `Oscillator_SMD_SI570_SI571_Standard` | `OSC-SMD_8P-L7.0-W5.0-BL.wrl` (LCSC `C2027087`, `Si570` 7050-8P) | `cache` | `0, 0, 0` | `0, 0, 0` | 7.0×5.0 mm 8-pad crystal/XO envelope (`H = 1.65 mm`) |
-| `F1001` | `PTC 2A hold` | `Fuse_1812_4532Metric` | `F1812_L4.5-W3.2-H1.0.wrl` (LCSC `C369174`) | `cache` | `0, 0, 0` | `0, 0, 0` | 4.5×3.2 mm 1812 fuse seated on pads |
 | `L1001`, `L1010`, `L1020`, `L1030` | `SRP7028A-*` | `L_Bourns_SRP7028A_7.3x6.6mm` | `IND-SMD_SRP7028A-8R2M.wrl` (LCSC `C2041815`) | `cache` | `0, 0, 0` | `0, 0, 0` | Centered inside silkscreen & gold pads (`H = 2.80 mm`) |
 | `J1001` | `12V IN` (`PJ-102AH`) | `BarrelJack_CUI_PJ-102AH_Horizontal` | `DC-IN-TH_PJ-102AH.wrl` (LCSC `C3096093`) | `cache` | `2.25, -3.0, 0` | `0, 0, 180` | Barrel opening faces `-X` board edge; all 3 TH pins pass cleanly through plated slots |
 | `J101`, `J102` | `BM20B(0.8)-34DP` | `J-BM20B(0.8)-34DP` | `CONN-SMD_34P-P0.40_BM20B-0.8-34DP-0.4V-51.wrl` (LCSC `C424540`) | `cache` | `0, 0, 0` | `0, 0, 0` | Bottom-side IAS1/MIPI B2B plugs centered in silkscreen & 34 pads |

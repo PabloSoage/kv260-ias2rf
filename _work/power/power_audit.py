@@ -3,7 +3,7 @@
 Rev08 power audit (18 November 2026): can anything on the board be damaged, or run outside its rating, by its own
 supplies, by the vehicle's supply, or by the boards it is wired to? This version checks the board with the audit's
 fixes (docs/AUDIT_Rev08.md): U1002 TPS563201 (3 A), U1006 at 1.85 V, +1V0 at 1.017 V, +2V8_RF (LP5907-2.8), F1001
-2.0 A hold, U1506 TCAN3403-Q1, and the Pmod and FPGA_IRQ gated in the gateware.
+(now a 3 A time-lag 1206 fuse, Rev09 G6), U1506 TCAN3403-Q1, and the Pmod and FPGA_IRQ gated in the gateware.
 
     python _work/power/power_audit.py          # about 20 s; writes docs/sim/power_*.png and docs/sim/power_audit.json
 
@@ -14,11 +14,11 @@ Eight checks, all from datasheet figures (marked [V]) or stated engineering esti
   2  windows     each rail's set point with its regulator's reference tolerance, the divider's 1 % resistors, ripple,
                  load step and copper drop, against the recommended range and the absolute maximum of every part on it
   3  headroom    each LDO's worst-case input minus its worst-case output, against its maximum dropout
-  4  input       input current against the battery voltage (9-16 V), and the input PTC's hold current against temperature
+  4  input       input current against the battery voltage (9-16 V), and the input fuse's continuous rating against temperature
   5  start-up    a behavioural transient of every rail from the moment 12 V is applied: soft-starts, UVLOs, LDOs
                  tracking their inputs; checked against the 7-series power-up rule and the converters' input limits
   6  transients  ISO 7637-2 pulses 1, 2a, 3a, 3b, ISO 16750-2 load dump (suppressed and not), jump start and reverse
-                 battery through the input stage as drawn (PTC, SMCJ33CA, LM74502-Q1 with back-to-back FETs, SMBJ18CA,
+                 battery through the input stage as drawn (fuse, SMCJ33CA, LM74502-Q1 with back-to-back FETs, SMBJ18CA,
                  the +12V capacitors and the board as a constant-power load)
   7  faults      the board's outward supplies shorted: bias tee, GPS, fan; and what each limiter lets through
   8  backpower   the lines that cross to the KV260 or the USB host, when one side is powered and the other is not
@@ -207,35 +207,35 @@ def check_headroom():
     RESULT["headroom"] = rows
 
 
-# ------------------------------------------------------------------------------------------------ 4. input and PTC
-# Polymer PTC hold-current derating for an 1812 part [E: Littelfuse 1812L series table; the fitted C142805 is
-# generic and gives no table]. Ambient of the part itself: inside the enclosure, beside the jack.
-PTC_T = np.array([-40, -20, 0, 23, 40, 50, 60, 70, 85])
-PTC_K = np.array([1.47, 1.30, 1.15, 1.00, 0.88, 0.81, 0.74, 0.66, 0.55])
-PTC_HOLD = 2.0          # mSMD200-24V since the audit (P3); it was 1.5 A
+# ------------------------------------------------------------------------------------------------ 4. input and fuse
+# F1001: Bel 0685T3000-01 (C1T series, 1206 time-lag, 3 A, 63 V AC/DC at 50 A, 50 mOhm cold, 1.64 A2s melting at
+# 10 In) since G6 (solder fatigue of the 1812 PTC). Bel C1T datasheet (Jan 2019): run continuously at no more than
+# 80 % of rating at 25 C, then the temperature re-rating curve (100 % to 25 C, about 97 % at 85 C, 95 % at 125 C) [V].
+# Ambient of the part itself: inside the enclosure, beside the jack.
+FUSE_T = np.array([-55, 25, 85, 125])
+FUSE_K = np.array([1.00, 1.00, 0.97, 0.95])
+FUSE_RATING = 3.0
+FUSE_USE = 0.80
+FUSE_I2T = 1.64         # A2s, nominal melting at 10 In [V]
 
 
 def check_input(i12t, i12w):
-    hdr("4. INPUT CURRENT against the battery voltage, and F1001 (PTC 2.0 A hold, mSMD200-24V) against its temperature")
+    hdr("4. INPUT CURRENT against the battery voltage, and F1001 (3 A time-lag fuse, 0685T3000-01) against its temperature")
     vin = np.linspace(9, 16, 71)
     # the input stage is a constant-power load above the LMR33630's dropout; the buck's efficiency improves a
     # little at low input [E], ignored (pessimistic at 16 V, slightly optimistic at 9 V)
     p_t, p_w = 12 * i12t / 1000, 12 * i12w / 1000
     it, iw = p_t / vin, p_w / vin
-    hold = PTC_HOLD * np.interp([25, 40, 50, 56, 60, 70, 85], PTC_T, PTC_K)
-    for T, h in zip([25, 40, 50, 56, 60, 70, 85], hold):
-        print("  PTC at %2d C holds %.2f A   (board at 12 V: %.2f A typical, %.2f A worst; at 10.5 V: %.2f / %.2f A)"
+    temps = [25, 40, 56, 70, 85, 105, 125]
+    cont = FUSE_RATING * FUSE_USE * np.interp(temps, FUSE_T, FUSE_K)
+    for T, h in zip(temps, cont):
+        print("  fuse at %3d C carries %.2f A continuously (board at 12 V: %.2f A typical, %.2f A worst; at 10.5 V: %.2f / %.2f A)"
               % (T, h, p_t / 12, p_w / 12, p_t / 10.5, p_w / 10.5))
-    # temperature at which the PTC would trip, worst case at 12 V and at 10.5 V
-    tt = np.linspace(-40, 85, 1251)
-    k = np.interp(tt, PTC_T, PTC_K) * PTC_HOLD
-    trip12 = float(tt[np.argmax(k < p_w / 12)]) if (k < p_w / 12).any() else 'never (85+)'
-    trip105 = float(tt[np.argmax(k < p_w / 10.5)]) if (k < p_w / 10.5).any() else 'never (85+)'
-    tripT = float(tt[np.argmax(k < p_t / 12)]) if (k < p_t / 12).any() else 'never (85+)'
-    print("  worst-case load trips the PTC above %s C at 12 V and above %s C at 10.5 V; typical load above %s C"
-          % (trip12, trip105, tripT))
-    RESULT["input"] = dict(p_typ_w=round(p_t, 2), p_worst_w=round(p_w, 2), ptc_hold_a=PTC_HOLD, ptc_trip_c_worst_12v=trip12,
-                           ptc_trip_c_worst_10v5=trip105, ptc_trip_c_typ_12v=tripT)
+    margin = float(cont[-1] / (p_w / 10.5))
+    print("  worst-case load at 10.5 V against the 125 C continuous rating: %.2fx" % margin)
+    RESULT["input"] = dict(p_typ_w=round(p_t, 2), p_worst_w=round(p_w, 2), fuse_rating_a=FUSE_RATING,
+                           fuse_continuous_a_25c=round(float(cont[0]), 2), fuse_continuous_a_125c=round(float(cont[-1]), 2),
+                           i_worst_10v5_a=round(p_w / 10.5, 3), margin_125c=round(margin, 2))
     return vin, it, iw
 
 
@@ -402,7 +402,7 @@ def input_stage(kind, p_load=13.4, p_kv=11.0):
     d1003 = TVS(38.65, 53.3, 28.2, 1500.0)    # SMCJ33CA: VBR 36.7-40.6, VC 53.3 V at 28.2 A, 1500 W 10/1000 us [V]
     d1001 = TVS(21.05, 29.2, 20.5, 600.0)     # SMBJ18CA: VBR 20.0-22.1, VC 29.2 V at 20.5 A, 600 W [V]
     d_smaj16 = TVS(18.75, 26.0, 15.4, 400.0)  # SMAJ16A on KV260 input: VBR 17.8-19.7 V [V]
-    L, r_l1004, rptc = 1.0e-6 + 50e-9, 0.016, 0.040
+    L, r_l1004, rptc = 1.0e-6 + 50e-9, 0.016, 0.050      # F1001 0685T3000-01: 50 mOhm cold [V]
     cvinj, cin, c12, ckv = 10e-9, 100e-9, 0.5 * (47e-6 + 10e-6 + 0.22e-6), 47e-6
     ron_adp = 2 * 0.0135
     ron_kv = 0.0135 + 0.031                   # Q1010 DMT10H015LFG (13.5 mOhm) + U1010 TPS26631 (31 mOhm) [V]
@@ -423,7 +423,7 @@ def input_stage(kind, p_load=13.4, p_kv=11.0):
 
     n = int(t_end / dt)
     rec = dict(t=[], vsrc=[], vinj=[], vin=[], v12=[], vkv=[], fet=[], kv_on=[])
-    e1003 = e1001 = e_smaj16 = p1003 = p1001 = vds_max = q1010_vds_max = 0.0
+    e1003 = e1001 = e_smaj16 = p1003 = p1001 = vds_max = q1010_vds_max = i2t_f1001 = if_max = 0.0
     pk = dict(vinj_max=-1e9, vinj_min=1e9, vin_max=-1e9, vin_min=1e9,
               v12_max=-1e9, v12_min=1e9, vkv_max=-1e9, vkv_min=1e9)
     keep = max(1, n // 4000)
@@ -520,9 +520,13 @@ def input_stage(kind, p_load=13.4, p_kv=11.0):
         il = (il + a_l * (vs - x0)) / den
         vinj, vin, v12, vkv = x0, x1, x2, x3
         if t < 0:
+            i_f0 = (vinj - vin) * g_ptc
             continue
         i3, i1, ismj = d1003.i(vin), d1001.i(v12), d_smaj16.i(vkv)
         e1003 += abs(vin * i3) * dt; e1001 += abs(v12 * i1) * dt; e_smaj16 += abs(vkv * ismj) * dt
+        # F1001 pulse I2t: the part above the steady load current before the pulse (i_f0)
+        if_max = max(if_max, abs((vinj - vin) * g_ptc))
+        i2t_f1001 += max(((vinj - vin) * g_ptc) ** 2 - i_f0 ** 2, 0.0) * dt
         p1003 = max(p1003, abs(vin * i3)); p1001 = max(p1001, abs(v12 * i1))
         if not fet_on:
             vds_max = max(vds_max, abs(vin - v12))
@@ -539,7 +543,7 @@ def input_stage(kind, p_load=13.4, p_kv=11.0):
     arr = {k: np.array(x) for k, x in rec.items()}
     return arr, dict(vds_max=vds_max, q1010_vds_max=q1010_vds_max,
                      e1003=e1003, e1001=e1001, e_smaj16=e_smaj16,
-                     p1003=p1003, p1001=p1001,
+                     p1003=p1003, p1001=p1001, i2t_f1001=i2t_f1001, if1001_max=if_max,
                      u1010_ovp_tripped=ovp_tripped,
                      u1010_ovp_time_us=(round(ovp_trip_us, 2) if ovp_trip_us is not None else None),
                      **pk)
@@ -572,8 +576,9 @@ def check_transients():
               % (kind, r["vinj_max"], r["vinj_min"], r["vin_max"], r["vin_min"],
                  r["v12_min"], r["v12_max"], r["vkv_min"], r["vkv_max"], ovp_s, r["q1010_vds_max"],
                  r["e1003"], lim3, "PASS" if ok else "FAIL"))
+        print("      F1001 peak %.1f A, pulse I2t %.4f A2s = %.1f %% of its %.2f A2s melting I2t" % (r["if1001_max"], r["i2t_f1001"], 100 * r["i2t_f1001"] / FUSE_I2T, FUSE_I2T))
         r.update(kind=kind, ok=bool(ok), u1010_ok=bool(u1010_ok), smaj16_ok=bool(smaj16_ok),
-                 d1003_limit_j=lim3, d1001_limit_j=lim1)
+                 d1003_limit_j=lim3, d1001_limit_j=lim1, f1001_i2t_pct=round(100 * r["i2t_f1001"] / FUSE_I2T, 2))
         rows.append({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
     print("  limits: LMR33630 +12V<36V; LM74502 +-65V; DMT10H015LFG 100V; U1010 IN_SYS -60..+67V (75V 10ms); KV260 SMAJ16A <16V steady [V]")
 
@@ -672,10 +677,11 @@ def figures(lt, lw, vin, it, iw, runs, traces):
     ax[0].set_xticks(x, [f"{r}\n{RATING[r][0]}" for r in rails], fontsize=7, rotation=35, ha="right")
     ax[0].set_ylabel("load / regulator rating (%)"); ax[0].set_title("Regulator use"); ax[0].legend(fontsize=7)
     ax[1].plot(vin, it, label="typical", c="#2a78b5"); ax[1].plot(vin, iw, label="worst case", c="#c0392b")
-    for T, ls in ((25, "-"), (56, "--"), (70, ":")):
-        ax[1].axhline(PTC_HOLD * np.interp(T, PTC_T, PTC_K), c="k", ls=ls, lw=0.8)
-        ax[1].text(15.0, PTC_HOLD * np.interp(T, PTC_T, PTC_K) + 0.02, f"PTC hold at {T} C", fontsize=7)
-    ax[1].set_xlabel("input voltage (V)"); ax[1].set_ylabel("input current (A)"); ax[1].set_title("Input current against F1001's hold current")
+    for T, ls in ((25, "-"), (125, ":")):
+        ic = FUSE_RATING * FUSE_USE * np.interp(T, FUSE_T, FUSE_K)
+        ax[1].axhline(ic, c="k", ls=ls, lw=0.8)
+        ax[1].text(15.0, ic + 0.02, f"fuse continuous (80 %) at {T} C", fontsize=7)
+    ax[1].set_xlabel("input voltage (V)"); ax[1].set_ylabel("input current (A)"); ax[1].set_title("Input current against F1001's continuous rating")
     ax[1].legend(fontsize=7); ax[1].grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "power_budget_ptc.png"), dpi=130); plt.close(fig)
 

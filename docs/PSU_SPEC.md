@@ -24,7 +24,7 @@ its bound.
 ```
 J1 -> D1 SMCJ100A + D2 SMCJ24A (in series, opposed: +111 V / -27 V clamp)
    -> U1 LTC4364-2: Q1 IPB048N15N5 (150 V pass FET, clamps B0 at 48 V), Q2 BSC040N10NS5 (ideal diode)
-   -> B0 (47 uF + 2 x 4.7 uF) -> L3 0.47 uH -> B (2 x 4.7 uF) -> L2 1.0 uH -> R2 3 mOhm (input current limit)
+   -> B0 (47 uF + 2 x 4.7 uF) -> L3 0.47 uH -> B (2 x 4.7 uF) -> L2 1.0 uH -> R2 || R30 3 mOhm (input current limit)
    -> VIN (4 x 4.7 uF + 2 x 100 uF, the filter's damping)
    -> U2 LM5177 four-switch buck-boost: Q3/Q4 BSC0805LS, R1 2 mOhm, L1 2.2 uH, Q5/Q6 BSC026N04LS -> +12V
    -> U3 TPS26631 (2.0 A) -> J2 -> the adapter's J1001
@@ -60,7 +60,8 @@ with the earthed monitor ([AUDIT_Rev08](AUDIT_Rev08.md) section 6.3). With this 
 | `Q3`, `Q4` | Infineon BSC0805LS (C534374) | Input half bridge: 100 V, 8.5 mOhm at 4.5 V gate drive (the LM5177 drives at 5 V) |
 | `Q5`, `Q6` | Infineon BSC026N04LS (C3039672) | Output half bridge: 40 V, 3.6 mOhm at 4.5 V |
 | `L1` | KOHERelec MDA1870-2R2M (C3015590) | 2.2 uH, saturation 35 A against a 29.3 A worst peak limit, 1.8 mOhm, AEC-Q200 |
-| `R1`, `R2` | 2 mOhm, 3 mOhm 2512 | Peak current 19.3 / 25 / 29.3 A; input current 16.3 / 16.7 / 17.2 A |
+| `R1` | Ralec RLPL12FEGMR002 (C7463342) | 2 mOhm 1 %, 1225 wide terminal, 3 W: peak current 19.3 / 25 / 29.3 A. Rev09 G6: replaces a 2512 that reached 12.0 years at 1 % failure in the solder-joint fatigue analysis (15-year cold-start collective); the Kelvin taps (`CSA`, `CSB` filters) meet its long pads at their inner edges |
+| `R2`, `R30` | 2 x Vishay WSLP12066L000FEA (C2090290) in parallel | 6 mOhm 1 %, 1206, 1 W at 70 C each: 3 mOhm, input current 16.3 / 16.7 / 17.2 A. Rev09 G6: replaces a 3 mOhm 2512 (12.0 years); no 3 mOhm wide-terminal part is stocked at LCSC. Mirrored side by side between `L2` and `C18` (moved 0.6 mm right), the `B2` sense via at equal distance from both |
 | `U1` | Analog Devices LTC4364HMS-2 (C580875) | Surge stopper with ideal diode: 4 to 80 V, -40 V reverse, regulates its output during a load dump instead of absorbing it |
 | `Q1` | Infineon IPB048N15N5 (C536509) | 150 V, 4.8 mOhm, D2PAK: the pass device; SOA at 40 V about 2.5 A DC at 25 C case [V] |
 | `Q2` | Infineon BSC040N10NS5 (C534334) | 100 V, 4 mOhm: reverse input and no back-feed while cranking |
@@ -239,7 +240,7 @@ from right to left, the outputs bottom left, so the three cables leave one edge.
 
 DRC with the zones refilled and schematic parity: 0 errors, 0 unconnected (the warnings left are silkscreen
 clipped at the edge and the mounting holes' library copy). ERC 0. Fabrication: `_work/psu/psu_fab.py` (Gerbers,
-drill, BOM of 65 lines and 102 parts, every one with an LCSC code, CPL) into `fab/`.
+drill, BOM of 65 lines and 103 parts, every one with an LCSC code, CPL) into `fab/`.
 
 3-D bodies: KiCad's own where its library ships them. `J1` is a stand-in built from its footprint's outline
 (`_work/mech/xt30pw_model.py`), `J2`/`J3` the adapter's VH model, and the SON-8 MOSFETs and the electrolytics use
@@ -308,8 +309,13 @@ Checked on 19 November 2026, against the data sheets and the simulated extremes:
 - **Every part's voltage against its rating** (ceramics at 80 %, electrolytics at 85 %): the highest are `C6`, `C17`,
   `C18` (63 V electrolytics, 52 V for the 400 ms of a load dump: 83 %), `C1` and `C3` (100 V, 63 %), `Q1` (150 V,
   77 V across it in the clamp: 51 %), `Q2` (100 V, 54 V in a negative pulse: 54 %).
-- **Every resistor's dissipation**: the shunts `R1` (2 W part) 0.43 W and `R2` (3 W) 0.89 W at their worst currents;
-  the dividers under 40 mW.
+- **Every resistor's dissipation**: the shunt `R1` (3 W part) 0.43 W at its worst current; `R2` and `R30` 0.49 W each at
+  the 17.2 A limit (half the current plus 5 % for unequal sharing [E]), against 1 W and against 0.75 W derated to a
+  95 C board (Vishay: linear from 70 to 170 C [V]); at the hottest steady case (6.0 V weak battery, 97 C) 0.13 W
+  each. The dividers under 40 mW.
+- **Input current limit with two shunts.** The sense voltage is taken across the pair, so the limit follows their
+  parallel value: 1 % parts keep 3 mOhm within 1 %. Unequal copper to the two parts moves the effective value by a
+  few percent [E], widening the 16.3 to 17.2 A limit to roughly 16.0 to 17.6 A, still under the 20 A fuse at the battery (`J1`).
 - **The simulation** (section 4.4): after `U1` the bus never passes 48.2 V; `Q1` takes at most 18.9 J (cranking
   Level II, within its SOA averaged over 1 ms); the TVS pair at most 0.19 J (rated 1500 W for 1 ms); no part is
   overstressed in any event.

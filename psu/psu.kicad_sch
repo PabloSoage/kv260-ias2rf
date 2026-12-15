@@ -12772,7 +12772,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3m"
+		(property "Value" "6m"
 			(at 453.39 115.57 0)
 			(effects
 				(font
@@ -12781,7 +12781,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 450.85 114.3 0)
 			(hide yes)
 			(effects
@@ -12822,6 +12822,137 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 458.47 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "93258b5f-05e1-4563-a9cf-7b65fd620585")
+		(property "Reference" "R30"
+			(at 461.01 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "6m"
+			(at 461.01 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 458.47 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 458.47 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 458.47 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e000ebaf-cb88-47fe-9fce-fd5f20f7c7c6")
+		)
+		(pin "2"
+			(uuid "808ff00b-b2e5-4ee7-b302-7dd68f3b9274")
+		)
+		(instances
+			(project "psu"
+				(path "/0f198b06-c3e6-556f-baa3-1d098eb5817f"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 458.47 110.49) (xy 458.47 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54ac0d34-5f77-4741-b543-a73191f63073")
+	)
+	(wire
+		(pts
+			(xy 458.47 107.95) (xy 461.01 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6340bb74-7eca-4043-9393-ee65be9082ae")
+	)
+	(label "B2"
+		(at 461.01 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad901e1f-e10e-42ac-a9c3-8eff94284954")
+	)
+	(wire
+		(pts
+			(xy 458.47 118.11) (xy 458.47 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d7d7f9c-24dd-48c3-bca8-e76cff4efb32")
+	)
+	(wire
+		(pts
+			(xy 458.47 120.65) (xy 461.01 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84bf12a4-6458-4624-9964-cfe93eabd15d")
+	)
+	(label "VIN"
+		(at 461.01 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0dc8cbfd-9893-4b24-acc3-773ee3508266")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -17649,7 +17780,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+		(property "Footprint" "Resistor_SMD:R_1225_3264Metric"
 			(at 27.94 312.42 0)
 			(hide yes)
 			(effects

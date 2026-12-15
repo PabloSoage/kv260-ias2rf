@@ -6497,11 +6497,11 @@
 			)
 		)
 	)
-	(footprint "Resistor_SMD:R_2512_6332Metric"
+	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
 		(uuid "1a16d83f-574d-45d8-b8f7-aefd50aff3f7")
-		(at 193 110 90)
-		(descr "Resistor SMD 2512 (6332 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(at 191.85 110 90)
+		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
 			(at 4.580 -0.000 0)
@@ -6513,7 +6513,7 @@
 				)
 			)
 		)
-		(property "Value" "3m"
+		(property "Value" "6m"
 			(at 0 2.63 90)
 			(layer "F.Fab")
 			(effects
@@ -6540,45 +6540,105 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.177064 -1.71)
-			(end 2.177064 -1.71)
+			(start -0.727064 -0.91)
+			(end 0.727064 -0.91)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
+			(uuid "ae2539b9-565b-4d74-8921-f6a62304eb84")
 		)
 		(fp_line
-			(start -2.177064 1.71)
-			(end 2.177064 1.71)
+			(start -0.727064 0.91)
+			(end 0.727064 0.91)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
+			(uuid "61a7b089-7732-4c46-ad9a-aff7ec17b154")
 		)
 		(fp_rect
-			(start -3.83 -1.93)
-			(end 3.83 1.93)
+			(start -2.28 -1.13)
+			(end 2.28 1.13)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
+			(uuid "1e0329a9-64a4-4836-855a-c197ced62195")
 		)
 		(fp_rect
-			(start -3.15 -1.6)
-			(end 3.15 1.6)
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
+			(uuid "db807802-a739-4858-a58a-527cdca2eec6")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
+			(layer "F.Fab")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+			(uuid "03f482b8-aaac-4b46-9615-cdf89bd0112c")
+		)
+		(pad "1" smd roundrect
+			(at -1.4625 0 90)
+			(size 1.125 1.75)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.222222)
+			(net "/B2")
+			(uuid "5c35f871-5df0-40e6-9bdc-4b85821d49c3")
+		)
+		(pad "2" smd roundrect
+			(at 1.4625 0 90)
+			(size 1.125 1.75)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.222222)
+			(net "/VIN")
+			(uuid "244c1560-21b8-4192-ada9-579901301736")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "2cb50bfc-b5f3-4bf0-ab86-e5b45e775aa7")
+		(at 194.15 110 90)
+		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
+		(property "Reference" "R30"
+			(at 4.580 -0.000 0)
+			(layer "F.SilkS")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.150)
+				)
+			)
+		)
+		(property "Value" "6m"
+			(at 0 2.63 90)
 			(layer "F.Fab")
 			(effects
 				(font
@@ -6587,24 +6647,93 @@
 				)
 			)
 		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/93258b5f-05e1-4563-a9cf-7b65fd620585")
+		(sheetname "/")
+		(sheetfile "psu.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.727064 -0.91)
+			(end 0.727064 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "74c81e5c-232c-4c90-b405-79557556bd41")
+		)
+		(fp_line
+			(start -0.727064 0.91)
+			(end 0.727064 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7dadddfe-1ffe-4988-8086-b5362bee506e")
+		)
+		(fp_rect
+			(start -2.28 -1.13)
+			(end 2.28 1.13)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a102c333-8638-4089-b849-886426b37388")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "cdbbaff4-f67d-44f9-88e5-09a263bdb2e8")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+			(uuid "ad95151c-0760-4a17-a7dd-4153391fc3a1")
+		)
 		(pad "1" smd roundrect
-			(at -2.9625 0 90)
-			(size 1.225 3.35)
+			(at -1.4625 0 90)
+			(size 1.125 1.75)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.204082)
+			(roundrect_rratio 0.222222)
 			(net "/B2")
-			(uuid "45c574a4-f441-4eff-96b8-6fc2396dd02a")
+			(uuid "35c9478d-66b2-4ffd-9cb8-2735a91af1c0")
 		)
 		(pad "2" smd roundrect
-			(at 2.9625 0 90)
-			(size 1.225 3.35)
+			(at 1.4625 0 90)
+			(size 1.125 1.75)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.204082)
+			(roundrect_rratio 0.222222)
 			(net "/VIN")
-			(uuid "d967a46d-e3f8-4f8d-bfef-d1ce7de843bb")
+			(uuid "a7a5c2a5-c212-4c3f-92c2-bdfe11ba7ece")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6619,7 +6748,7 @@
 	(footprint "Capacitor_SMD:CP_Elec_10x10"
 		(layer "F.Cu")
 		(uuid "92f79d9b-5dcf-49d2-85db-55cf9d4407ed")
-		(at 201.5 109)
+		(at 202.1 109)
 		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 10.0x10.0mm")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C18"
@@ -8665,11 +8794,11 @@
 			)
 		)
 	)
-	(footprint "Resistor_SMD:R_2512_6332Metric"
+	(footprint "Resistor_SMD:R_1225_3264Metric"
 		(layer "F.Cu")
 		(uuid "e149b994-fda3-4730-9501-f2f63100f60c")
 		(at 191.5 151.5 270)
-		(descr "Resistor SMD 2512 (6332 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(descr "Resistor SMD 1225 (3264 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://www.koaspeer.com/pdfs/WK73S.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
 			(at -4.580 0.000 0)
@@ -8708,71 +8837,76 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.177064 -1.71)
-			(end 2.177064 -1.71)
+			(start -0.502064 -3.26)
+			(end 0.502064 -3.26)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
+			(uuid "dc732a30-65e2-4094-a044-e54f94b3b056")
 		)
 		(fp_line
-			(start -2.177064 1.71)
-			(end 2.177064 1.71)
+			(start -0.502064 3.26)
+			(end 0.502064 3.26)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
+			(uuid "41984dbf-f6a8-4699-9cce-9d9c26268393")
 		)
 		(fp_rect
-			(start -3.83 -1.93)
-			(end 3.83 1.93)
+			(start -2.23 -3.48)
+			(end 2.23 3.48)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
+			(uuid "3c5db14e-ec28-4c83-8980-1cb299bf7868")
 		)
 		(fp_rect
-			(start -3.15 -1.6)
-			(end 3.15 1.6)
+			(start -1.55 -3.15)
+			(end 1.55 3.15)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
+			(uuid "b637d1a6-2b18-417c-a263-0149748bee3a")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.78 0.78)
+					(thickness 0.12)
 				)
 			)
+			(uuid "4fe885ef-94ce-408d-a409-d3242ce91dd6")
 		)
 		(pad "1" smd roundrect
-			(at -2.9625 0 270)
-			(size 1.225 3.35)
+			(at -1.325 0 270)
+			(size 1.3 6.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.204082)
+			(roundrect_rratio 0.192308)
 			(net "/SW1")
-			(uuid "cc259ab6-e5c2-4871-801b-543df2c40310")
+			(uuid "26d8dc36-f654-4697-b844-03af1bf3b4fd")
 		)
 		(pad "2" smd roundrect
-			(at 2.9625 0 270)
-			(size 1.225 3.35)
+			(at 1.325 0 270)
+			(size 1.3 6.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.204082)
+			(roundrect_rratio 0.192308)
 			(net "/LX")
-			(uuid "471918d9-7603-4393-b4e3-1054c0c27960")
+			(uuid "dfae4b21-87ce-4273-8344-08eb24e6f49e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1225_3264Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19358,7 +19492,7 @@
 		)
 		(polygon
 			(pts
-				(xy 187.4 102.5) (xy 190.9 102.5) (xy 190.9 111.2) (xy 194.4 111.2) (xy 194.4 115.3) (xy 187.4 115.3)
+				(xy 187.4 102.5) (xy 190.9 102.5) (xy 190.9 110.6) (xy 195.1 110.6) (xy 195.1 115.3) (xy 187.4 115.3)
 			)
 		)
 	)
@@ -19402,7 +19536,7 @@
 		)
 		(polygon
 			(pts
-				(xy 189.8 140.2) (xy 200.2 140.2) (xy 200.2 142) (xy 202.4 142) (xy 202.4 149.6) (xy 189.8 149.6)
+				(xy 188.1 140.2) (xy 200.2 140.2) (xy 200.2 142) (xy 202.4 142) (xy 202.4 150.9) (xy 188.1 150.9)
 			)
 		)
 	)
@@ -19424,7 +19558,7 @@
 		)
 		(polygon
 			(pts
-				(xy 183.8 151.8) (xy 193.6 151.8) (xy 193.6 166.2) (xy 183.8 166.2)
+				(xy 183.8 151.8) (xy 194.9 151.8) (xy 194.9 166.2) (xy 183.8 166.2)
 			)
 		)
 	)
@@ -19581,6 +19715,54 @@
 				(xy 100 100) (xy 210 100) (xy 210 170) (xy 100 170)
 			)
 		)
+	)
+	(segment
+		(start 190.3 148)
+		(end 190.3 150.6)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "/SW1")
+		(uuid "12733ca7-27c7-4bc6-93d9-bec55deaf2ea")
+	)
+	(segment
+		(start 190.5 148.2)
+		(end 190.5 150.6)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "/SW1")
+		(uuid "66352f4c-35a1-4621-b487-b98263308552")
+	)
+	(via
+		(at 187.6 152.6)
+		(size 0.5)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "/LX")
+		(uuid "e31197f4-2df6-4073-a5a6-4356f911c89c")
+	)
+	(segment
+		(start 187.6 152.6)
+		(end 188.5 152.4)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "/LX")
+		(uuid "9fc24af2-0158-4144-9ca6-806533a98dc5")
+	)
+	(segment
+		(start 187.9 114.8)
+		(end 193 112.7)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/B2")
+		(uuid "e006ca65-2c63-481f-bf08-f971402e3ad9")
+	)
+	(via
+		(at 193 112.7)
+		(size 0.5)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "/B2")
+		(uuid "588181db-ff1d-4321-b614-1f1838577de9")
 	)
 	(zone
 		(net "GND")
@@ -20622,27 +20804,11 @@
 	)
 	(segment
 		(start 190.1 150.4)
-		(end 190.1 153.3)
+		(end 187.6 152.6)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "/LX")
 		(uuid "54cdfe17-4f49-55c5-bf86-ff65cde7260e")
-	)
-	(segment
-		(start 190.1 153.3)
-		(end 190.5 153.7)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/LX")
-		(uuid "da235134-c9c6-5f65-b755-f334faaff20c")
-	)
-	(segment
-		(start 190.5 153.7)
-		(end 190.5 154.1)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "/LX")
-		(uuid "1695fcc3-e288-5c1d-86b6-45d51e752a96")
 	)
 	(segment
 		(start 188 145.2)
@@ -23157,28 +23323,12 @@
 		(uuid "c16aab3e-38b9-5afa-a733-3e8fe492d3ae")
 	)
 	(via
-		(at 190.1 153.3)
-		(size 0.5)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "/LX")
-		(uuid "1ad15cae-2d04-5e2f-ac6d-20f78f734584")
-	)
-	(via
 		(at 175.9 141.7)
 		(size 0.5)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "/B2")
 		(uuid "98d29df2-3eb3-5c38-9c4b-89037323fdfc")
-	)
-	(via
-		(at 187.9 114.8)
-		(size 0.5)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "/B2")
-		(uuid "e75d575a-4e78-54b8-a5df-90d57979a7f4")
 	)
 	(via
 		(at 175 141.7)
