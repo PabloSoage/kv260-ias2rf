@@ -155,7 +155,7 @@ MMBT3904,SOT-23,4,C916374,MMBT3904,JSMSEMI,-55℃~+150℃ 1 NPN 100 200mA 250mW 
 24,R_0402_1005Metric,2,C270625,0402WGF240JTCE,UNI-ROYAL(Uniroyal Elec),-55℃~+155℃ 24Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,extended,121553,2026-12-04,
 20k,R_0402_1005Metric,1,C25765,0402WGF2002TCE,UNI-ROYAL(Uniroyal Elec),-55℃~+155℃ 20kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,basic,2875915,2026-12-04,
 120,R_0402_1005Metric,3,C25079,0402WGF1200TCE,UNI-ROYAL(Uniroyal Elec),-55℃~+155℃ 120Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,basic,2971402,2026-12-04,
-33,R_0402_1005Metric,4,C25105,0402WGF330JTCE,UNI-ROYAL(Uniroyal Elec),-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,basic,4449734,2026-12-04,
+33,R_0402_1005Metric,18,C25105,0402WGF330JTCE,UNI-ROYAL(Uniroyal Elec),-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,basic,4449734,2026-12-04,
 10k 1%,R_0402_1005Metric,1,C25744,0402WGF1002TCE,UNI-ROYAL(Uniroyal Elec),-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,basic,26417210,2026-12-04,
 1.91k 1%,R_0402_1005Metric,1,C2998115,FRC0402F1911TS,FOJAN,-55℃~+155℃ 1.91kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,extended,41617,2026-12-04,
 3.83k,R_0402_1005Metric,2,C3025681,ERJ2RKF3831X,PANASONIC,-55℃~+155℃ 100mW 3.83kΩ 50V Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS,extended,16782,2026-12-04,
@@ -238,5 +238,5 @@ TCAN3403DDFRQ1,SOT-23-8,1,C35926232,TCAN3403DDFRQ1,Texas Instruments,-40℃~+150
 Si549 LVPECL 3V3 pinout C,Oscillator_SMD_SI570_SI571_Standard,1,,,,,,,2026-12-04,Si549 ordering codes are built per configuration at Skyworks; not a catalogue part
 25MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,1,C1985412,ABM8AIG-25.000MHZ-12-2Z-T3,Abracon LLC,-40℃~+125℃ 12pF 25MHz 50Ω ±20ppm ±50ppm SMD3225-4P Crystals ROHS,extended,6398,2026-12-04,
 26MHz 1XXD26000MAA,OSC-SMD_4P-L2.0-W1.6-BL,1,C135223,1XXD26000MAA,KDS Daishinku,-40℃~+85℃ 1.5mA 1.7V~3.6V 26MHz ±1.5ppm SMD2016-4P Temperature Compensated Crystal Oscillators (TCXO) ROHS,extended,15455,2026-12-04,
-PESD3V3T1BL-Q,D_SOD-882,1,C20235783,PESD3V3T1BL-QYL,Nexperia,"AEC-Q101 bidirectional ESD, 3.3 V stand-off, 4.7 V breakdown, 20 pF, DFN1006-2 (SOD-882)",extended,0,2026-12-15,"D1530 (GPS PPS, G6-04). 0 in stock on 15 Dec: order ahead. PESD3V3T1BLYL (C552527, 8207 in stock) is the same part without AEC-Q101"
+PESD3V3L1UL,D_SOD-882,15,C282557,"PESD3V3L1UL,315",Nexperia,"AEC-Q101 unidirectional ESD, 3.3 V stand-off, 34 pF, 11 V clamp, DFN1006-2 (SOD-882)",extended,122889,2026-12-15,"D1530 (GPS PPS, G6-04) and D1111 to D1124 (J1103, G6-01)"
 PESD2ETH1GT-Q,SOT-23,1,C20235764,PESD2ETH1GT-QR,Nexperia,"AEC-Q101 OPEN Alliance 100/1000BASE-T1 ESD, 2 lines, 24 V stand-off, 1.8 pF, SOT-23",extended,13410,2026-12-15,"D1201 (J1201 MDI, G6-02)"

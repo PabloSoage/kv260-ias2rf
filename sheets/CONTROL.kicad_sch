@@ -11,6 +11,172 @@
 		(comment 1 "XC7A50T-2FTG256C Front-End FPGA, DP83TG720S-Q1 1000BASE-T1 PHY & ADAR1000 SPI")
 	)
 	(lib_symbols
+		(symbol "Device:D_TVS"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_TVS"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bidirectional transient-voltage-suppression diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode TVS thyrector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_TVS_0_1"
+				(polyline
+					(pts
+						(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_TVS_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Power_Protection:NUP2105L"
 			(pin_names
 				(hide yes)
@@ -21980,7 +22146,7 @@
 		)
 		(uuid "c6f631f6-d213-5003-b051-a524df89b6ce")
 	)
-	(label "ADAR1_CS"
+	(label "ADAR1_CS_J"
 		(at 695.96 134.62 180)
 		(effects
 			(font
@@ -21990,7 +22156,7 @@
 		)
 		(uuid "e3775f12-9d43-546f-93f1-83133ae57173")
 	)
-	(label "ADAR1_TX_LOAD"
+	(label "ADAR1_TX_LOAD_J"
 		(at 718.82 134.62 0)
 		(effects
 			(font
@@ -22000,7 +22166,7 @@
 		)
 		(uuid "1d9f8eb6-0e25-5150-8d67-1bc603553f88")
 	)
-	(label "ADAR1_RX_LOAD"
+	(label "ADAR1_RX_LOAD_J"
 		(at 695.96 137.16 180)
 		(effects
 			(font
@@ -22010,7 +22176,7 @@
 		)
 		(uuid "15698bb7-7aa6-5a71-a4c2-7c7b9ecb6bef")
 	)
-	(label "ADAR1_TR"
+	(label "ADAR1_TR_J"
 		(at 718.82 137.16 0)
 		(effects
 			(font
@@ -22020,7 +22186,7 @@
 		)
 		(uuid "0872ebd8-09e6-56f3-b1fc-2ec4c03355c7")
 	)
-	(label "ADAR2_CS"
+	(label "ADAR2_CS_J"
 		(at 695.96 139.7 180)
 		(effects
 			(font
@@ -22060,7 +22226,7 @@
 		)
 		(uuid "80224e84-efdf-5013-acf8-aef6e8b9c675")
 	)
-	(label "ADAR3_CS"
+	(label "ADAR3_CS_J"
 		(at 695.96 144.78 180)
 		(effects
 			(font
@@ -22100,7 +22266,7 @@
 		)
 		(uuid "b87f5784-132d-5a58-8d46-ed2ff75ad4b9")
 	)
-	(label "ADAR4_CS"
+	(label "ADAR4_CS_J"
 		(at 695.96 149.86 180)
 		(effects
 			(font
@@ -22140,7 +22306,7 @@
 		)
 		(uuid "ef7bd982-5113-5cac-b8a1-42f8264cb1ba")
 	)
-	(label "ADAR5_CS"
+	(label "ADAR5_CS_J"
 		(at 695.96 154.94 180)
 		(effects
 			(font
@@ -22180,7 +22346,7 @@
 		)
 		(uuid "f9d77f3f-a6d6-56fc-aa39-80c307b968dd")
 	)
-	(label "ADAR6_CS"
+	(label "ADAR6_CS_J"
 		(at 695.96 160.02 180)
 		(effects
 			(font
@@ -22220,7 +22386,7 @@
 		)
 		(uuid "038316a9-8549-5f01-8fa6-6bd6ccfa6f4f")
 	)
-	(label "ADAR7_CS"
+	(label "ADAR7_CS_J"
 		(at 695.96 165.1 180)
 		(effects
 			(font
@@ -22260,7 +22426,7 @@
 		)
 		(uuid "7d7a8461-5288-596b-9ff9-249c6d61ee76")
 	)
-	(label "ADAR8_CS"
+	(label "ADAR8_CS_J"
 		(at 695.96 170.18 180)
 		(effects
 			(font
@@ -22300,7 +22466,7 @@
 		)
 		(uuid "2542d060-2c49-5108-937f-da7e757c7618")
 	)
-	(label "ADAR_SCLK"
+	(label "ADAR_SCLK_J"
 		(at 695.96 175.26 180)
 		(effects
 			(font
@@ -22310,7 +22476,7 @@
 		)
 		(uuid "2999da58-fef7-52df-bd98-f5362e9e1bd1")
 	)
-	(label "ADAR_SDIO"
+	(label "ADAR_SDIO_J"
 		(at 695.96 177.8 180)
 		(effects
 			(font
@@ -22320,7 +22486,7 @@
 		)
 		(uuid "c4966927-4754-5494-8bd1-164dd9a03f27")
 	)
-	(label "ADAR_SDO"
+	(label "ADAR_SDO_J"
 		(at 695.96 180.34 180)
 		(effects
 			(font
@@ -49611,5 +49777,2245 @@
 		(at 751.84 447.04 90)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "50c74f61-b94d-4702-8900-6423ec49c564")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 64.77 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d098d94f-c4df-46b4-bbb2-f5059a6c8ccf")
+		(property "Reference" "D1111"
+			(at 736.60 63.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 66.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "e44247be-4cf6-407d-bd98-959cb587daec")
+		)
+		(pin "2"
+			(uuid "72799f7c-2552-4cc7-8d3d-413fc67ecbde")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b226655a-694b-4ca8-935c-1ba87fd27b08")
+		(property "Reference" "R1141"
+			(at 751.84 63.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 66.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "9ecf78f7-64e6-49dd-93b0-2e880ed342a7")
+		)
+		(pin "2"
+			(uuid "5b156864-1ee2-4f35-a4f2-82b32b194e22")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1141")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "fb91fc42-b7b2-43ec-aa58-70d215a6ad73")
+		(property "Reference" "#PWR2715"
+			(at 736.60 67.31 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 69.85 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 68.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 68.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 68.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "43037d03-ad94-45c3-8b9b-d94d1939e5e3")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2715")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR1_CS_J"
+		(at 734.06 60.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b018eba6-7b97-41e3-a02d-dd6f0c43acd1")
+	)
+	(label "ADAR1_CS_J"
+		(at 749.30 60.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "694f759c-325d-4a42-bae4-09751042ae37")
+	)
+	(label "ADAR1_CS"
+		(at 749.30 68.58 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "dbc6a9fb-dcb0-4cf8-96fa-ded6d1d0efbb")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 64.77 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f83f03e9-6159-4895-a261-a1d47431325a")
+		(property "Reference" "D1112"
+			(at 787.40 63.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 66.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "c6deffde-f061-40c0-b456-3de29f91ddce")
+		)
+		(pin "2"
+			(uuid "17f43b50-1191-417d-a909-79fd1aed8dec")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6e8b5f54-671b-4221-9297-0c5d60a1b10b")
+		(property "Reference" "R1142"
+			(at 802.64 63.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 66.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "7550e6c7-7935-45db-a212-61eb87820afb")
+		)
+		(pin "2"
+			(uuid "6e729a98-6ef7-4b28-9241-3924fa047e2b")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1142")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "3dd12e14-8fb0-4cb2-ac15-cfc384fd4fb7")
+		(property "Reference" "#PWR2716"
+			(at 787.40 67.31 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 69.85 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 68.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 68.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 68.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "2f68b6ac-a4a9-487d-a5af-cdc0d93d2e34")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2716")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR2_CS_J"
+		(at 784.86 60.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "15f66634-1985-4b0f-abfc-aa78a4dec717")
+	)
+	(label "ADAR2_CS_J"
+		(at 800.10 60.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "8fe99df2-80e1-480d-a3da-d63d1b6695ac")
+	)
+	(label "ADAR2_CS"
+		(at 800.10 68.58 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "89e28d7c-6ff6-40c5-a380-c93439eef554")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 90.17 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa9a9f4c-456b-4547-9387-e07130e50e83")
+		(property "Reference" "D1113"
+			(at 736.60 88.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 91.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "55bde03b-217c-4360-9d33-e8ee97d6aa56")
+		)
+		(pin "2"
+			(uuid "84dbd495-9109-435c-8cd2-bf2b5c9280d7")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1113")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "219e3f6a-0634-4a55-8d3e-9d0c4345b73e")
+		(property "Reference" "R1143"
+			(at 751.84 88.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 91.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "f5c09325-955c-43fb-ba62-d1ce2adc6300")
+		)
+		(pin "2"
+			(uuid "3b8a48d9-3008-407e-b60b-bc640ec45fca")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1143")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "87ef3617-a871-419b-97cb-dfc3bd1f5039")
+		(property "Reference" "#PWR2717"
+			(at 736.60 92.71 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 95.25 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 93.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 93.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 93.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "c7c2212e-ec1d-40d5-893c-c3293522fbca")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2717")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR3_CS_J"
+		(at 734.06 86.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "a13a3518-f98b-4c28-8e77-b29b91ef25bb")
+	)
+	(label "ADAR3_CS_J"
+		(at 749.30 86.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "e2325842-b0f5-4254-96af-a1055129bb37")
+	)
+	(label "ADAR3_CS"
+		(at 749.30 93.98 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "c16549e5-ae42-49b0-98d9-9a20958b686d")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 90.17 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7de0b60f-4291-41c6-8ed2-f4157a174f24")
+		(property "Reference" "D1114"
+			(at 787.40 88.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 91.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "f603d34a-06c0-4653-a310-e633bdbe173e")
+		)
+		(pin "2"
+			(uuid "09f9a03f-3fec-4028-bbc8-5b6dbf226724")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "92a42ed4-8f12-4d1f-9948-c1391e9fbe38")
+		(property "Reference" "R1144"
+			(at 802.64 88.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 91.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 90.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "49b4a79b-1321-448c-84a0-cbe384522fe9")
+		)
+		(pin "2"
+			(uuid "c1ade523-3ca1-468f-ba92-22fd7599391f")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1144")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "5f213711-3d04-4418-b463-cb69262402e3")
+		(property "Reference" "#PWR2718"
+			(at 787.40 92.71 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 95.25 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 93.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 93.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 93.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "83e289a6-b83a-4016-a641-18a47a8140a9")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2718")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR4_CS_J"
+		(at 784.86 86.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "4c6cf2ed-ea05-443a-83c3-c7c683171210")
+	)
+	(label "ADAR4_CS_J"
+		(at 800.10 86.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "527b0b4f-471c-4aee-b6f6-6a127e874161")
+	)
+	(label "ADAR4_CS"
+		(at 800.10 93.98 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "f0dfcdad-b525-4e01-bc52-64d2b460ad1c")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 115.57 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "072a6558-078d-4ada-81bf-db25662cd881")
+		(property "Reference" "D1115"
+			(at 736.60 114.30 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 116.84 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "b2168d30-184b-45c7-a971-b2f4d55471a3")
+		)
+		(pin "2"
+			(uuid "a0118587-6329-45be-90fd-511591fa9162")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1115")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ac72107-5dc8-4805-87bd-0d2048ddbff9")
+		(property "Reference" "R1145"
+			(at 751.84 114.30 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 116.84 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "0b187cb8-62d8-42c7-b0cb-a76be7a1e9bc")
+		)
+		(pin "2"
+			(uuid "e0b82ed5-7ffe-4c87-8b56-574a401781cd")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1145")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "350ae69f-733a-4907-a6b0-7bfceca3ce62")
+		(property "Reference" "#PWR2719"
+			(at 736.60 118.11 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 120.65 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 119.38 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 119.38 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 119.38 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "d9fce419-9b3b-4831-bba6-11309b804d69")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2719")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR5_CS_J"
+		(at 734.06 111.76 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "ac968941-93d8-4c96-9613-78e9077f7bff")
+	)
+	(label "ADAR5_CS_J"
+		(at 749.30 111.76 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "f006c1ad-f0fe-43e8-9aa3-68048829586a")
+	)
+	(label "ADAR5_CS"
+		(at 749.30 119.38 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b8d13af1-2996-44b5-b8f4-d860cd042755")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 115.57 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3b57a7b9-1ffe-421b-a843-6f7adb066a7f")
+		(property "Reference" "D1116"
+			(at 787.40 114.30 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 116.84 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "1a7377f8-f6dc-4004-9738-01b975898e94")
+		)
+		(pin "2"
+			(uuid "8868af72-0de9-4c20-bcb3-5ef49a2acad9")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1116")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8e3a27d3-165c-4330-8eec-222a0c980ee2")
+		(property "Reference" "R1146"
+			(at 802.64 114.30 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 116.84 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "a716a1ca-0e5a-4d8d-b4de-0452f7c63337")
+		)
+		(pin "2"
+			(uuid "a849a76a-c2f8-44d3-9399-c4cb6e0b41ab")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1146")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0feaabe9-2dd1-4926-abdb-49091f008c43")
+		(property "Reference" "#PWR2720"
+			(at 787.40 118.11 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 120.65 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 119.38 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 119.38 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 119.38 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "df11d18a-278c-4c6c-95ad-c718dcc17669")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2720")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR6_CS_J"
+		(at 784.86 111.76 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b001f1f9-988d-4cb9-a8e6-d31c23b9d408")
+	)
+	(label "ADAR6_CS_J"
+		(at 800.10 111.76 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "3ab630a0-7390-487b-8476-8cfd0e61c036")
+	)
+	(label "ADAR6_CS"
+		(at 800.10 119.38 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "02ae7818-3c99-4272-9622-877c82f5bfff")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 140.97 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "862184db-7504-4dbb-8330-fe0beee85aaa")
+		(property "Reference" "D1117"
+			(at 736.60 139.70 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 142.24 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "1d6c00d8-a3d5-42bd-98f8-40428e5b5743")
+		)
+		(pin "2"
+			(uuid "2de3b32d-c5d8-476a-9a48-48a6634e0a9c")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1117")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "684a1f9f-cbb9-41b9-b626-8187ce3847c9")
+		(property "Reference" "R1147"
+			(at 751.84 139.70 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 142.24 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "d332d31a-3e9e-4c7a-a898-e3bf85ad7481")
+		)
+		(pin "2"
+			(uuid "2ee89aa4-58cd-4b49-9845-54c1c6dc7f14")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1147")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "25f1372e-dc96-47be-9594-42d99b618131")
+		(property "Reference" "#PWR2721"
+			(at 736.60 143.51 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 146.05 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 144.78 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 144.78 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 144.78 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "05dbe27c-e0b2-46ed-a147-0a7d9b840af0")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2721")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR7_CS_J"
+		(at 734.06 137.16 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "8adb3113-5e28-4d85-b919-7613de0db858")
+	)
+	(label "ADAR7_CS_J"
+		(at 749.30 137.16 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b38ab5ef-bd3a-4b6b-9776-44ff429d9592")
+	)
+	(label "ADAR7_CS"
+		(at 749.30 144.78 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "80b717de-eaa5-4ab9-9bda-745fec65c2d0")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 140.97 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "65e7fb5b-4bcf-4cee-8fb7-2ab395203c1d")
+		(property "Reference" "D1118"
+			(at 787.40 139.70 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 142.24 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "b311574e-033d-4b3b-91e4-93f86a50298d")
+		)
+		(pin "2"
+			(uuid "2562ddc1-fe93-4be3-94ad-86bc6119311d")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1fa7bc0e-494d-4e0b-81f4-49a38f51be99")
+		(property "Reference" "R1148"
+			(at 802.64 139.70 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 142.24 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 140.97 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "4db97e36-4e9e-43a8-8962-60fb65c94378")
+		)
+		(pin "2"
+			(uuid "a7b4f629-b0e1-4519-bca6-68ac49998bd5")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1148")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f2f6da27-06d4-42d7-84fd-7d3758098f98")
+		(property "Reference" "#PWR2722"
+			(at 787.40 143.51 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 146.05 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 144.78 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 144.78 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 144.78 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "55ee96b8-2697-4f52-863c-601e8757ed09")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2722")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR8_CS_J"
+		(at 784.86 137.16 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "bbebfcaa-6463-4c1e-9593-87497e52d9d2")
+	)
+	(label "ADAR8_CS_J"
+		(at 800.10 137.16 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "46e15260-1eac-4992-9d10-6f1942329390")
+	)
+	(label "ADAR8_CS"
+		(at 800.10 144.78 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "663410c9-7c42-46c2-aeac-02f0046ad537")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 166.37 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b54e97e1-b429-4eea-b1ce-00579db675fc")
+		(property "Reference" "D1119"
+			(at 736.60 165.10 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 167.64 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "5ebeae65-b648-4c80-a27b-517843de468f")
+		)
+		(pin "2"
+			(uuid "22355fe6-1e34-403a-a3b5-db6c99df1115")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "72dd4ea6-0be9-4791-8434-412dcadd6bdb")
+		(property "Reference" "R1149"
+			(at 751.84 165.10 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 167.64 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "9c84a7b2-22f9-45e9-b5a6-6bc68c74a996")
+		)
+		(pin "2"
+			(uuid "6dd34807-6fc6-4bff-b205-02a7a88c0d3d")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1149")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "23a80931-ed93-4ae2-ab60-ac1540d86492")
+		(property "Reference" "#PWR2723"
+			(at 736.60 168.91 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 171.45 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 170.18 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 170.18 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 170.18 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "1cbf037c-51e1-43b2-a86f-436c5c8d37bd")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2723")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR_SCLK_J"
+		(at 734.06 162.56 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "1a4c2201-5622-4cd0-aaba-3234cf0887e7")
+	)
+	(label "ADAR_SCLK_J"
+		(at 749.30 162.56 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "a131418e-b67c-4044-ab30-be085910e884")
+	)
+	(label "ADAR_SCLK"
+		(at 749.30 170.18 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "be156f52-11a6-4f8f-84e8-0a2af90c3cde")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 166.37 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f7f7163f-d683-4cf8-b11a-7f51793df845")
+		(property "Reference" "D1120"
+			(at 787.40 165.10 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 167.64 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "257cbd7d-1097-414c-84ac-bcf5a972022e")
+		)
+		(pin "2"
+			(uuid "82064e18-65ae-490d-8acd-dcd925037fb6")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5fc32478-bbb1-4f22-b060-fc517373d715")
+		(property "Reference" "R1150"
+			(at 802.64 165.10 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 167.64 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 166.37 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "f223f5d5-a450-4512-a177-93d415fc4930")
+		)
+		(pin "2"
+			(uuid "ab605a99-617d-4342-a1cc-787ddd3958cd")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1150")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "ae6823b2-4d45-4b96-a46f-29429df015da")
+		(property "Reference" "#PWR2724"
+			(at 787.40 168.91 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 171.45 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 170.18 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 170.18 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 170.18 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "3c58d204-1fd7-40f4-ad77-c4bd88a0d9ea")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2724")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR_SDIO_J"
+		(at 784.86 162.56 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "961699e7-de50-4b5f-9cff-6ed4268c41bd")
+	)
+	(label "ADAR_SDIO_J"
+		(at 800.10 162.56 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "20f6c22a-1479-40a6-800f-e327c97c754c")
+	)
+	(label "ADAR_SDIO"
+		(at 800.10 170.18 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "bd00abcd-9ae6-45ce-8f0e-d7a91d3a1a33")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 191.77 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "59d967be-108a-4653-94b9-8b0fc6ff077a")
+		(property "Reference" "D1121"
+			(at 736.60 190.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 193.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "11af6475-dcbc-46d4-a04f-03e0c6706e92")
+		)
+		(pin "2"
+			(uuid "cec3ecca-3e07-4075-806a-b22ec98ab89c")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "454ff94f-33f5-42fb-97cd-5102ea43cbbb")
+		(property "Reference" "R1151"
+			(at 751.84 190.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 193.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "f68a469e-1809-4adf-a8df-ac0b01c85a51")
+		)
+		(pin "2"
+			(uuid "a337b5fa-b5e2-4a6a-9bd3-99e081dd096d")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1151")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "e47656df-adae-46d0-9b37-daffb3b42cfd")
+		(property "Reference" "#PWR2725"
+			(at 736.60 194.31 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 196.85 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 195.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 195.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 195.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "553e9ce8-5ed0-401e-8726-d90676049891")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2725")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR_SDO_J"
+		(at 734.06 187.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "4a1b17bb-b193-44f1-9b74-f4c6f8fb1ae6")
+	)
+	(label "ADAR_SDO_J"
+		(at 749.30 187.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "1af70671-bb6a-4766-9a3a-3f30c7713efc")
+	)
+	(label "ADAR_SDO"
+		(at 749.30 195.58 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "c4e6c47c-c00d-4ee6-b780-c9f00d5eb642")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 191.77 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9051f25-cd22-4d0b-911a-7df6a0380b81")
+		(property "Reference" "D1122"
+			(at 787.40 190.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 193.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "deef47b3-ae9e-40ba-9987-958058e6c716")
+		)
+		(pin "2"
+			(uuid "9cd4f8be-8b4f-4369-b654-195a67e1b9a9")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "134bc0a7-d3f3-46a4-b8e6-bd33fad606f3")
+		(property "Reference" "R1152"
+			(at 802.64 190.50 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 193.04 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 191.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "ad98c73e-a3a7-46dd-9d5b-69c8aa992258")
+		)
+		(pin "2"
+			(uuid "fa229c9e-212b-4214-86be-23c12becfb6b")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1152")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "049ac5ce-b428-4fcb-be1a-c95f1bab5210")
+		(property "Reference" "#PWR2726"
+			(at 787.40 194.31 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 196.85 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 195.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 195.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 195.58 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "7f7954ac-6d98-4c5f-8b02-5e595e7fb5cc")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2726")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR1_TX_LOAD_J"
+		(at 784.86 187.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "d4401462-a017-4c35-b847-35367757ed8b")
+	)
+	(label "ADAR1_TX_LOAD_J"
+		(at 800.10 187.96 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "f83747a3-32f9-49f8-bef8-9e343bb1a42d")
+	)
+	(label "ADAR1_TX_LOAD"
+		(at 800.10 195.58 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "a830aafe-f896-43c8-a617-9c79e0834e54")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 734.06 217.17 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "43ddc8c1-aebe-405f-8087-14c09333d9ff")
+		(property "Reference" "D1123"
+			(at 736.60 215.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 736.60 218.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 734.06 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 734.06 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "7a2e4bef-5535-4b3f-bfb7-b56022d9a16b")
+		)
+		(pin "2"
+			(uuid "db3047a3-1325-45ac-8b46-d99fbeeb73f8")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1123")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 749.30 217.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a1193d7-5f25-4474-9071-d38c25922099")
+		(property "Reference" "R1153"
+			(at 751.84 215.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 751.84 218.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 749.30 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 749.30 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 749.30 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "e8257b18-3069-4754-befd-dc9fbcc8535c")
+		)
+		(pin "2"
+			(uuid "7441cd35-8b60-4453-9c4f-b4a00c136ae3")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1153")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 734.06 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c2bd27ce-f6cd-4ac3-bd84-c5da61bd2193")
+		(property "Reference" "#PWR2727"
+			(at 736.60 219.71 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 736.60 222.25 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 734.06 220.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 734.06 220.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 734.06 220.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "e07dfee5-3488-4793-b35a-36ef955c2e98")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2727")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR1_RX_LOAD_J"
+		(at 734.06 213.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "27deb720-d0aa-4078-9e29-fdcad9d3ccc2")
+	)
+	(label "ADAR1_RX_LOAD_J"
+		(at 749.30 213.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "8ee26bf4-0ec4-4002-a163-b711849b4497")
+	)
+	(label "ADAR1_RX_LOAD"
+		(at 749.30 220.98 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "409f2c9d-2e55-4878-85fd-ecf6895200da")
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 784.86 217.17 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ead6017-bbdd-41e7-9cc4-101a295c847a")
+		(property "Reference" "D1124"
+			(at 787.40 215.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "PESD3V3L1UL"
+			(at 787.40 218.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 784.86 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "ESD clamp at J1103, AEC-Q101, 3.3 V stand-off (G6-01)"
+			(at 784.86 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "dc71812b-1b89-49f7-8b6e-e0c894679d51")
+		)
+		(pin "2"
+			(uuid "f5a58aca-bcb8-4137-8902-c1c7f72b78c0")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "D1124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 800.10 217.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1f08e4c-a34c-4fa1-978d-6de85e8c61ac")
+		(property "Reference" "R1154"
+			(at 802.64 215.90 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "33"
+			(at 802.64 218.44 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 800.10 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 800.10 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "Series resistor after the J1103 ESD clamp (G6-01)"
+			(at 800.10 217.17 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "bbe6aa0d-e769-48ec-ade0-5ddca92f6491")
+		)
+		(pin "2"
+			(uuid "096d6bea-ed2e-4512-95a7-6a5a9e53646a")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "R1154")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 784.86 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "75d7171e-22fd-4757-840e-c4288833cab1")
+		(property "Reference" "#PWR2728"
+			(at 787.40 219.71 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 787.40 222.25 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 784.86 220.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 784.86 220.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 784.86 220.98 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "7d4859b8-c24f-40b8-af84-0163bbca4eca")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/bc106418-3615-506a-a32b-ff6e1a94f8d2"
+					(reference "#PWR2728")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "ADAR1_TR_J"
+		(at 784.86 213.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "39937787-9f7c-40c2-803f-c376268045e5")
+	)
+	(label "ADAR1_TR_J"
+		(at 800.10 213.36 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "93c6787d-83f9-4689-adff-679473241c48")
+	)
+	(label "ADAR1_TR"
+		(at 800.10 220.98 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "dba5a15c-e0fc-4f52-8290-58ebe29d2dc2")
 	)
 )

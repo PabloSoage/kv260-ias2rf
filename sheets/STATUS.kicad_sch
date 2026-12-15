@@ -17779,7 +17779,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PESD3V3T1BL-Q"
+		(property "Value" "PESD3V3L1UL"
 			(at 688.34 123.19 90)
 			(effects
 				(font

@@ -144,7 +144,8 @@ In the radome, a small distribution board fans the shared lines out to the eight
 - **Clock and cable length:** the SPI runs at 15.625 MHz today (`CLK_DIV` 4). A read of `SDO` sees the cable's round trip.
   - Up to 1 m, keep it.
   - Beyond 1 m, `CLK_DIV` 8 (7.8 MHz) `[E]`; set the limit from a bench measurement.
-- **Edges:** the lines leave the FPGA with no series resistor (`U1101` straight to `J1103`). If the edges ring on the cable, set `SLEW SLOW` and a lower `DRIVE` for these outputs in `xc7a50t.xdc`, or fit series resistors on the radome's receiving board.
+- **ESD and edges:** each of the 14 lines that leave the housing has a clamp and a series resistor right at `J1103`, on B.Cu: pin, PESD3V3L1UL to ground (AEC-Q101, 3.3 V stand-off, `D1111` to `D1124`), then 33 Ω (`R1141` to `R1154`), then the route to `U1101` (G6-01, [CONTROL_SPEC](CONTROL_SPEC.md) §2). The 33 Ω also slows the edges into the cable. If they still ring, set `SLEW SLOW` and a lower `DRIVE` for these outputs in `xc7a50t.xdc`.
+- **The other 21 lines** (`ADAR2` to `ADAR8` `TX_LOAD`, `RX_LOAD`, `TR`) have no clamp: they end at `J1103` and stay inside the housing. Handle the board and the ribbon at an ESD-safe bench (wrist strap, mat), and plug the ribbon before the lid goes on. Leave pins 6 to 8, 10 to 12, 14 to 16, 18 to 20, 22 to 24, 26 to 28 and 30 to 32 unwired in the ribbon's M12 end, so nothing outside can reach them.
 
 **Radome supply.** `J1103` carries no supply. Feed the ADAR boards from the PSU board with their own sealed lead
 to the radome, not through this housing: the 12 V entry here (`J1001`, `L1004`) is sized for the adapter and the
