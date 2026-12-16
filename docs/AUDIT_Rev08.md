@@ -232,7 +232,8 @@ an enclosure rated to 56 °C ambient. With the 2.0 A part the same load trips it
 
 **Rev09 follow-up (G6, solder fatigue).** The 1812 PTC reached only 14.4 years at 1 % failure in the solder-joint fatigue
 analysis (LV 124 / ZVEI 15-year cold-start collective), against 15. `F1001` is now a 1206 time-lag fuse, Bel
-0685T3000-01 (3 A, 63 V at 50 A, AEC-Q compliant): it carries 2.40 A continuously at 25 °C and 2.28 A at 125 °C,
+0685T3000-01 (3 A, 63 V at 50 A, AEC-Q compliant), which reaches 40.3 years `[V]` (re-run on the routed board, rev09
+1f8da3b; the board's lowest is now `U1201` at 18.9 years): it carries 2.40 A continuously at 25 °C and 2.28 A at 125 °C,
 1.76 times the worst case at 10.5 V, so the hot-car trip of P3 cannot happen at all. The trade-off is that it does
 not reset; it only opens on sustained TVS conduction or a hard short, and the vehicle build feeds the board through
 the PSU board's surge stopper. The pulse, inrush and breaking-capacity checks are in
