@@ -52,7 +52,7 @@ Made by `_work/rev03_clock_interface.py`, then `_work/sync_sheet_pins.py`:
 |---|---|---|
 | U401 | ADCLK948BCPZ | Datasheet Rev. B (Internet Archive, `_work/fetch_datasheets.py`) |
 | Y401 | Si549, LVPECL, 3.3 V, 5×7 mm, **pinout code C** | Datasheet Revision H. Code C is the Si570-compatible pinout, so the stock KiCad `Si570` footprint fits |
-| J401, J402 | Edge-mount SMA | On the edge the board grows towards (INTERFACE_SPEC §5.3) |
+| J401, J402 | U.FL, internal (Rev09; edge-mount SMAs until Rev08) | Beside `J903`, whose port 4 takes a reference from outside the housing (`R416`) |
 | FB401 + 25 passives | see `clock_spec.py` | Each with its source |
 
 **The Si549 is ordered configured.** Its part number encodes output format, supply, package, pinout

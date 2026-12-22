@@ -5,10 +5,10 @@
 	(uuid "6416c4db-c17e-5399-8042-ce9dd0fccd96")
 	(paper "A3")
 	(title_block
-		(title "ROUTING - 4 x M3SWA2 SPDT channel routing, IF SMAs")
+		(title "ROUTING - 4 x M3SWA2 SPDT channel routing, HFM jacks")
 		(rev "Rev09")
 		(company "KV260-IAS2RF")
-		(comment 1 "50-ohm Coplanar Waveguide RF Switch Matrix, SMAs & ESD Protection")
+		(comment 1 "50-ohm Coplanar Waveguide RF Switch Matrix, HFM Jacks & ESD Protection")
 	)
 	(lib_symbols
 		(symbol "kv260-ias2rf:M3SWA2-34DR"
@@ -4249,7 +4249,7 @@
 		)
 		(uuid "0811a7ed-99ea-5de5-ba70-f0b0d7c4f216")
 	)
-	(text "Second SDR channels: straight to their SMAs, DC-blocked."
+	(text "Second SDR channels: straight to their ports, DC-blocked."
 		(exclude_from_sim no)
 		(at 289.56 81.28 0)
 		(effects
@@ -4304,7 +4304,7 @@
 		)
 		(uuid "0bd05566-739f-5367-8d8f-e9236b53c3fc")
 	)
-	(text "3. Every SMA is DC-blocked: 'All RF-ports must be DC blocked or held at 0 V DC'."
+	(text "3. Every RF port is DC-blocked: 'All RF-ports must be DC blocked or held at 0 V DC'."
 		(exclude_from_sim no)
 		(at 289.56 154.94 0)
 		(effects

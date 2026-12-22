@@ -297,9 +297,15 @@ regressions passing in the new clock domain.
 
 ---
 
-## Rev08 (planned 16 November 2026)
+## Rev09 (December 2026)
 
-Scope approved, implementation not started: [REV08_PLAN.md](REV08_PLAN.md). The audit corrections to the
+The vehicle version: schematic, layout and fabrication files done, no tag yet. Changes in
+[history/README.md](history/README.md), results in SIGNAL_INTEGRITY §9.11 to §9.15. Still open: radiated emissions above
+50 MHz and with a remote ground, bulk current injection, the CAN choke that depends on them, and the first board.
+
+## Rev08 (planned 16 November 2026, released as `rev08` and `rev08.1`)
+
+Done; the scope as planned, in [REV08_PLAN.md](REV08_PLAN.md): The audit corrections to the
 Rev07 gateware constraints and documents; status LEDs; a debug UART with a vertical USB-C inside the box; a
 camera pass-through receptacle on IAS0; a VHF receive front end on its own (thirteenth) SMA, direct-sampled by
 the AD9484, and an RFFC5072 converter for 300 MHz – 3 GHz (170–300 MHz not covered since the Rev08 audit; originally 170 MHz – 3 GHz); the 500 MSPS capture path. Rev08 is finished only
@@ -309,7 +315,7 @@ final design (REV08_PLAN §11.1).
 ## Later phases
 
 - **SDR front-end board.** Superseded by Rev08's on-board front end (REV08_PLAN §5); dual conversion for
-  image-free coverage above 500 MHz is the Rev09 candidate (§6).
+  image-free coverage above 500 MHz stays a candidate for a later revision (§6).
 - **Integration with AERIS-10X.** Depends on the author publishing the Extended variant (B-05).
 
 ---

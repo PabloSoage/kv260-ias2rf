@@ -7,6 +7,10 @@ Four M3SWA2-34DR+ SPDT switches between the converters and the SMAs. Each conver
 default to its own chain, and on command to the other one. The second SDR channels go straight to
 their SMAs.
 
+> **Rev09.** The ten SMAs are now three HFM quads: `J901` (transmit), `J902` (HF and 14-bit receive) and `J903` (radar IF
+> and reference). The switches and the net names below are unchanged; the port of each net is in
+> [BOARD_MANUAL](BOARD_MANUAL.md). `J9xx` references of single SMAs in this document are Rev08's.
+
 | Switch | Converter | RF1 (control low, **default**) | RF2 (control high) | What RF2 enables |
 |---|---|---|---|---|
 | SW1 (U901) | `IF_RX_A`, AD9253 ch A | `SDR_RX_A` | `AERIS_IF_A` | Radar IF sampled at 14 bits |

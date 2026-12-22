@@ -2,6 +2,12 @@
 
 ## 1. Audit Summary
 
+> **Rev09 (22 December 2026).** 854 footprints. The new connectors use the project's own envelope models
+> (`_work/mech/rev09_models.py`), and so do `J1004` (Micro-Fit 43650-0200) and the PSU board's `R1` (1225), which KiCad's
+> library lacks; `U1314` uses KiCad's SOT-23-6. Without a model: 6 fiducials, 5 mounting holes, 15 test points, 2
+> solder jumpers and the walls of `SH1` and `SH2`. `_work/render_board.py` draws the board from a copy with its
+> zones refilled.
+
 > **Rev08 (17 November 2026).** The board now has **771** footprints. The Rev08 parts' land patterns came from LCSC
 > through easyeda2kicad (`_work/rev08_footprints.py`), with EasyEDA models that the library copy had dropped.
 > `_work/rev08_models.py` writes them back into the board as text: **22 parts** now have their model (`J103`, the

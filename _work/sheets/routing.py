@@ -14,7 +14,7 @@ Usage:  py _work/sheets/routing.py
 from kit import Kit
 from routing_spec import PARTS, SWITCHES, DIRECT, REFS
 
-k = Kit("ROUTING", "ROUTING - 4 x M3SWA2 SPDT channel routing, IF SMAs", PARTS, 900,
+k = Kit("ROUTING", "ROUTING - 4 x M3SWA2 SPDT channel routing, HFM jacks", PARTS, 900,
         "_work/sheets/routing.py")
 s = k.s
 
@@ -105,14 +105,14 @@ for kk, lbl, shape, name in DIRECT:
     jx = c.pin(2)[0] + 5.08
     j = k.part(f"J95{kk}", (jx, y), text_at=(jx + 3.81, y - 3.81))
     k.gnd(j.pin(2))
-s.text("Second SDR channels: straight to their SMAs, DC-blocked.", (289.56, 81.28))
+s.text("Second SDR channels: straight to their ports, DC-blocked.", (289.56, 81.28))
 
 k.notes([
     "ROUTING - how this sheet works",
     "1. Each SPDT connects a converter to its own chain (RF1, default)",
     "   or to the other one (RF2), under SW_CTRL0..3 from the FPGA.",
     "2. Supply and control networks: M3SWA2 datasheet Figure 2, per switch.",
-    "3. Every SMA is DC-blocked: 'All RF-ports must be DC blocked or held at 0 V DC'.",
+    "3. Every RF port is DC-blocked: 'All RF-ports must be DC blocked or held at 0 V DC'.",
     "4. The switches need VDD +3.3 V and VEE -3.3 V (B-03).",
     "5. Values and sources: docs/ROUTING_SPEC.md.",
 ], (289.56, 139.7))

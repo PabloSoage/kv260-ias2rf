@@ -1,6 +1,6 @@
 # KV260-IAS2RF: System Architecture
 
-> **Current Hardware & Gateware Baseline (`main`):** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB, **dedicated-pin `RTL8211FSI` 1000BASE-T Ethernet + dual-lane `IAS1` (`2.94 Gb/s` aggregate)**, active **Enclosure v2** with filtered thermal management (`HS1`–`HS5`), and **complete dual-FPGA Vivado 2026.1 gateware** ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)). Earlier architectural decisions and revision milestones (`rev01`–`rev06`) are archived in [`docs/history/README.md`](docs/history/README.md).
+> **Current Hardware & Gateware Baseline (Rev09):** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB, **dedicated-pin `DP83TG720S-Q1` 1000BASE-T1 automotive Ethernet + dual-lane `IAS1` (`2.94 Gb/s` aggregate)**, a sealed aluminium housing for the vehicle ([docs/ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md), concept), and **complete dual-FPGA Vivado 2026.1 gateware** ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)). Earlier architectural decisions and revision milestones (`rev01`–`rev08.1`) are archived in [`docs/history/README.md`](docs/history/README.md).
 
 **Adapter board for the AMD Kria KV260, with a front-end FPGA**
 **SDR chain (HF / VHF / UHF) plus a 10.5 GHz radar chain on AERIS-10**
@@ -345,7 +345,7 @@ Covers LW/MW, shortwave, **CB (26.9–27.4)** and 10 m.
 
 **Path 2: VHF/UHF by conversion**
 
-> Rev08 built a different version of this path on the board itself: direct sampling 30–170 MHz on the AD9484 and a single RFFC5072 conversion 300 MHz to 3 GHz (behind a 300 MHz HPF; 170–300 MHz is not covered), on its own SMA `J961` ([RX_VU_SPEC](docs/RX_VU_SPEC.md), [REV08_PLAN §5](docs/REV08_PLAN.md)). The table below is the original plan.
+> Rev08 built a different version of this path on the board itself: direct sampling 30–170 MHz on the AD9484 and a single RFFC5072 conversion 300 MHz to 3 GHz (behind a 300 MHz HPF; 170–300 MHz is not covered), on its own connector `J961` (an SMA in Rev08, an HFM since Rev09) ([RX_VU_SPEC](docs/RX_VU_SPEC.md), [REV08_PLAN §5](docs/REV08_PLAN.md)). The table below is the original plan.
 
 | Sub-band | LO (IF = 20 MHz) | Bands |
 |---|---|---|
@@ -508,13 +508,13 @@ VCCINT current. A sequencer or an integrated PMIC handles this cleanly.
 | `U1008` | −3.3 V charge-pump inverter | LM2663M | C | Drawn: sheets/POWER. **Reinstated.** VEE for the four RF switches, 8 mA. It had been dropped when B-03 was closed wrongly |
 | `Q1001` | Reverse-polarity protection | DMP3013SFV + 15 V zener | C | −30 V, 9.5 mΩ, VGSS ±25 V |
 | `D1001` | TVS | SMBJ15CA | C | Bidirectional, as KiCad's TVS symbol |
-| `J1001` | DC jack | PJ-102AH | C | Drawn: sheets/POWER |
+| `J1001` | 12 V input header | Molex MX150 75900-0421 (a PJ-102AH DC jack until Rev08) | C | Drawn: sheets/POWER |
 | `J8` ×2 | Hirose BM20B(0.8)-34DP | n/a | C | IAS1 functional; IAS0 mechanical and power only |
 | `H1..2` | M3 screws through the KV260's corner holes | M3 + standoff | C | `[V]` The original board's holes land on the carrier's within 5 µm (docs/INTERFACE_SPEC.md §5.3) |
 | `H3..H5` | Outer-edge supports | M3 standoff, 8 mm | C | Placed (LAYOUT §2). The board, 119 × 120 mm, overhangs the carrier by 85 mm; 7.9 mm from its underside to the plane of the KV260's feet |
 | `J1102` | Cable to the KV260's Pmod J2 | 2×6, 2.54 mm | C | Drawn: sheets/CONTROL. The Pmod's 3.3 V is not used |
 | `J1101` | JTAG | Xilinx 2×7, 2 mm (Molex 87832-1420) | C | DS593 Figure 14 |
-| `J911..J952` | IF SMAs, 10 | Edge-mount | C | Drawn: sheets/ROUTING, each DC-blocked. `J401`/`J402` are the clock SMAs |
+| `J901..J903`, `J961` | IF and RF jacks | Rosenberger HFM (FAKRA Mini), three quads and one single | C | Drawn: sheets/ROUTING and RX_VU, each port DC-blocked. `J401`/`J402`, the clock, are internal U.FLs (Rev08: ten IF SMAs `J911..J952` and two clock SMAs) |
 | `J1103` | IDC 2×20 to AERIS | n/a | X | 8 × ADAR1000 at 1.8 V; pinout in CONTROL_SPEC §2. **The AERIS end does not exist yet** |
 | ~~`U_MIX1`~~ | ~~ADL5801~~ | | **D** | Does not reach 10.5 GHz; AERIS does the mixing |
 | ~~`U_PWR3`~~ | ~~ADP151~~ | | **D** | 200 mA is not enough |

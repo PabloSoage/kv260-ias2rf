@@ -3156,7 +3156,7 @@
 		)
 		(uuid "f2531adb-a8b6-5c1d-827e-66439a5ce60b")
 	)
-	(text "CLK_SEL: FPGA open-drain. High/open = CLK1 (Si549), low = CLK0 (SMA)."
+	(text "CLK_SEL: FPGA open-drain. High/open = CLK1 (Si549), low = CLK0 (external reference)."
 		(exclude_from_sim no)
 		(at 88.9 180.34 0)
 		(effects
@@ -3200,7 +3200,7 @@
 		)
 		(uuid "ee4e66cf-d2a0-5f16-b09d-4138c1a45877")
 	)
-	(text "Q3: CLK_OUT SMA"
+	(text "Q3: CLK_OUT, U.FL J402"
 		(exclude_from_sim no)
 		(at 256.54 146.05 0)
 		(effects

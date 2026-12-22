@@ -17,7 +17,7 @@
 //!   the dump into one of two 64 KiB frame buffers, and the status block says
 //!   which one holds the latest complete frame.
 //!
-//! - **Vehicle CAN.** The PS's CAN1 (EMIO, KV260 `J9`, the adapter's TCAN330),
+//! - **Vehicle CAN.** The PS's CAN1 (EMIO, KV260 `J9`, the adapter's TCAN3403),
 //!   listen-only unless Linux asks otherwise (`kria_core::can::CanConfig`).
 //!   Every frame goes into a ring in the mailbox for Linux; the frames that
 //!   carry the road speed (the car's DBC signal) are decoded into

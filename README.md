@@ -1,21 +1,21 @@
 # KV260-IAS2RF: an RF front-end carrier for the AMD Kria KV260
 
-**Status (20 November 2026, Rev08.1): schematic and layout complete, on 8 layers. The board is fully routed, with zero
+**Status (22 December 2026, Rev09): schematic and layout complete, on 8 layers. The board is fully routed, with zero
 DRC errors and zero schematic-parity problems. It has not been fabricated, and no hardware has
-been validated.** The hardware, dual-FPGA Vivado gateware, Enclosure v2 cooling, and full-system co-simulation are complete ([Status](#status)).
+been validated.** Rev09 is the vehicle version: automotive connectors, Ethernet and part grades. Radiated emissions and immunity are only partly simulated ([Status](#status)).
 
-> **Current `main` Hardware & Gateware Baseline:** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB with dedicated-pin **1000BASE-T Ethernet (`U1201 RTL8211FSI`) + dual-lane `IAS1` (`~2.94 Gb/s` aggregate)**, failover in the dual-FPGA Vivado 2026.1 gateware ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)), `5 V` header `J1002` for filtered Enclosure v2 active cooling ([ENCLOSURE.md](docs/ENCLOSURE.md)), and `0` KiCad DRC / parity errors. Historical design evolution from initial drafts is archived in [docs/history/README.md](docs/history/README.md) and tagged `rev01` to `rev08.1`.
+> **Rev09 baseline:** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB with dedicated-pin **automotive Ethernet (1000BASE-T1, `U1201` DP83TG720S-Q1) + dual-lane `IAS1` (`~2.94 Gb/s` aggregate)**, failover in the dual-FPGA Vivado 2026.1 gateware ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)), sealed RF connectors, a sealed aluminium housing as a concept ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)), and `0` KiCad DRC / parity errors. The earlier revisions are archived in [docs/history/README.md](docs/history/README.md) and tagged `rev01` to `rev08.1`; Rev09 has no tag yet.
 
 ![The board, 3D render](docs/img/board_iso.png)
 
-**Explore it in 3-D:** [pablosoage.github.io/kv260-ias2rf](https://pablosoage.github.io/kv260-ias2rf/). Turn the board, the KV260 and the enclosure, open the case, hover a part to see what it is and what it does, and look at the board layer by layer.
+**Explore it in 3-D:** [pablosoage.github.io/kv260-ias2rf](https://pablosoage.github.io/kv260-ias2rf/). Turn the board, the KV260 and the enclosure, open the case, hover a part to see what it is and what it does, and look at the board layer by layer. The explorer still shows Rev08.1.
 
 An adapter board for the **AMD Kria KV260 Vision AI Starter Kit**. It plugs into the KV260's IAS1
 camera connector and carries the converters, a common clock and a front-end FPGA. It serves two
 signal chains:
 
 - **Software-defined radio**: HF to 30 MHz directly; FM, airband, VHF/UHF amateur bands, PMR446 and ADS-B
-  through the on-board VHF/UHF front end on its own SMA, 30 MHz to 3 GHz ([RX_VU_SPEC](docs/RX_VU_SPEC.md)).
+  through the on-board VHF/UHF front end on its own connector, 30 MHz to 3 GHz (170 to 300 MHz not covered) ([RX_VU_SPEC](docs/RX_VU_SPEC.md)).
   Receive, and transmit on the bands a licence covers.
 - **Radar at 10.5 GHz**: the IF of the X-band chain from the open
   [AERIS-10 / PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) project, with ADAR1000
@@ -40,18 +40,18 @@ signal chains:
 
 | | |
 |---|---|
-| Size | 119 × 132 mm, 140 × 132 with the RJ45's tab. It mounts on the KV260's IAS connectors and corner holes and overhangs to one side ([INTERFACE_SPEC §5.3](docs/INTERFACE_SPEC.md)) |
+| Size | 119 × 132 mm, 140 × 132 with the Ethernet jack's tab. It mounts on the KV260's IAS connectors and corner holes and overhangs to one side ([INTERFACE_SPEC §5.3](docs/INTERFACE_SPEC.md)) |
 | Stackup | 8 layers, JLCPCB `JLC08161H-2116C`: `L1 SIG – L2 GND – L3 SIG – L4 PWR (split) – L5 GND – L6 SIG – L7 GND – L8 SIG` ([LAYOUT §3](docs/LAYOUT.md)) |
-| Parts | 785 fitted, the same count as the BOM and the placement file: 620 on the top face and 165 on the bottom (the Hirose connectors, the LVDS terminations and VCCINT caps under the FPGA, the switches' bias parts, the input protection) |
+| Parts | 820 fitted, the same count as the BOM and the placement file: 600 on the top face and 220 on the bottom (the Hirose connectors, the LVDS terminations and VCCINT caps under the FPGA, the switches' bias parts, the input protection) |
 | Front-end FPGA | Xilinx XC7A50T-2FTG256I (the same part as AERIS-10) with a 128 Mb QSPI flash, plus JTAG |
 | Radar ADC | AD9484, 8 bit: 400 MSPS with the 400 MHz master clock (radar), 500 MSPS with the 500 MHz one (the D2 path), driven by two cascaded AD8352s |
 | SDR ADC | AD9253, 14 bit, two channels at 62.5 MSPS (one LVDS lane each) |
 | Radar DAC | AD9708, with reconstruction filter and balun |
 | SDR DAC | AD9767, dual 14 bit, two output chains |
 | Clock | Si549 programmable XO (400 or 500 MHz, GPS-disciplinable) into an ADCLK948 LVPECL fan-out |
-| RF routing | Four M3SWA2-34DR+ SPDT switches and ten edge SMAs, plus two clock SMAs and the VHF/UHF antenna SMA `J961` on the back wall: thirteen in all. The HF ports J951 (receive, through an on-board 30 MHz 7th-order elliptic anti-alias filter) and J952 (transmit) have no switch in their path ([SIGNAL_INTEGRITY §9.9](docs/SIGNAL_INTEGRITY.md)) |
+| RF routing | Four M3SWA2-34DR+ SPDT switches and three sealed four-port Rosenberger HFM (FAKRA Mini) jacks, `J901` to `J903`, each with its own coding; the VHF/UHF antenna has its own single HFM, `J961`, on the back wall, and the clock two internal U.FLs. The HF ports (`J902` port 1, receive, through an on-board 30 MHz 7th-order elliptic anti-alias filter, and port 2, transmit) have no switch in their path ([SIGNAL_INTEGRITY §9.9, §9.11](docs/SIGNAL_INTEGRITY.md)) |
 | Link to the Kria | IAS1 (Hirose BM20B), five LVDS pairs at up to 1 Gb/s each, AC-coupled; the Pmod J2 for control |
-| Ethernet | Gigabit RJ45 through an RTL8211FSI SGMII PHY on its own FPGA pins, so it runs alongside IAS1 ([CONTROL_SPEC §8](docs/CONTROL_SPEC.md)) |
+| Ethernet | Automotive 1000BASE-T1, one twisted pair on a sealed H-MTD jack (`J1201`), through a DP83TG720S-Q1 SGMII PHY on its own FPGA pins, so it runs alongside IAS1. A PC needs a media converter ([CONTROL_SPEC §10](docs/CONTROL_SPEC.md)) |
 | To AERIS-10 | 2×20 IDC ribbon for eight ADAR1000s |
 | Power | 12 V single power entry (`J1001` via `L1004` to adapter + `U1010`/`J1004` 3.0 A output to KV260 `J12`); buck and LDO tree for 5 V, 3.3 V, 2.5 V, 1.8 V and 1.0 V, plus -3.3 V for the switches ([POWER_SPEC §1.4](docs/POWER_SPEC.md), [BOARD_MANUAL §6](docs/BOARD_MANUAL.md#6-powering-the-kv260-together-with-the-board)). In a vehicle, the [PSU board](docs/PSU_SPEC.md) feeds both boards from the battery |
 
@@ -63,7 +63,7 @@ flowchart LR
   FPGA --> DACR["AD9708<br/>radar DAC"]
   FPGA --> DACS["AD9767<br/>SDR DAC"]
   CLK["Si549 + ADCLK948<br/>clock"] --> ADCR & ADCS & DACR & DACS & FPGA
-  ADCR & ADCS & DACR & DACS <--> RF["RF switches<br/>10 SMAs"]
+  ADCR & ADCS & DACR & DACS <--> RF["RF switches<br/>3 HFM quads"]
   FPGA <-- "IDC ribbon" --> AERIS["AERIS-10<br/>8 × ADAR1000"]
   RF <--> AERIS
 ```
@@ -129,7 +129,7 @@ Every connector, LED, switch and chip, numbered as in the drawing; the bottom si
 
 ## Schematics and layout
 
-The PDFs and the high-resolution files are not in the repository: they are assets of the [`rev08.1` release](https://github.com/PabloSoage/kv260-ias2rf/releases/tag/rev08.1) (each older tag has its own), and the books open in the [online reader](https://pablosoage.github.io/kv260-ias2rf/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf).
+The PDFs and the high-resolution files are not in the repository: the links below open the last release, [`rev08.1`](https://github.com/PabloSoage/kv260-ias2rf/releases/tag/rev08.1) (each older tag has its own; Rev09's come with its tag, and the scripts below rebuild them), and the books open in the [online reader](https://pablosoage.github.io/kv260-ias2rf/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf).
 
 - **[Schematic, all 12 sheets including full wired overview (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_schematic.pdf)** · [High-res SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#1-schematics-sch))
 - **[Layout, all 8 copper layers + combined + transparent tracks (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_layout.pdf)** · [Per-layer SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#2-8-layer-pcb-layout-layout))
@@ -137,7 +137,7 @@ The PDFs and the high-resolution files are not in the repository: they are asset
 - KiCad 10 sources: [`KV260-IAS2RF.kicad_pro`](KV260-IAS2RF.kicad_pro), the root
   schematic and [`sheets/`](sheets/) (twelve hierarchical sheets), the 8-layer board
   [`KV260-IAS2RF.kicad_pcb`](KV260-IAS2RF.kicad_pcb), and custom libraries in
-  [`symbols/`](symbols/) and [`footprints/`](footprints/). Every title block carries the revision, Rev08.1; the original Allied Vision Altium project the board started from stays in `PCB/` under its own name ([docs/history/README.md](docs/history/README.md)).
+  [`symbols/`](symbols/) and [`footprints/`](footprints/). Every title block carries the revision, Rev09; the original Allied Vision Altium project the board started from stays in `PCB/` under its own name ([docs/history/README.md](docs/history/README.md)).
 
 | Sheet | Contents | Specification |
 |---|---|---|
@@ -148,7 +148,7 @@ The PDFs and the high-resolution files are not in the repository: they are asset
 | [ADC_SDR](docs/img/sch/ADC_SDR.png) | AD9253, two channels | [ADC_SDR_SPEC](docs/ADC_SDR_SPEC.md) |
 | [DAC_RADAR](docs/img/sch/DAC_RADAR.png) | AD9708, filter and balun | [DAC_RADAR_SPEC](docs/DAC_RADAR_SPEC.md) |
 | [DAC_SDR](docs/img/sch/DAC_SDR.png) | AD9767 in interleaved mode, two output chains | [DAC_SDR_SPEC](docs/DAC_SDR_SPEC.md) |
-| [ROUTING](docs/img/sch/ROUTING.png) | Four RF switches and the SMAs | [ROUTING_SPEC](docs/ROUTING_SPEC.md) |
+| [ROUTING](docs/img/sch/ROUTING.png) | Four RF switches and the HFM jacks | [ROUTING_SPEC](docs/ROUTING_SPEC.md) |
 | [CONTROL](docs/img/sch/CONTROL.png) | The front-end FPGA: banks, configuration, Pmod, AERIS ribbon, housekeeping | [CONTROL_SPEC](docs/CONTROL_SPEC.md) |
 | [POWER](docs/img/sch/POWER.png) | The power tree | [POWER_SPEC](docs/POWER_SPEC.md) |
 | [RX_VU](docs/img/sch/RX_VU.png) | VHF/UHF front end (`J961`), LNA, preselectors, RFFC5072 and IF chain | [RX_VU_SPEC](docs/RX_VU_SPEC.md) |
@@ -166,13 +166,16 @@ The PDFs and the high-resolution files are not in the repository: they are asset
 | Check | Result |
 |---|---|
 | ERC | 0 errors; 7 warnings, all explained: configuration and XADC pins tied to power on purpose ([CONTROL_SPEC §5](docs/CONTROL_SPEC.md)) |
-| DRC, zones refilled | **0 errors, 0 unrouted connections, 0 schematic-parity problems** on the 8-layer `JLC08161H-2116C` board (`local/kvpwr`, 785 BOM parts; checked by `make_fab.py`) |
-| Signal and power integrity | Full-wave openEMS + ngspice verification ([SIGNAL_INTEGRITY.md](docs/SIGNAL_INTEGRITY.md)): SMA launch `S11 = -30.9 dB` at 1 GHz (`-13.7 dB` at 3 GHz) with ESD diode, LVDS eyes within `1–26 mV` of ideal except `LINK_RX_D0` (`-52 mV`), worst intra-pair skew `9 ps`, `VCCINT` impedance `41 / 63 mΩ` (`target 120 mΩ`), ESD protection on every SMA, Pmod and JTAG, GND via within `3 mm` of all `89` LVDS layer changes |
+| DRC, zones refilled | **0 errors, 0 unrouted connections, 0 schematic-parity problems** on the 8-layer `JLC08161H-2116C` board (Rev09, 241 BOM lines and 820 parts; checked by `make_fab.py` on 22 December). The PSU board: 0 / 0 / 0, 103 parts |
+| Signal and power integrity | Full-wave openEMS + ngspice verification ([SIGNAL_INTEGRITY.md](docs/SIGNAL_INTEGRITY.md)): edge launch of Rev08.1's SMAs `S11 = -30.9 dB` at 1 GHz (`-13.7 dB` at 3 GHz) with ESD diode, LVDS eyes within `1–26 mV` of ideal except `LINK_RX_D0` (`-52 mV`), worst intra-pair skew `9 ps`, `VCCINT` impedance `41 / 63 mΩ` (`target 120 mΩ`), ESD protection on every RF port, Pmod and JTAG, GND via within `3 mm` of all `89` LVDS layer changes |
 | Planes | L2, L5, and L7 carry solid ground; L4 carries split power islands (`_work/layout/planechk.py`) |
 | Dual-FPGA gateware | Both designs place, route and meet timing in Vivado 2026.1; utilisation and slack in the [FPGA figures](#fpga-figures) table, generated from the Vivado reports. They pass the end-to-end XSim suite (`tb_system`, `S1..S6`) and the G-8 simulations ([FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)) |
 | Final RF review (15 Nov) | Five limits found ([SIGNAL_INTEGRITY §9.8](docs/SIGNAL_INTEGRITY.md)) and addressed ([§9.9](docs/SIGNAL_INTEGRITY.md)): a 30 MHz 7th-order anti-alias filter on the HF input J951 (≥ 60 dB from 50 MHz); the switch-free J951/J952 as the default HF ports; DAC clocks from `CLK_FPGA` ÷ 4 without an MMCM (clock uncertainty `0.165 → 0.035 ns`); no transmit copper within 1.5 mm of any receive line; the enclosure's honest rating below. Still to measure on the first board: TX→RX isolation, the RF switches at 1–5 MHz, the filter above 700 MHz, switcher spurs |
 | Rev08 front end and diagnostics (16–17 Nov) | VHF/UHF receive on `J961`, 30 MHz to 3 GHz: noise figure 2.0 dB and full scale −52 dBm at maximum gain in the direct VHF path, FM-reject ≥ 40 dB with real tolerances; `J961` launch `S11 ≤ −18.1 dB` to 1.1 GHz with its ESD diode and bias tee; no front-end copper within 1.5 mm of either ADC input or the clock tree ([REV08_PLAN §5.5, §11.7](docs/REV08_PLAN.md), [SIGNAL_INTEGRITY §9.10](docs/SIGNAL_INTEGRITY.md)). 14 status and rail LEDs, a USB-C debug console, the IAS0 camera pass-through, and the [board manual](docs/BOARD_MANUAL.md) |
 | Rev08.1 power and the PSU board (19 Nov) | One supply and one ground for both boards (sheet `KVPWR`, [POWER_SPEC §1.4](docs/POWER_SPEC.md), [AUDIT_Rev08 §6](docs/AUDIT_Rev08.md)); the [PSU board](docs/PSU_SPEC.md) feeds both from the battery through ISO 16750-2 Load Dump A/B, jump start and cranking Levels I, II and IV; its audit, ERC 0 and DRC 0 / 0 ([PSU_SPEC §10](docs/PSU_SPEC.md)) |
+| Rev09 vehicle version (Dec 2026) | Simulated on the routed copper; `[E]` marks what rests on an estimated model. **RF and links** ([SIGNAL_INTEGRITY §9.11 to §9.14](docs/SIGNAL_INTEGRITY.md)): HF transmit to receive at `J902` −92.5 dB at 100 MHz; `J961` S11 −14 dB or better to 2.02 GHz and −8.8 dB at 3 GHz, accepted as the band edge; IAS1, SGMII, the DAC buses and CAN pass at every corner simulated, the narrow cases listed for the bench. **Solder fatigue**, 15-year collective: no part of either board falls under 15 years at 1 % failure; the parts changed for it reach 40 years or more ([POWER_SPEC](docs/POWER_SPEC.md), [PSU_SPEC](docs/PSU_SPEC.md)). **Temperature** in the sealed housing: 54 °C outside ambient `[E]`, set by the KV260's commercial K26 ([ENCLOSURE_G4 §1](docs/ENCLOSURE_G4.md)). **Cold**: the FPGA holds transmit and the RF paths off below −20 °C ([BOARD_MANUAL §7](docs/BOARD_MANUAL.md)) |
+| EMC (CISPR 25, Rev09) | **Partial.** Conducted emissions: Class 5 met with 7.1 dB at worst `[E]` ([PSU_SPEC](docs/PSU_SPEC.md)). Radiated emissions: only 30 to 50 MHz solved, where the CAN and the supply noise each stay 6 dB or more under Class 5 `[E]`. Above 50 MHz, with a remote ground, and bulk current injection: not finished. A common-mode choke on the CAN port waits for those results |
+| Open before ordering | The runs above, and the points only a first board can settle ([SIGNAL_INTEGRITY §9.15](docs/SIGNAL_INTEGRITY.md)) |
 | Mechanical fit | Registered on AMD's 3D model of the KV260: mounting holes land within `5 µm` ([INTERFACE_SPEC §5.3](docs/INTERFACE_SPEC.md)) |
 
 **Design & verification highlights** ([docs/LAYOUT.md](docs/LAYOUT.md), [docs/SIGNAL_INTEGRITY.md](docs/SIGNAL_INTEGRITY.md)):
@@ -185,7 +188,7 @@ The PDFs and the high-resolution files are not in the repository: they are asset
 6. **3-D full-wave EM, RF cascade & thermal envelope.** openEMS 3-D sub-models cover L1–L6 vias (`S11 < -29 dB`), BGA escapes (`< -24 dB`), adjacent-pair NEXT (`1.9%`), and `J101` launch (`< -25 dB`). Receive cascades (`cascade.py`) give `NF = 26.8 dB` (radar) / `22 dB` (SDR). Enclosure v2 (`50 × 50 × 15 mm` filtered lid fan + `HS1`–`HS3` heatsinks) is rated for `56 °C` ambient with the stock KV260, whose commercial K26 is the limit (`Tj` `85 °C`), and `70 °C` with an industrial K26I SOM, unchanged by Rev08's front end and camera ([ENCLOSURE_V2_THERMAL.md §8](docs/ENCLOSURE_V2_THERMAL.md)).
 7. **Dual-FPGA Vivado 2026.1 gateware & XSim verification.** Full RTL, constraints, Vivado post-route floorplans/schematics, and XSim end-to-end testbenches live in `fpga/` ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)). *(Design evolution history is archived in [docs/history/README.md](docs/history/README.md).)*
 
-**Estimated cost** ([docs/JLCPCB_QUOTE.md](docs/JLCPCB_QUOTE.md)): about **$2,443 for two assembled boards** and **$4,785 for five** (19 Nov, single power entry + RJ45 shield RC; parts + assembly + `JLC08161H-2116C` bare boards).
+**Estimated cost** ([docs/JLCPCB_QUOTE.md](docs/JLCPCB_QUOTE.md)): the Rev09 parts from LCSC come to **$1,674 for two boards and $3,962 for five** (22 December), without the four Rosenberger HFM jacks, the H-MTD jack, the Si549 and one balun, which are bought apart. Assembly has not been quoted again: Rev08.1 came to about $2,443 for two assembled boards and $4,785 for five, bare boards included.
 
 ---
 
@@ -210,7 +213,7 @@ The PDFs and the high-resolution files are not in the repository: they are asset
 | Sheet specifications | One per schematic sheet, in the table above |
 | [docs/LAYOUT.md](docs/LAYOUT.md) | Outline, 8-layer stackup (`JLC08161H-2116C`), design rules, split power layer, placement, routing, and LVDS review |
 | [docs/SIGNAL_INTEGRITY.md](docs/SIGNAL_INTEGRITY.md) | Full-wave openEMS & ngspice verification: impedance, SMA launch, LVDS eyes, PDN impedance and DC drop, crosstalk, return vias, DAC filters, RF cascade, and 2-D thermal map (`docs/sim/`) |
-| [docs/ENCLOSURE.md](docs/ENCLOSURE.md) & [docs/ENCLOSURE_V2_THERMAL.md](docs/ENCLOSURE_V2_THERMAL.md) | Enclosure v2 CAD, CalculiX 3-D shock/vibration FEA, 3-D CFD cooling, and `HS1`–`HS5` heatsink sizing |
+| [docs/ENCLOSURE.md](docs/ENCLOSURE.md) & [docs/ENCLOSURE_V2_THERMAL.md](docs/ENCLOSURE_V2_THERMAL.md) | Rev08.1 bench enclosure (v2): CAD, CalculiX 3-D shock/vibration FEA, 3-D CFD cooling, and `HS1`–`HS5` heatsink sizing |
 | [docs/ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md) | Rev09 vehicle build: sealed aluminium housing (concept), wall-by-wall pass-throughs, interference and mated-plug check |
 | [docs/FABRICATION.md](docs/FABRICATION.md) | JLCPCB ordering instructions, stackup verification, and output script (`_work/fab/make_fab.py`) |
 | [docs/JLCPCB_QUOTE.md](docs/JLCPCB_QUOTE.md) | Itemized JLCPCB board, assembly, and LCSC BOM pricing |
@@ -281,7 +284,7 @@ Both FPGAs carry complete, post-route verified Vivado 2026.1 gateware and end-to
 
 - **Wideband SDR (Front-End Artix-7):** Dual 14-bit `62.5 MSPS` ADC channels (`AD9253`) feeding a direct HF/CB bypass path (`stream_id = 8'h03`; first Nyquist zone `0–31.25 MHz` at `62.5 MSPS`, `0–25 MHz` at `50 MSPS`, and `0–30 MHz` on `J951` behind its low-pass) plus a tunable NCO + CIC + FIR DDC (`stream_id = 8'h02`); `VHF`, `FM`, walkie-talkie (`PMR446` / `GMRS`), `UHF` and ADS-B come from the Rev08 front end on `J961` into the AD9484 (radar ADC) path through SW2, not into this one; paired with the `14-bit 125 MSPS` `AD9767` TX DAC (`DAC_SDR`).
 - **AERIS-10 X-Band Radar (`10.5 GHz` / `20 km` / `8× ADAR1000`):** `400 MSPS` `AD9484` IF capture into the verbatim `AERIS-10 / PLFM_RADAR` (`62d4c55`) 400 -> 100 MSPS I/Q DDC (`stream_id = 8'h01`), `AD9708` chirp DAC (`DAC_RADAR`), `ADF4382` LO + `8× ADAR1000` beamformer SPI controller (`u_adar_ctrl`), and `u_rf_switch` T/R sequencing.
-- **High-Speed Interconnect:** Dual-lane Clause-49 `64B/66B` `IAS1` LVDS (`1.0–1.25 Gb/s` per lane, `2.0–2.5 Gb/s` uplink + `0.5–1.0 Gb/s` downlink) plus dedicated-pin `1000BASE-T` SGMII/UDP over `U1201 RTL8211FSI` (`~2.94 Gb/s` combined).
+- **High-Speed Interconnect:** Dual-lane Clause-49 `64B/66B` `IAS1` LVDS (`1.0–1.25 Gb/s` per lane, `2.0–2.5 Gb/s` uplink + `0.5–1.0 Gb/s` downlink) plus dedicated-pin `1000BASE-T1` SGMII/UDP over `U1201` DP83TG720S-Q1 (`~2.94 Gb/s` combined).
 
 <a id="fpga-figures"></a>
 
@@ -340,6 +343,8 @@ The touchscreen application ([docs/HMI.md](docs/HMI.md)) is written in Rust and 
 | ![Radar screen](docs/img/hmi/hmi_radar.png) | ![ADS-B screen](docs/img/hmi/hmi_adsb.png) |
 
 ## Simulation results (8-layer JLC08161H-2116C)
+
+The tables and figures of this section are of the Rev08.1 board, except the DRC. Between Rev08.1 and Rev09, the IAS1 pairs and the converters' LVDS pairs keep the same copper except one leg, `ADCR_D4_P`; the SGMII pairs and the FPGA's clock pair were rerouted. The Rev09 results are in [SIGNAL_INTEGRITY §9.11 to §9.15](docs/SIGNAL_INTEGRITY.md).
 
 All electromagnetic, transient SPICE, thermal, and power integrity checks are run on the routed **8-layer `JLC08161H-2116C`** board ([docs/SIGNAL_INTEGRITY.md](docs/SIGNAL_INTEGRITY.md); vector plots in [`docs/img/highres/sim/`](docs/img/highres/README.md#5-signal--power-integrity-vector-plots-sim); historical comparisons archived in [`docs/history/`](docs/history/README.md)).
 
@@ -439,6 +444,8 @@ to the KV260's `J12`, or the PSU board with its own cable to each ([BOARD_MANUAL
 
 ## Mounted on the KV260
 
+The printed base and its renders are for the Rev08.1 board, with SMAs and an RJ45. Rev09 mounts on the same holes, but the base's SMA wall and RJ45 strap do not match its connectors.
+
 A printed base holds the KV260 and the adapter together: posts in place of the carrier's rubber feet,
 posts under the overhang, a wall that takes the SMA cables' torque, and a pedestal and strap that
 carry the Ethernet tab ([MECHANICAL](docs/MECHANICAL.md); STLs in `mech/`). Rendered in Blender
@@ -455,6 +462,8 @@ carry the Ethernet tab ([MECHANICAL](docs/MECHANICAL.md); STLs in `mech/`). Rend
 ---
 
 ## Heatsink Placement, Mechanical Envelope & Thermal Cooling (`Enclosure v2`)
+
+This printed enclosure, its renders and its thermal ratings are for the Rev08.1 board on the bench. Rev09's vehicle housing is sealed aluminium, a concept model checked for interference and rated for 54 °C outside `[E]` ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)).
 
 The closed field enclosure (**Enclosure v2**, PETG-CF / ASA / PAHT-CF with optional TPU 95A drop bumpers; [ENCLOSURE.md](docs/ENCLOSURE.md), [ENCLOSURE_V2_THERMAL.md](docs/ENCLOSURE_V2_THERMAL.md)) integrates a `50 × 50 × 15 mm` filtered intake fan (Orion OD5015-05HB, `0.13 A`) on `J1002` directly above the RF/clock hot strip and specifies five mechanically decoupled heatsinks (`HS1`–`HS5`) with verified structural clearances:
 

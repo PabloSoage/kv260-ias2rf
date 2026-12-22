@@ -3,7 +3,8 @@
 *13 November 2026 · `_work/mech/build_case.py` (Blender, exact booleans) · STLs in [`mech/`](../mech/)*
 
 A closed, printed enclosure for the KV260 with the adapter on top. It is meant for a vehicle on expedition
-roads: vibration, heat in a parked car, and knocks. It has a tray and a lid that close on six lugs, either
+roads: vibration, heat in a parked car, and knocks. (Drawn for the boards up to Rev08.1: its openings fit SMAs and an RJ45,
+not Rev09's HFM and H-MTD jacks. Rev09's vehicle housing is [ENCLOSURE_G4.md](ENCLOSURE_G4.md).) It has a tray and a lid that close on six lugs, either
 with printed snap pins (to try the fit without tools) or with stainless M4 screws. Optional TPU bumpers
 protect the corners. Every board rests on a honeycomb or on a clamp post with a TPU pad, so nothing rattles.
 

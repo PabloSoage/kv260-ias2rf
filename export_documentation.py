@@ -90,7 +90,7 @@ PARTS: list[tuple[str, list[tuple[str, str]]]] = [
             ("SDR ADC Chain (AD9253 + AD8352)", "docs/ADC_SDR_SPEC.md"),
             ("Radar Chirp DAC Chain (AD9708)", "docs/DAC_RADAR_SPEC.md"),
             ("SDR Transmit DAC Chain (AD9767)", "docs/DAC_SDR_SPEC.md"),
-            ("RF Switch Matrix & SMA Routing (M3SWA2-34DR+)", "docs/ROUTING_SPEC.md"),
+            ("RF Switch Matrix & Connector Routing (M3SWA2-34DR+)", "docs/ROUTING_SPEC.md"),
             ("Front-End Artix-7 Control & Ethernet PHY", "docs/CONTROL_SPEC.md"),
             ("Power Tree, Sequencing & Protection", "docs/POWER_SPEC.md"),
             ("PSU Board: Vehicle Supply for Both Boards (LTC4364 + LM5177)", "docs/PSU_SPEC.md"),
@@ -111,6 +111,7 @@ PARTS: list[tuple[str, list[tuple[str, str]]]] = [
         "Part V: Mechanical Integration, Heatsinks & Enclosure v2",
         [
             ("Mechanical Base & KV260 Mounting", "docs/MECHANICAL.md"),
+            ("Rev09 Sealed Metal Enclosure (Concept)", "docs/ENCLOSURE_G4.md"),
             ("Enclosure v2 CAD & 3-D Shock/Vibration FEA", "docs/ENCLOSURE.md"),
             ("Enclosure v2 Thermal CFD & Heatsink Sizing", "docs/ENCLOSURE_V2_THERMAL.md"),
         ],
@@ -579,7 +580,7 @@ def render_mermaid_flowchart(mermaid_src: str, packer: AssetPacker) -> tuple[str
             "ADCS":  (fitz.Rect(515, 84, 635, 130), (0.91, 0.95, 0.99),   (0.16, 0.41, 0.72),   (0.08, 0.19, 0.34), lbl("ADCS", "AD9253", "SDR ADC")),
             "DACR":  (fitz.Rect(515, 146, 635, 192), (0.90, 0.97, 0.94),  (0.06, 0.50, 0.36),   (0.05, 0.25, 0.19), lbl("DACR", "AD9708", "radar DAC")),
             "DACS":  (fitz.Rect(515, 208, 635, 254), (0.90, 0.97, 0.94),  (0.06, 0.50, 0.36),   (0.05, 0.25, 0.19), lbl("DACS", "AD9767", "SDR DAC")),
-            "RF":    (fitz.Rect(730, 108, 860, 166), (0.93, 0.92, 0.99),  (0.38, 0.28, 0.76),   (0.18, 0.12, 0.42), lbl("RF", "RF switches", "10 SMAs")),
+            "RF":    (fitz.Rect(730, 108, 860, 166), (0.93, 0.92, 0.99),  (0.38, 0.28, 0.76),   (0.18, 0.12, 0.42), lbl("RF", "RF switches", "3 HFM quads")),
             "AERIS": (fitz.Rect(730, 270, 922, 328), (0.99, 0.92, 0.92),  (0.72, 0.16, 0.16),   (0.38, 0.08, 0.08), lbl("AERIS", "AERIS-10", "8 × ADAR1000")),
         }
 
@@ -1135,7 +1136,7 @@ def render_html_pages(html_body: str, tmp_dir: Path, doc_label: str, user_css: s
 
 
 COVER_OUTLINE = REPO_ROOT / "docs" / "img" / "highres" / "layout" / "cover_outline.pdf"
-DOC_REVISION = "1.0"
+DOC_REVISION = "Rev09"
 DOC_AUTHOR = "Pablo Soage"
 DOC_REPO = "github.com/PabloSoage/kv260-ias2rf"
 
@@ -1218,12 +1219,12 @@ def add_summary_page(master: fitz.Document, part_summary: Iterable[tuple[str, in
 
     facts = [
         ("PCB & Stackup", "8-layer JLC08161H-2116C (140 x 132 mm, 0 DRC / 0 ERC, openEMS S11 = -30.9 dB @ 1 GHz)"),
-        ("High-Speed Link", "2-lane IAS1 LVDS (2.0-2.5 Gb/s UL, 1.0 Gb/s DL) + dedicated-pin 1000BASE-T RTL8211FSI UDP"),
+        ("High-Speed Link", "2-lane IAS1 LVDS (2.0-2.5 Gb/s UL, 1.0 Gb/s DL) + dedicated-pin 1000BASE-T1 DP83TG720S-Q1 UDP"),
         *fpga_facts(),
         ("RF Missions", "AERIS-10 X-Band Radar (10.5 GHz, 20 km, 8x ADAR1000) + Wideband SDR (HF to 30 MHz, VHF/UHF 25 MHz to 1.1 GHz on J961)"),
         ("HF input", "J951: 30 MHz 7th-order elliptic anti-alias filter on the board, >= 60 dB from 50 MHz; no RF switch in the path"),
-        ("Thermal & Mech.", "Enclosure v2 (50x15 mm filtered lid fan, HS1-HS3, 50 g FEA BGA <= 96 ue): rated 56 C ambient with the stock KV260, 71 C with a K26I SOM"),
-        ("XSim Co-Sim", "Dual-FPGA Artix-7 + PCB channels + K26 PL + RTL8211FSI/GEM3 UDP end-to-end PASS (S1..S6)"),
+        ("Thermal & Mech.", "Rev09: sealed aluminium housing (concept), 54 C outside [E], set by the stock KV260. Rev08.1 bench enclosure v2: 56 C, 71 C with a K26I SOM"),
+        ("XSim Co-Sim", "Dual-FPGA Artix-7 + PCB channels + K26 PL + DP83TG720S-Q1/GEM3 UDP end-to-end PASS (S1..S6)"),
     ]
     ry = y + 12
     for k, v in facts:
@@ -1479,7 +1480,7 @@ def build_documentation_pdf(out_path: Path, max_img_width: int, jpeg_quality: in
                 "Sheet 7: ADC_SDR (AD9253 + AD8352)",
                 "Sheet 8: DAC_RADAR (AD9708 + Balun)",
                 "Sheet 9: DAC_SDR (AD9767 Dual Channel)",
-                "Sheet 10: ROUTING (RF Switches + SMAs)",
+                "Sheet 10: ROUTING (RF Switches + HFM Jacks)",
                 "Sheet 11: POWER (12V Buck/LDO/Inverter Tree)",
                 "Sheet 12: RX_VU (VHF/UHF Front End, RFFC5072 Converter)",
                 "Sheet 13: STATUS (LEDs, I/O Expanders, Debug USB-C)",

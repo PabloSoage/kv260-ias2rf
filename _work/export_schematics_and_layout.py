@@ -4,7 +4,7 @@ Export 100% vector KiCad schematics, full connected circuit composite,
 10-page vector 8-layer PCB layout PDF, the 5-page PSU board layout PDF, vector SVGs, and high-res PNGs.
 
 Usage:
-    D:/Tools/KiCadRoutingTools/.venv/Scripts/python.exe _work/export_schematics_and_layout.py
+    python _work/export_schematics_and_layout.py
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ DOCS_DIR = os.path.join(ROOT, "docs")
 SCH_PDF = os.path.join(DOCS_DIR, "KV260-IAS2RF_schematic.pdf")
 LAY_PDF = os.path.join(DOCS_DIR, "KV260-IAS2RF_layout.pdf")
 PSU_LAY_PDF = os.path.join(DOCS_DIR, "KV260-IAS2RF_PSU_layout.pdf")
+PSU_SCH_PDF = os.path.join(DOCS_DIR, "KV260-IAS2RF_PSU_schematic.pdf")
 
 IMG_DIR = os.path.join(DOCS_DIR, "img")
 SCH_PNG_DIR = os.path.join(IMG_DIR, "sch")
@@ -97,7 +98,7 @@ def build_full_circuit_pdf(raw_doc, page_map, out_pdf, out_svg):
     )
     p.insert_text(
         (36, 70),
-        "8-Layer Simultaneous IAS1 (12x LVDS @ 1 Gbps) + 1000BASE-T SGMII  |  Artix-7 XC7A50T Front-End  |  AD9484 500 MSPS & AD9253 125 MSPS ADCs  |  AD9708 & AD9767 DACs",
+        "8-Layer Simultaneous IAS1 (12x LVDS @ 1 Gbps) + 1000BASE-T1 SGMII  |  Artix-7 XC7A50T Front-End  |  AD9484 500 MSPS & AD9253 125 MSPS ADCs  |  AD9708 & AD9767 DACs",
         fontsize=12.5, fontname="helv", color=(0.78, 0.87, 0.98),
     )
 
@@ -110,7 +111,7 @@ def build_full_circuit_pdf(raw_doc, page_map, out_pdf, out_svg):
         ("#1565C0", "IAS1 LVDS + SGMII + Kria I2C/SPI/GPIO"),
         ("#6A1B9A", "25 MHz / 125 MHz / 500 MHz LVPECL Clock Tree"),
         ("#D84315", "Converter LVDS / Parallel CMOS Data & SPI"),
-        ("#00838F", "RF / IF / Baseband SMA Paths"),
+        ("#00838F", "RF / IF / Baseband Coaxial Paths"),
         ("#B7791F", "Power Distribution (12V -> 5V / 3V3 / 2V5 / 1V8 / 1V0 / -3V3)"),
     ]
     lx = 36
@@ -129,12 +130,12 @@ def build_full_circuit_pdf(raw_doc, page_map, out_pdf, out_svg):
         ["ADC_SDR", "DAC_SDR", "POWER", "KVPWR"],
     ]
     titles = {
-        "IAS_LINK": "1. IAS1 KV260 CONNECTOR + RJ45 1000BASE-T",
-        "CONTROL": "2. ARTIX-7 XC7A50T FPGA + RTL8211F PHY + USB + ADAR SPI",
+        "IAS_LINK": "1. IAS1 KV260 CONNECTORS (IAS1, IAS0 PASS-THROUGH)",
+        "CONTROL": "2. ARTIX-7 XC7A50T FPGA + DP83TG720S PHY + USB + ADAR SPI",
         "CLOCK": "3. SI5351A + SI549 VCXO + ADCLK948 LVPECL CLOCK TREE",
         "ADC_RADAR": "4. RADAR RX: AD9484 (500 MSPS) + AD8352 DIFF DRIVERS",
         "DAC_RADAR": "5. RADAR TX: AD9708 CHIRP DAC + RECONSTRUCTION FILTER",
-        "ROUTING": "6. 4x M3SWA-2+ RF SWITCHES + IF SMAs + ESD TVS",
+        "ROUTING": "6. 4x M3SWA-2+ RF SWITCHES + HFM QUADS + ESD TVS",
         "ADC_SDR": "7. SDR RX: AD9253 (QUAD 14-BIT 125 MSPS) + AD8352 DRIVERS",
         "DAC_SDR": "8. SDR TX: AD9767 (DUAL 14-BIT 125 MSPS) + FILTERS & BALUNS",
         "POWER": "9. POWER: 12V LM74502 ORing + LMR33630/TPS562201 BUCKS + TPS7A8300 LDOs",
@@ -249,8 +250,8 @@ def build_full_circuit_pdf(raw_doc, page_map, out_pdf, out_svg):
 
     # 4. RF / IF / Baseband Converters <-> ROUTING
     draw_bus([mid_r("DAC_RADAR", 0.55), mid_l("ROUTING", 0.55)], "#00838F", 4.0, "TX RF + ADAR1000 / GPIO", (gx12 - 30, mid_r("DAC_RADAR", 0.55)[1] - 10))
-    draw_bus([mid_r("ADC_RADAR", 0.55), (gx01 + 22, mid_r("ADC_RADAR", 0.55)[1]), (gx01 + 22, gy01 - 18), (boxes["ROUTING"].x0 - 20, gy01 - 18), mid_l("ROUTING", 0.22)], "#00838F", 3.5, "RADAR RX/TX IF SMA", (boxes["DAC_RADAR"].x0 + 20, gy01 - 25))
-    draw_bus([mid_r("DAC_SDR", 0.55), (gx12 - 22, mid_r("DAC_SDR", 0.55)[1]), (gx12 - 22, mid_b("ROUTING", 0.25)[1] + 22), mid_b("ROUTING", 0.25)], "#00838F", 3.5, "SDR TX/RX SMA", (gx12 - 32, gy12 + 28))
+    draw_bus([mid_r("ADC_RADAR", 0.55), (gx01 + 22, mid_r("ADC_RADAR", 0.55)[1]), (gx01 + 22, gy01 - 18), (boxes["ROUTING"].x0 - 20, gy01 - 18), mid_l("ROUTING", 0.22)], "#00838F", 3.5, "RADAR RX/TX IF, HFM", (boxes["DAC_RADAR"].x0 + 20, gy01 - 25))
+    draw_bus([mid_r("DAC_SDR", 0.55), (gx12 - 22, mid_r("DAC_SDR", 0.55)[1]), (gx12 - 22, mid_b("ROUTING", 0.25)[1] + 22), mid_b("ROUTING", 0.25)], "#00838F", 3.5, "SDR TX/RX, HFM", (gx12 - 32, gy12 + 28))
     draw_bus([mid_b("ADC_SDR", 0.50), (mid_b("ADC_SDR", 0.50)[0], H - 14), (boxes["ROUTING"].x0 - 12, H - 14), (boxes["ROUTING"].x0 - 12, mid_b("ROUTING", 0.12)[1] + 28), mid_b("ROUTING", 0.12)], "#00838F", 3.0)
 
     # 5. POWER -> All sheets & KVPWR single-entry feed
@@ -487,12 +488,19 @@ def export_cover_outline():
 
 def export_layout():
     print("[B] Exporting 10-page 100% vector layout PDF + layer SVGs/PNGs...")
+    global PCB_FILE
     tmp_dir = os.path.join(ROOT, "_work", "_tmp_layout")
-    os.makedirs(tmp_dir, exist_ok=True)
+    # Plot from a copy with its zones refilled: the fills stored in the board file can be older than its copper
+    filled = os.path.join(tmp_dir, "filled")
+    os.makedirs(filled, exist_ok=True)
+    for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru"):
+        shutil.copy2(os.path.join(ROOT, "KV260-IAS2RF" + ext), filled)
+    PCB_FILE = os.path.join(filled, "KV260-IAS2RF.kicad_pcb")
+    run_kicad(["pcb", "drc", "--refill-zones", "--save-board", "-o", os.path.join(filled, "drc.rpt"), PCB_FILE])
 
     # Layer roles from the board's stackup (JLC08161H-2116C) and the nets actually routed on each layer.
     layers_8 = [
-        ("F.Cu,Edge.Cuts", "layer_01_L1_F_Cu", "L1 SIG — F.Cu (RF microstrip to the SMAs, BGA fan-out, LVDS pairs)", "JLC08161H-2116C | outer 1 oz | 0.119 mm to L2 GND"),
+        ("F.Cu,Edge.Cuts", "layer_01_L1_F_Cu", "L1 SIG — F.Cu (RF microstrip to the HFM jacks, BGA fan-out, LVDS pairs)", "JLC08161H-2116C | outer 1 oz | 0.119 mm to L2 GND"),
         ("In1.Cu,Edge.Cuts", "layer_02_L2_In1_GND", "L2 GND — In1.Cu (solid reference for L1 and L3)", "0.5 oz inner Cu"),
         ("In2.Cu,Edge.Cuts", "layer_03_L3_In2_SIG", "L3 SIG — In2.Cu (DAC buses, radar ADC LVDS, SPI and switch control, supply fingers)", "0.5 oz | 0.13 mm to L2 GND, 0.37 mm to L4"),
         ("In3.Cu,Edge.Cuts", "layer_04_L4_In3_PWR", "L4 PWR — In3.Cu (split planes: +3V3_D, +1V, +1V8_D)", "0.5 oz inner Cu"),
@@ -737,6 +745,8 @@ if __name__ == "__main__":
         sys.exit(0)
     if not args.layout_only:
         export_schematics()
+    if not args.layout_only:
+        run_kicad(["sch", "export", "pdf", "--output", PSU_SCH_PDF, os.path.join(ROOT, "psu", "psu.kicad_sch")])
     if not args.schematics_only:
         export_layout()
         export_psu_layout()

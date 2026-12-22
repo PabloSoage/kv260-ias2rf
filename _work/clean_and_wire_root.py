@@ -617,21 +617,21 @@ def rebuild_and_wire_root():
 
     # Group callout outlines around bus groups
     add_text("EXTERNAL KRIA KV260 INTERFACE & CLOCKING", 25.4, 19.0, 2.032, bold=True)
-    add_text("FRONT-END FPGA & 1000BASE-T ETHERNET CORE", 157.48, 19.0, 2.032, bold=True)
+    add_text("FRONT-END FPGA & 1000BASE-T1 ETHERNET CORE", 157.48, 19.0, 2.032, bold=True)
     add_text("DATA CONVERTERS (RADAR + SDR)", 320.04, 16.5, 2.032, bold=True)
-    add_text("50-OHM RF SWITCH MATRIX & SMAs", 459.74, 106.0, 2.032, bold=True)
+    add_text("50-OHM RF SWITCH MATRIX & HFM JACKS", 459.74, 106.0, 2.032, bold=True)
 
     # External connectors summary on left of IAS_LINK and right of ROUTING
     add_rect(520.7, 114.3, 574.04, 180.34, stroke_rgb=(120, 60, 30), fill_rgba=(255, 249, 242, 0.95))
     add_text("RF COAX & BEAMFORMER I/O", 523.24, 118.11, 1.524, bold=True)
     for k, line in enumerate([
-        "J901: RX1 (HF/IF RX In)",
-        "J902: RX2 (HF/IF Aux)",
-        "J903: TX1 (HF/IF TX Out)",
-        "J904: TX2 (Chirp/Cal Out)",
-        "J905: RADAR IF (120 MHz)",
-        "J906: EXT CLK / LO IN",
-        "All SMAs: PESD5V0F1BL",
+        "J901: HFM quad F, transmit",
+        "J902: HFM quad C, HF + 14-bit RX",
+        "J903: HFM quad D, radar IF + ref",
+        "J961: HFM single E, VHF/UHF ant.",
+        "J401: U.FL, reference clock in",
+        "J402: U.FL, clock out",
+        "RF ports: PESD5V0F1BL",
         "J1103: 8x ADAR1000 SPI",
     ]):
         add_text(line, 523.24, 123.19 + k * 6.35, 1.27)
@@ -643,7 +643,7 @@ def rebuild_and_wire_root():
         "   Uplink: 2x LVDS @ 1.0 Gb/s (2.0 Gb/s)",
         "   Downlink: 1x LVDS @ 1.0 Gb/s",
         "   64b/66b framing + I2C + IRQ + PROG_B",
-        "2) J1201 (RJ45 1000BASE-T via U1201):",
+        "2) J1201 (H-MTD 1000BASE-T1 via U1201):",
         "   Dedicated Bank 34 SGMII (1.25 Gb/s)",
         "   UDP/IPv4 streaming + failover mux",
     ]):
@@ -656,10 +656,10 @@ def rebuild_and_wire_root():
     add_poly_gfx([(76.20, 278.13), (86.36, 278.13)], rgb=(180, 30, 30), width=0.6)
     rails = [
         ("VIN_12V -> +5V0 (LMR33630)", "System primary rail & J1002 Enclosure v2 Fan (+5V0_FAN via F1002)"),
-        ("+3V3_D (TPS562201 + FB401)", "XC7A50T Banks 0/14/15, MT25QL128 Flash, Si549 XO, RTL8211FSI"),
+        ("+3V3_D (TPS563201)", "XC7A50T Banks 0/14/15, MT25QL128 Flash, Si549 XO, RTL8211FSI"),
         ("+3V3_A & -3V3_A (TPS7A8300 / LM2663)", "ADCLK948 LVPECL drivers, M3SWA2-34DR+ RF switches, AD8352/AD8138"),
-        ("+2V5 (TPS7A8300)", "XC7A50T Bank 34 (IAS1/SGMII LVDS), RTL8211FSI DVDDRG, ADC/DAC VCCO"),
-        ("+1V8_D (TPS562201)", "XC7A50T VCCAUX/Bank 35, XADC filter, TMP1075, M24C02, ADAR1000 SPI"),
+        ("+2V5 (TPS562201)", "XC7A50T Bank 34 (IAS1/SGMII LVDS), RTL8211FSI DVDDRG, ADC/DAC VCCO"),
+        ("+1V8_D (TPS7A8300 @ 1.85V)", "XC7A50T VCCAUX/Bank 35, XADC filter, TMP1075, M24C02, ADAR1000 SPI"),
         ("+1V8_A (TPS7A8300 @ 1.85V)", "AD9484 Radar ADC, AD9253 SDR ADC analog/clock/output domains"),
         ("+1V2 (Carrier + LDO)", "IAS1 AC-coupled common-mode termination & RTL8211FSI DVDD12"),
         ("+1V0 (TPS562201)", "XC7A50T VCCINT & VCCBRAM (core FPGA logic @ 1.0 V)"),
@@ -673,12 +673,12 @@ def rebuild_and_wire_root():
     add_rect(302.26, 266.70, 574.04, 353.06, stroke_rgb=(40, 100, 70), fill_rgba=(245, 253, 248, 0.95))
     add_text("KV260-IAS2RF — VERIFIED HARDWARE & GATEWARE PARAMETERS", 304.80, 271.78, 1.524, bold=True)
     specs = [
-        ("PCB Stackup & Form Factor:", "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 551 fitted parts, 0 DNP"),
-        ("Radar RX & TX Channels:", "AD9484 (8b, 400 MSPS -> 100 MSPS DDC) | AD9708 (8b, 160 MSPS LFM chirp)"),
-        ("SDR I/Q Channels:", "AD9253 (2x14b, 125 MSPS -> dec 4..64) | AD9767 (2x14b, 125 MSPS, 70 MHz LPF)"),
+        ("PCB Stackup & Form Factor:", "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 820 fitted parts"),
+        ("Radar RX & TX Channels:", "AD9484 (8b, 400 MSPS -> 100 MSPS DDC) | AD9708 (8b, 100 / 125 MSPS LFM chirp)"),
+        ("SDR I/Q Channels:", "AD9253 (2x14b, 50 / 62.5 MSPS) | AD9767 (2x14b, 100 / 125 MSPS)"),
         ("Phased-Array Steering:", "8x ADAR1000 (32 channels, 10.5 GHz X-band AERIS-10, 25 MHz SPI + TR strobes)"),
-        ("Clock Tree:", "Si549 I2C programmable XO (250 MHz default) + ADCLK948 1:8 LVPECL fanout"),
-        ("Signal Integrity (8L):", "SGMII eye 616 / 521 mV @ 1.25 Gb/s | IAS1 eyes 411-621 mV | skew <= 5 ps"),
+        ("Clock Tree:", "Si549 I2C programmable XO (400 or 500 MHz) + ADCLK948 1:8 LVPECL fanout"),
+        ("Signal Integrity (8L):", "SGMII eyes 653 / 280 mV (to / from the PHY, typ) @ 1.25 Gb/s | IAS1 eyes 508 mV or more, every corner"),
     ]
     for k, (k_lbl, v_txt) in enumerate(specs):
         ry = 279.40 + k * 11.5

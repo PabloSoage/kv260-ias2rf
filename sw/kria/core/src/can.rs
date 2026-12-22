@@ -2,7 +2,7 @@
 //! frames, the road-speed signal, and the shared blocks (INTEGRATIONS.md 2.2).
 //!
 //! The PS's CAN1 reaches the bus through EMIO, KV260 `J9` and the adapter's
-//! TCAN330. It is CAN 2.0 (classic frames, up to 1 Mbit/s): the powertrain bus
+//! TCAN3403. It is CAN 2.0 (classic frames, up to 1 Mbit/s): the powertrain bus
 //! that carries the road speed, not the 77 GHz radar's CAN FD (section 3 of
 //! INTEGRATIONS.md). Core 1 runs it listen-only by default, so the board never
 //! acknowledges or sends on a car's bus unless Linux asks for it.

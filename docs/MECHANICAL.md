@@ -2,6 +2,10 @@
 
 *13 November 2026*
 
+> **For the boards up to Rev08.1.** Rev09 keeps the mounting holes and the outline, but its connectors are HFM quads and
+> an H-MTD jack: the SMA wall and the RJ45 pedestal and strap below do not match them. Its vehicle housing is
+> [ENCLOSURE_G4.md](ENCLOSURE_G4.md).
+
 The adapter plugs into the KV260's two IAS connectors (Hirose BM20B, 0.8 mm mated height), screws
 through the carrier's two corner holes beside them (H1, H2), and overhangs the carrier's side by
 97 mm, where three supports (H3–H5) carry it. A 0.8 mm connector stack and two screws do not make a

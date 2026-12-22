@@ -3924,7 +3924,7 @@
 		)
 		(uuid "456671c1-10f0-527a-bbcd-d9bc1141a79b")
 	)
-	(text "FRONT-END FPGA & 1000BASE-T ETHERNET CORE"
+	(text "FRONT-END FPGA & 1000BASE-T1 ETHERNET CORE"
 		(exclude_from_sim no)
 		(at 157.48 19 0)
 		(effects
@@ -3948,7 +3948,7 @@
 		)
 		(uuid "ccdce838-7b1c-5c9e-823e-5404e504f255")
 	)
-	(text "50-OHM RF SWITCH MATRIX & SMAs"
+	(text "50-OHM RF SWITCH MATRIX & HFM JACKS"
 		(exclude_from_sim no)
 		(at 459.74 106 0)
 		(effects
@@ -3986,7 +3986,7 @@
 		)
 		(uuid "56b3dc3d-4622-5d24-b730-a04fc5798864")
 	)
-	(text "J901: RX1 (HF/IF RX In)"
+	(text "J901: HFM quad F, transmit"
 		(exclude_from_sim no)
 		(at 523.24 123.19 0)
 		(effects
@@ -3997,7 +3997,7 @@
 		)
 		(uuid "53031c3b-f0ed-5be6-bb04-867014299b7c")
 	)
-	(text "J902: RX2 (HF/IF Aux)"
+	(text "J902: HFM quad C, HF + 14-bit RX"
 		(exclude_from_sim no)
 		(at 523.24 129.54 0)
 		(effects
@@ -4008,7 +4008,7 @@
 		)
 		(uuid "0955f933-d9f8-57fc-ad02-8969ccd196a7")
 	)
-	(text "J903: TX1 (HF/IF TX Out)"
+	(text "J903: HFM quad D, radar IF + ref"
 		(exclude_from_sim no)
 		(at 523.24 135.89 0)
 		(effects
@@ -4019,7 +4019,7 @@
 		)
 		(uuid "8a57479e-7b50-5355-9f3b-1e53e3c69a97")
 	)
-	(text "J904: TX2 (Chirp/Cal Out)"
+	(text "J961: HFM single E, VHF/UHF ant."
 		(exclude_from_sim no)
 		(at 523.24 142.24 0)
 		(effects
@@ -4030,7 +4030,7 @@
 		)
 		(uuid "aa8a5d81-2314-5276-b854-2d5daef405f8")
 	)
-	(text "J905: RADAR IF (120 MHz)"
+	(text "J401: U.FL, reference clock in"
 		(exclude_from_sim no)
 		(at 523.24 148.59 0)
 		(effects
@@ -4041,7 +4041,7 @@
 		)
 		(uuid "db9d59e7-0621-5be1-af78-8ff52b8ef20c")
 	)
-	(text "J906: EXT CLK / LO IN"
+	(text "J402: U.FL, clock out"
 		(exclude_from_sim no)
 		(at 523.24 154.94 0)
 		(effects
@@ -4052,7 +4052,7 @@
 		)
 		(uuid "7399e84a-618a-5ba2-9821-467d434ea72f")
 	)
-	(text "All SMAs: PESD5V0F1BL"
+	(text "RF ports: PESD5V0F1BL"
 		(exclude_from_sim no)
 		(at 523.24 161.29 0)
 		(effects
@@ -4144,7 +4144,7 @@
 		)
 		(uuid "2e8ade1e-2352-5603-9866-a6250a5f810a")
 	)
-	(text "2) J1201 (RJ45 1000BASE-T via U1201):"
+	(text "2) J1201 (H-MTD 1000BASE-T1 via U1201):"
 		(exclude_from_sim no)
 		(at 27.94 161.4 0)
 		(effects
@@ -4237,7 +4237,7 @@
 		)
 		(uuid "db03276d-c339-5e3d-bf21-0b52a48a5cbf")
 	)
-	(text "+3V3_D (TPS562201 + FB401)"
+	(text "+3V3_D (TPS563201)"
 		(exclude_from_sim no)
 		(at 90.17 291.4 0)
 		(effects
@@ -4249,7 +4249,7 @@
 		)
 		(uuid "4f0e652e-011f-5fdc-9c2a-4b4af63a563b")
 	)
-	(text "-> XC7A50T Banks 0/14/15, MT25QL128 Flash, Si549 XO, RTL8211FSI"
+	(text "-> XC7A50T Banks 0/14/15, MT25QL128 Flash, clock (FB401), DP83TG720S-Q1 + its 1.0 V buck"
 		(exclude_from_sim no)
 		(at 152.4 291.4 0)
 		(effects
@@ -4272,7 +4272,7 @@
 		)
 		(uuid "44fdc9d5-b349-5808-ad22-5dad70bfe54d")
 	)
-	(text "-> ADCLK948 LVPECL drivers, M3SWA2-34DR+ RF switches, AD8352/AD8138"
+	(text "-> AD9708/AD9767 DACs (+3V3_A), M3SWA2-34DR+ RF switches (-3V3)"
 		(exclude_from_sim no)
 		(at 152.4 303.4 0)
 		(effects
@@ -4283,7 +4283,7 @@
 		)
 		(uuid "e050af81-81a7-5056-a4fa-4c0011ee9116")
 	)
-	(text "+2V5 (TPS7A8300)"
+	(text "+2V5 (TPS562201)"
 		(exclude_from_sim no)
 		(at 90.17 315.4 0)
 		(effects
@@ -4295,7 +4295,7 @@
 		)
 		(uuid "55f99f53-4a11-5f6f-bcb2-4be7d7c28970")
 	)
-	(text "-> XC7A50T Bank 34 (IAS1/SGMII LVDS), RTL8211FSI DVDDRG, ADC/DAC VCCO"
+	(text "-> XC7A50T Bank 34 (IAS1/SGMII LVDS), input of the +1V8_A LDO"
 		(exclude_from_sim no)
 		(at 152.4 315.4 0)
 		(effects
@@ -4306,7 +4306,7 @@
 		)
 		(uuid "6f4f65b4-d99d-5de5-878e-7bd8108a501e")
 	)
-	(text "+1V8_D (TPS562201)"
+	(text "+1V8_D (TPS7A8300 @ 1.85V)"
 		(exclude_from_sim no)
 		(at 90.17 327.4 0)
 		(effects
@@ -4364,7 +4364,7 @@
 		)
 		(uuid "972748c0-c701-5147-8950-e3369645c271")
 	)
-	(text "-> IAS1 AC-coupled common-mode termination & RTL8211FSI DVDD12"
+	(text "-> IAS1 AC-coupled common-mode termination"
 		(exclude_from_sim no)
 		(at 152.4 351.4 0)
 		(effects
@@ -4436,7 +4436,7 @@
 		)
 		(uuid "916245c4-c5e3-507e-9825-f23e8b85d46b")
 	)
-	(text "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 551 fitted parts, 0 DNP"
+	(text "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 820 fitted parts"
 		(exclude_from_sim no)
 		(at 368.3 279.4 0)
 		(effects
@@ -4459,7 +4459,7 @@
 		)
 		(uuid "15edb3f2-32fd-5c27-a1ae-1a5217b2d584")
 	)
-	(text "AD9484 (8b, 400 MSPS -> 100 MSPS DDC) | AD9708 (8b, 160 MSPS LFM chirp)"
+	(text "AD9484 (8b, 400 MSPS -> 100 MSPS DDC) | AD9708 (8b, 100 / 125 MSPS LFM chirp)"
 		(exclude_from_sim no)
 		(at 368.3 290.9 0)
 		(effects
@@ -4482,7 +4482,7 @@
 		)
 		(uuid "c0156905-6b59-5626-9f38-fb2cf7bda9e5")
 	)
-	(text "AD9253 (2x14b, 125 MSPS -> dec 4..64) | AD9767 (2x14b, 125 MSPS, 70 MHz LPF)"
+	(text "AD9253 (2x14b, 50 / 62.5 MSPS) | AD9767 (2x14b, 100 / 125 MSPS)"
 		(exclude_from_sim no)
 		(at 368.3 302.4 0)
 		(effects
@@ -4528,7 +4528,7 @@
 		)
 		(uuid "184843ee-65b3-5d33-837f-a6b6eda4a847")
 	)
-	(text "Si549 I2C programmable XO (250 MHz default) + ADCLK948 1:8 LVPECL fanout"
+	(text "Si549 I2C programmable XO (400 or 500 MHz) + ADCLK948 1:8 LVPECL fanout"
 		(exclude_from_sim no)
 		(at 368.3 325.4 0)
 		(effects
@@ -4551,7 +4551,7 @@
 		)
 		(uuid "9b5d5b22-2ea3-5eab-85a6-e61c8255d35c")
 	)
-	(text "SGMII eye 616 / 521 mV @ 1.25 Gb/s | IAS1 eyes 411-621 mV | skew <= 5 ps"
+	(text "SGMII eyes 653 / 280 mV (to / from the PHY, typ) @ 1.25 Gb/s | IAS1 eyes 508 mV or more, every corner"
 		(exclude_from_sim no)
 		(at 368.3 336.9 0)
 		(effects

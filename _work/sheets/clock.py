@@ -147,7 +147,7 @@ s.wire(sel, (195.58, sel[1]), (195.58, SELY), (88.9, SELY))
 s.hlabel("CLK_SEL", "input", (88.9, SELY), side="left")
 r401 = part("R401", (187.96, SELY - 3.81))
 vclk(r401.pin(1))
-s.text("CLK_SEL: FPGA open-drain. High/open = CLK1 (Si549), low = CLK0 (SMA).", (88.9, SELY + 5.08))
+s.text("CLK_SEL: FPGA open-drain. High/open = CLK1 (Si549), low = CLK0 (external reference).", (88.9, SELY + 5.08))
 
 # ---------------------------------------------------------------- outputs
 # Fan-out: eight pins 2.54 mm apart spread to four blocks 30.48 mm apart.
