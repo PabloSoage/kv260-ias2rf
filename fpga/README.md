@@ -25,10 +25,10 @@ This folder contains the complete synthesizable Verilog gateware, Vivado 2026.1 
 <!-- fpga-figures:begin -->
 | Design (Vivado 2026.1) | Device | LUTs | FFs | BRAM36 eq. | DSPs | WNS / WHS | Failing endpoints | Reports |
 |---|---|---|---|---|---|---|---|---|
-| `artix_top` | XC7A50T-FTG256-2 | 25,279 (77.5 %) | 28,970 (44.4 %) | 18.0 (24.0 %) | 119 (99.2 %) | +0.007 / +0.033 ns | 0 of 83,391 | [`artix/reports_rev06/`](artix/reports_rev06/) from [`build_rev06.tcl`](artix/build_rev06.tcl) |
+| `artix_top` | XC7A50T-FTG256-2 | 25,541 (78.3 %) | 29,166 (44.7 %) | 18.0 (24.0 %) | 119 (99.2 %) | +0.112 / +0.036 ns | 0 of 83,784 | [`artix/reports_rev06/`](artix/reports_rev06/) from [`build_rev06.tcl`](artix/build_rev06.tcl) |
 | `ias2rf_k26_bd_wrapper` | XCK26-SFVC784-2LV-c | 53,336 (45.5 %) | 46,896 (20.0 %) | 44.0 (30.6 %), 1 URAM | 229 (18.3 %) | +1.043 / +0.010 ns | 0 of 188,554 | [`kria/reports/`](kria/reports/) from [`bd.tcl`](kria/bd.tcl) |
 
-*Post-route, generated from the Vivado reports by `_work/fpga_figures.py` (artix_top: Thu Nov 19 04:24:55 2026; ias2rf_k26_bd_wrapper: Thu Nov 19 09:53:51 2026).*
+*Post-route, generated from the Vivado reports by `_work/fpga_figures.py` (artix_top: Mon Dec 14 13:48:41 2026; ias2rf_k26_bd_wrapper: Thu Nov 19 09:53:51 2026).*
 <!-- fpga-figures:end -->
 
 ---

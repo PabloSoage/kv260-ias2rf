@@ -40,7 +40,8 @@ ARTIX_GROUPS = [
                                   "RFFC5072/PE4312 sequencer logic is flattened into the top level)"),
     (["gen_rev06_eth.*"], "`1000BASE-T` SGMII + UDP MAC + dual-path failover"),
     (["u_dl_pcs_rx", "u_dl_train_fsm"], "1-lane 1.0 Gb/s IAS1 downlink + eye trainer"),
-    (["u_xadc_pps", "u_hk_i2c", "u_clk_mode_ctrl", "u_pmod_spi"], "Safe-boot MMCM DRP / Si549, XADC, 1-PPS, I2C, Pmod SPI"),
+    (["u_xadc_pps", "u_hk_i2c", "u_cold_hold", "u_clk_mode_ctrl", "u_pmod_spi"],
+     "Safe-boot MMCM DRP / Si549, XADC, 1-PPS, I2C with the cold-start hold, Pmod SPI"),
     (["u_adc_cap", "u_adcs_cap", "u_conv_spi"], "High-speed LVDS ADC capture and 3-wire converter init"),
     (["u_dac_radar", "u_dac_sdr", "u_adar_ctrl", "u_rf_switch"], "Non-MMCM DACs, `8x ADAR1000` beamformer, RF switches"),
 ]

@@ -72,24 +72,24 @@ The post-route floorplan below is plotted directly from Vivado 2026.1 placed lea
 | `artix_top` | XC7A50T-FTG256-2 | 25,541 (78.3 %) | 29,166 (44.7 %) | 18.0 (24.0 %) | 119 (99.2 %) | +0.112 / +0.036 ns | 0 of 83,784 | [`artix/reports_rev06/`](../fpga/artix/reports_rev06/) from [`build_rev06.tcl`](../fpga/artix/build_rev06.tcl) |
 | `ias2rf_k26_bd_wrapper` | XCK26-SFVC784-2LV-c | 53,336 (45.5 %) | 46,896 (20.0 %) | 44.0 (30.6 %), 1 URAM | 229 (18.3 %) | +1.043 / +0.010 ns | 0 of 188,554 | [`kria/reports/`](../fpga/kria/reports/) from [`bd.tcl`](../fpga/kria/bd.tcl) |
 
-*Post-route, generated from the Vivado reports by `_work/fpga_figures.py` (artix_top: Thu Nov 19 04:24:55 2026; ias2rf_k26_bd_wrapper: Thu Nov 19 09:53:51 2026).*
+*Post-route, generated from the Vivado reports by `_work/fpga_figures.py` (artix_top: Mon Dec 14 13:48:41 2026; ias2rf_k26_bd_wrapper: Thu Nov 19 09:53:51 2026).*
 <!-- fpga-figures:end -->
 
 <!-- fpga-artix-hier:begin -->
 | Hierarchy | Total LUTs | FFs | RAMB36 | RAMB18 | DSP48E1 | Role |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`artix_top` (total)** | **25,279 (77.5 %)** | **28,970 (44.4 %)** | **13** | **10** | **119 (99.2 %)** | Everything below plus the top level's own logic |
-| `u_sdr_ddc` | 5,644 | 3,754 | 2 | 4 | 30 | Dual-channel wideband SDR DDC (62.5 / 50.0 MSPS) |
-| `u_ddc` | 3,400 | 6,496 | 0 | 0 | 79 | 400 -> 100 -> 25 MSPS AERIS-10 radar DDC, tunable NCO (G-4), anti-alias half-bands and CPI mark (G-8) |
-| `u_d2` + `u_d2_peak` | 4,373 | 6,649 | 0 | 4 | 8 | Rev08 G-7 D2: the 500 MSPS AD9484 path (four-lane NCO, mixer, pruned CIC5, `ddc_hb4`) and its AGC peak detector |
-| `u_dbg_uart` | 1,787 | 653 | 0 | 0 | 0 | G-1 8N1 debug UART monitor, banner, 1 Hz `STAT` and the fourth CSR master |
-| `u_ul_pcs_tx` | 1,281 | 959 | 0 | 0 | 0 | 2-lane `64b/66b` IAS1 uplink PCS |
-| `u_fe_agc` + `u_adcr_peak` | 705 | 556 | 0 | 0 | 1 | Rev08 G-2 to G-6: front-end AGC and its AD9484 peak detector (the expander and RFFC5072/PE4312 sequencer logic is flattened into the top level) |
-| `gen_rev06_eth.*` | 1,995 | 1,870 | 8 | 1 | 0 | `1000BASE-T` SGMII + UDP MAC + dual-path failover |
-| `u_dl_pcs_rx` + `u_dl_train_fsm` | 787 | 723 | 0 | 0 | 0 | 1-lane 1.0 Gb/s IAS1 downlink + eye trainer |
-| `u_xadc_pps` + `u_hk_i2c` + `u_clk_mode_ctrl` + `u_pmod_spi` | 2,513 | 2,274 | 0 | 0 | 0 | Safe-boot MMCM DRP / Si549, XADC, 1-PPS, I2C, Pmod SPI |
-| `u_adc_cap` + `u_adcs_cap` + `u_conv_spi` | 1,122 | 1,009 | 0 | 0 | 0 | High-speed LVDS ADC capture and 3-wire converter init |
-| `u_dac_radar` + `u_dac_sdr` + `u_adar_ctrl` + `u_rf_switch` | 914 | 624 | 3 | 1 | 1 | Non-MMCM DACs, `8x ADAR1000` beamformer, RF switches |
+| **`artix_top` (total)** | **25,541 (78.3 %)** | **29,166 (44.7 %)** | **13** | **10** | **119 (99.2 %)** | Everything below plus the top level's own logic |
+| `u_sdr_ddc` | 5,743 | 3,772 | 2 | 4 | 30 | Dual-channel wideband SDR DDC (62.5 / 50.0 MSPS) |
+| `u_ddc` | 3,482 | 6,502 | 0 | 0 | 79 | 400 -> 100 -> 25 MSPS AERIS-10 radar DDC, tunable NCO (G-4), anti-alias half-bands and CPI mark (G-8) |
+| `u_d2` + `u_d2_peak` | 4,336 | 6,701 | 0 | 4 | 8 | Rev08 G-7 D2: the 500 MSPS AD9484 path (four-lane NCO, mixer, pruned CIC5, `ddc_hb4`) and its AGC peak detector |
+| `u_dbg_uart` | 1,747 | 657 | 0 | 0 | 0 | G-1 8N1 debug UART monitor, banner, 1 Hz `STAT` and the fourth CSR master |
+| `u_ul_pcs_tx` | 1,277 | 958 | 0 | 0 | 0 | 2-lane `64b/66b` IAS1 uplink PCS |
+| `u_fe_agc` + `u_adcr_peak` | 761 | 554 | 0 | 0 | 1 | Rev08 G-2 to G-6: front-end AGC and its AD9484 peak detector (the expander and RFFC5072/PE4312 sequencer logic is flattened into the top level) |
+| `gen_rev06_eth.*` | 2,068 | 1,924 | 8 | 1 | 0 | `1000BASE-T` SGMII + UDP MAC + dual-path failover |
+| `u_dl_pcs_rx` + `u_dl_train_fsm` | 788 | 723 | 0 | 0 | 0 | 1-lane 1.0 Gb/s IAS1 downlink + eye trainer |
+| `u_xadc_pps` + `u_hk_i2c` + `u_cold_hold` + `u_clk_mode_ctrl` + `u_pmod_spi` | 2,569 | 2,333 | 0 | 0 | 0 | Safe-boot MMCM DRP / Si549, XADC, 1-PPS, I2C with the cold-start hold, Pmod SPI |
+| `u_adc_cap` + `u_adcs_cap` + `u_conv_spi` | 1,129 | 1,008 | 0 | 0 | 0 | High-speed LVDS ADC capture and 3-wire converter init |
+| `u_dac_radar` + `u_dac_sdr` + `u_adar_ctrl` + `u_rf_switch` | 902 | 624 | 3 | 1 | 1 | Non-MMCM DACs, `8x ADAR1000` beamformer, RF switches |
 <!-- fpga-artix-hier:end -->
 
 - **Timing (`fpga/artix/reports_rev06/timing_summary.rpt` & `pulse_width.rpt`, with post-route `phys_opt_design`):** Overall design worst slacks are `WNS = +0.112 ns` (`0 / 83,784` failing setup endpoints), `WHS = +0.036 ns` (`0 / 83,298` failing hold endpoints), and `WPWS = +0.008 ns` (`0 / 30,030` failing pulse-width endpoints) (Rev09 build of 14 December with the cold-start hold and the DP83TG720S MDIO start-up, `DRIVE 4` and `SLEW SLOW` on the DAC buses; the build before those two closed at `+0.074 / +0.044 ns`; the per-clock figures below are from the build of 18 November). The I/O attributes alone moved the placement: other runs of the same netlist landed at `-0.04` to `-0.24 ns` on a different 400 MHz DDC path each time, so the script now re-routes for TNS when setup is still negative after its post-route passes, and keeps a dated copy of the routed checkpoint. Before that, in Rev08 (19 November): `WNS = +0.007 ns`, `WHS = +0.033 ns`. Two changes closed it after the audit's gates had pushed it to `-0.186 ns`:

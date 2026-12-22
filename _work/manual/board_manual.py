@@ -39,8 +39,8 @@ CONNECTORS = [
     ("J901", "HFM AMS24D-40MZ5-F", "Coding F (brown). Transmit quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]. Each housing has its own coding, so a cable plug fits only its own quad. Every RF port is DC-blocked. Port 1 AERIS_TX_A: radar chirp from the 14-bit AD9767 DAC1, SW3's second throw. Port 2 SDR_TX_A: AD9767 DAC1 through SW3's default throw, 10 mA full scale. Port 3 SDR_TX_WB: wideband SDR transmit from the AD9708, SW4's second throw. Port 4 AERIS_TX: radar chirp to AERIS-10, the AD9708 through SW4's default throw, 20 mA full scale into a 2:1 balun"),
     ("J902", "HFM AMS24D-40MZ5-C", "Coding C (blue). HF and 14-bit receive quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]. Each housing has its own coding, so a cable plug fits only its own quad. Every RF port is DC-blocked. Port 1 SDR_RX_C: HF receive, no switch, a 30 MHz 7th-order elliptic low-pass, then the AD9253 channel B, full scale about -3.0 dBm, the default HF input. Port 2 SDR_TX_C: HF transmit, no switch, AD9767 DAC2, the default HF output. Port 3 AERIS_IF_A: radar IF into the 14-bit AD9253, SW1's second throw. Port 4 SDR_RX_A: SDR receive A, SW1's default throw to the AD9253 channel A, full scale about -2.4 dBm"),
     ("J903", "HFM AMS24D-40MZ5-D", "Coding D (claret violet). Radar IF and reference quad. Rosenberger HFM (FAKRA Mini) quad, right angle, waterproof, on the south edge. Port k is pin k: ports 1 and 4 are the rear row, 2 and 3 the front row, port 1 on the left seen from the mating side [E, to confirm on a sample]. Each housing has its own coding, so a cable plug fits only its own quad. Every RF port is DC-blocked. Port 1 SDR_RX_WB: wideband SDR receive, SW2's second throw; not connected as built (`C926` is not fitted and the VHF/UHF front end takes the throw through `C927`; swap the two 0402s to use this port; then usable to about 400 MHz, return loss 20 dB or better to 200 MHz). Port 2 AERIS_IF: radar IF from AERIS-10 through SW2's default throw to the AD9484 (400 or 500 MSPS with the master clock), full scale about -17.6 dBm. Port 3: spare, terminated in 50 ohm (`R925`). Port 4 CLK_REF_EXT: the reference clock input from outside the enclosure, through `R416` (0 ohm, not fitted as built; see `J401`)"),
-    ("J961", "HFM AMS24A-40MZ5-E", "VHF/UHF antenna, coding E (green), Rosenberger HFM (FAKRA Mini) single, right angle, waterproof, on the west edge: the Rev08 front end, direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered: the converter's 300 MHz high-pass, AUDIT_Rev08 R1), into the AD9484 through SW2. Bias tee for an active antenna (off at power-up, 5 V or 3.3 V by `JP1301`, 125 mA limit; prefer 3.3 V where the antenna accepts it). Full scale -52 dBm at maximum gain, up to about +2 dBm with the attenuator and the LNA bypassed. No limiter: keep it away from a transmitter on the same vehicle (+25 dBm destroys the LNA)"),
-    ("J1001", "75900-0421", "12 V input, Molex MX150 right-angle header (75900-0421, 2-way, 3.5 mm): pin 1 +12 V, pin 2 GND. A short 16 AWG harness runs from the enclosure wall's sealed bulkhead connector to it. Single power entry for both boards (`L1004` on both lines): feeds the adapter (11.8 W typical, 13.6 W / 1.13 A worst; `F1001` 2 A PTC, 18.3 V OVP) and the KV260 via `U1010`/`J1004` (3.0 A / 3.19 A max limit; 1.90 A typical, 4.13 A rated, 4.32 A worst combined). See POWER_SPEC section 1.4 and section 6"),
+    ("J961", "HFM AMS24A-40MZ5-E", "VHF/UHF antenna, coding E (green), Rosenberger HFM (FAKRA Mini) single, right angle, waterproof, on the west edge: the Rev08 front end, direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered: the converter's 300 MHz high-pass, AUDIT_Rev08 R1), into the AD9484 through SW2. Bias tee for an active antenna (off at power-up, 5 V or 3.3 V by `JP1301`, 125 mA limit; prefer 3.3 V where the antenna accepts it). Full scale about -54 dBm at maximum gain (direct mode), up to about 0 dBm with the attenuator and the LNA bypassed. Above 1.5 GHz the converted range loses gain and sensitivity with frequency (NF about 8 dB at 1.5 GHz, 12.5 dB at 2 GHz, worse toward 3 GHz; RX_VU_SPEC): a band limit, not a fault. No limiter: keep it away from a transmitter on the same vehicle (+25 dBm destroys the LNA)"),
+    ("J1001", "75900-0421", "12 V input, Molex MX150 right-angle header (75900-0421, 2-way, 3.5 mm): pin 1 +12 V, pin 2 GND. A short 16 AWG harness runs from the enclosure wall's sealed bulkhead connector to it. Single power entry for both boards (`L1004` on both lines): feeds the adapter (11.8 W typical, 13.6 W / 1.13 A worst; `F1001` 3 A time-lag fuse, not resettable, 18.3 V OVP) and the KV260 via `U1010`/`J1004` (3.0 A / 3.19 A max limit; 1.90 A typical, 4.13 A rated, 4.32 A worst combined). See POWER_SPEC section 1.4 and section 6"),
     ("J1002", "FAN 5V", "Enclosure fan, JST PH 2-pin vertical, east of `J1004`'s housing (clear of the mated receptacle): pin 1 +5 V (0.5 A PTC `F1002`, decoupled at the header by `C1096` and `C1097`, with `C1092` by `F1002`), pin 2 GND. The lid fan's lead drops straight onto it: allow about 160 mm of lead along the lid"),
     ("J1004", "Micro-Fit 43650-0200", "12 V output to the KV260's `J12` (Molex Micro-Fit 3.0 2-way right angle with a positive latch, mating off the back edge; harness to the KV260's barrel: **pin 1 `GND`, pin 2 `+12V_KV`** (Rev09)): protected by `U1010` (8.0 V UVLO, 14.4 V OVP, 3.0 A limit via `R1043` 6.04 kohm, -60 V reverse); see section 6"),
     ("J1101", "JTAG 2x7 2mm", "Xilinx JTAG for the XC7A50T and its flash (Platform Cable or any 2 mm 14-pin JTAG adapter)"),
@@ -490,17 +490,24 @@ def md(parts, nums):
     w("")
     w("| Limit | What to do | Why |")
     w("|---|---|---|")
-    w("| **Hot: 56 °C** outside ambient `[E]` | Above it, keep the unit off or let the Kria throttle | The KV260 stays commercial "
-      "(K26, Tj 85 °C): its margin runs out first. The figure holds until the thermal simulation runs on the G4 housing "
-      "([ENCLOSURE_G4](ENCLOSURE_G4.md)) |")
-    w("| **Cold: below -20 °C** inside the box | Power the boards, but hold transmit and the RF paths off (warm-up hold) "
-      "until the board sensor `U1104` (TMP1075, I2C 0x48) reads -20 °C or more; do not mate or unmate `J1002` or `J1502` "
-      "below -25 °C | Some parts are rated only from -20 to -35 °C by their makers: the DAC output baluns `T701`, `T801`, "
-      "`T802` (ADT2-1T+, -20 °C), `FL1301` (TA1090EC, -30 °C `[E]`), the JST PH `J1002` and the FPC `J1502` (-25 °C) and "
-      "the KV260's BM20 connectors `J101` to `J103` (-35 °C). A parked car's cabin reaches -40 °C. The hold stays until the "
-      "makers confirm a lower rating; the warm-up time comes with the thermal simulation `[E]`. The FPGA is to enforce "
-      "the hold itself (engage below -23 °C, release at -20 °C), and the screen to show it; until that gateware is "
-      "in, it is the operator's duty |")
+    w("| **Hot: 54 °C** outside ambient `[E]` | Above it, keep the unit off or let the Kria throttle | The "
+      "KV260 stays commercial (K26, Tj 85 °C): its margin runs out first. In the G4 housing, with the K26 "
+      "block on the lid, the K26 reaches 84.5 °C at 56 °C outside; 54 °C is published until the bench "
+      "measures it ([ENCLOSURE_G4](ENCLOSURE_G4.md) §1) |")
+    w("| **Cold: below -20 °C** inside the box | Power the boards, but hold transmit and the RF paths off "
+      "(warm-up hold) until the board sensor `U1104` (TMP1075, I2C 0x48) reads -20 °C or more; do not mate "
+      "or unmate `J1002` or `J1502` below -25 °C | Some parts are rated only from -20 to -35 °C by their "
+      "makers: the DAC output baluns `T701`, `T801`, `T802` (ADT2-1T+, -20 °C), `FL1301` (TA1090EC, -30 °C "
+      "`[E]`), the JST PH `J1002` and the FPC `J1502` (-25 °C) and the KV260's BM20 connectors `J101` to "
+      "`J103` (-35 °C). A parked car's cabin reaches -40 °C. The Artix-7 FPGA now enforces the hold itself "
+      "(`hk_cold_hold.v`, 100 ms `U1104` poll) `[V]`: it holds from power-up until the first valid reading,"
+      " engages below -23 °C, releases after 100 consecutive readings (10 s) at or above -20 °C (3 °C "
+      "hysteresis), and fails safe on 3 failed polls (including a stuck-low I2C bus) or 1 s without a valid"
+      " reading. While held, it gates off both DACs (`AD9708`/`AD9767`), forces the `ADAR1000` T/R lines to"
+      " receive, forces transmit IF switches `SW3`/`SW4` to their default throw, masks `U1313` `EXP_OUT` to"
+      " keep the VU LNA, converter, active-antenna bias tee, and `RFFC5072` `ENBL` off, and drops "
+      "`RFFC5072` register writes; the GPS supply (`GPS_3V3` on `J1503`) is not touched. The warm-up time "
+      "comes with the thermal simulation `[E]`. |")
     w("")
     w("`J1501` (USB-C, -25 °C) is for the bench only. The CH340X console `U1502` and the PROG button `SW1101` (both "
       "-20 to +70 °C) are not fitted in the vehicle build.")
