@@ -91,6 +91,7 @@ PARTS: list[tuple[str, list[tuple[str, str]]]] = [
             ("Radar Chirp DAC Chain (AD9708)", "docs/DAC_RADAR_SPEC.md"),
             ("SDR Transmit DAC Chain (AD9767)", "docs/DAC_SDR_SPEC.md"),
             ("RF Switch Matrix & Connector Routing (M3SWA2-34DR+)", "docs/ROUTING_SPEC.md"),
+            ("VHF/UHF Front End (J961, RFFC5072 Converter)", "docs/RX_VU_SPEC.md"),
             ("Front-End Artix-7 Control & Ethernet PHY", "docs/CONTROL_SPEC.md"),
             ("Power Tree, Sequencing & Protection", "docs/POWER_SPEC.md"),
             ("PSU Board: Vehicle Supply for Both Boards (LTC4364 + LM5177)", "docs/PSU_SPEC.md"),
