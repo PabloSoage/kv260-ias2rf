@@ -163,4 +163,24 @@ and the PE42442 and SKY13418 thresholds (1.17 V, 1.35 V) are far below it.
     primary's return resonates near 3 GHz. The mixer input now stays within 1 dB of 10 dB return loss from
     300 MHz to 3 GHz (worst −9.1 dB at 2.3 GHz, the TC1-1-13M+ itself; a short at pin 4 gives −8.9 dB) `[V]`.
     The 300 MHz-3 GHz converted range works, with sensitivity falling above 1.5 GHz.
+- **Rev09: linearity, rejection and LO leakage of the same full-wave chain** (maximum gain, IF at 135 MHz). The
+  copper, filters and gains are solved or measured; the RFFC5072 is its data sheet's low-current figure (IIP3
+  +10 dBm) and the SPF5043Z its 3 V table (OIP3 26.5 dBm at the IF), so the linearity lines are `[E]`:
+
+  | Mode | IIP3 `[E]` | Image rejection | Path loss at the IF | LO, mixer input to `J961` |
+  |---|---|---|---|---|
+  | UHF, 300-480 MHz | −8.3 to −9.5 dBm | 24 dB at 300 MHz, 53-62 dB from 390 MHz | 51-53 dB | 32-66 dB |
+  | ADS-B, 1090 MHz | −2.5 dBm | 35 dB (SAW taken as 40 dB `[E]`) | 86 dB | 68 dB |
+  | General, 300-900 MHz | −5.4 to −9.6 dBm | **1-3 dB** | 51-55 dB | 29-31 dB |
+  | General, 1.2-3 GHz | −3.4 to +9.7 dBm | **6 dB at 1.2 GHz, none above** | 104-117 dB | 26-29 dB |
+
+  - **The second SPF5043Z, the IF amplifier, sets the IIP3**, not the mixer. The PE4312 sits after it, so its
+    attenuation raises full scale but not IIP3. The figures leave out the ADC.
+  - **General coverage has no image rejection:** a signal 270 MHz from the wanted one, on the other side of the LO,
+    is received at nearly the same level. Move the LO to the other side to tell them apart, or use an external filter.
+  - The path loss at the IF is relative to the wanted signal and adds to the mixer's own RF-to-IF isolation
+    (35-50 dB `[E]`).
+  - The RFFC5072's data sheet gives no LO-to-RF isolation. With the −45 dBm at the mixer input estimated in
+    [AUDIT_Rev08.md](AUDIT_Rev08.md) (R3), the LO reaches `J961` at −71 dBm or lower with the LNA in, below the
+    −57 dBm receiver limit `[E]`. The gateware keeps the LNA in for this reason.
 - **openEMS 3-D layout model (`HP300`, optional):** dropped per the 1 h solver budget. On the 8-layer `JLC08161H-2116C` stack (`40 um` vertical cell, `dt = 74.5 fs`, `~2.36M–3.5M` cells), a single non-resonant capacitor sanity test ran ~`3.0 ms/TS` (`520 MC/s`); ringing down `HP300`'s `112.5 MHz` (`22 nH + 91 pF`, `Q = 45`, `tau = 127 ns`) and `171.2 MHz` resonators to `-40 dB` requires ~`7.8M` timesteps (`~10–15 h`).
