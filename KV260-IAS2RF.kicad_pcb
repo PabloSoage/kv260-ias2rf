@@ -389962,6 +389962,17 @@
 			(uuid "ce9083d8-7ffa-4781-9989-bf48d514fd0d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 -90)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -392323,7 +392334,7 @@
 			(uuid "1ffb20d2-0c42-4dba-af7e-ad1cc80908fb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal.step"
+		(model "${KIPRJMOD}/mech/models3d/Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)

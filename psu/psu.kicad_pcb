@@ -8906,7 +8906,7 @@
 			(uuid "dfae4b21-87ce-4273-8344-08eb24e6f49e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1225_3264Metric.step"
+		(model "${KIPRJMOD}/../mech/models3d/R_1225_3264Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)

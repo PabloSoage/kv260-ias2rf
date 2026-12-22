@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parametric 3-D STEP models of the six footprints Rev09 added (G3), for the renders and the case check.
+"""Parametric 3-D STEP models of the footprints Rev09 added that KiCad's library has no model for (G3, G6), for the renders and the case check.
 
 Envelope models from the makers' drawings: the outline, the height, the pins and the parts that matter for
 interference (housings over the board edge, flanges, blades). Fine detail (latches, coding ribs, contact
@@ -20,6 +20,10 @@ x, STEP Y = -footprint y (the board edge, at footprint -y, is at STEP +y), Z up 
   Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical
                                      G125-MS1XX05L3P issue 9: shroud 6.30 x 5.8, 4.90 high, latches to 6.9 at
                                      7.70 across, open top with the two rows of pins
+  Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal
+                                     43650-0200: the footprint's fabrication outline, 9.65 x 9.90 [E: 6.2 high, as in
+                                     check_case_g4.py]
+  R_1225_3264Metric                  Ralec RLPL12 1225: 3.2 x 6.4, terminals on the long sides [E: 0.65 high]
 
 Colours follow the render rules: dark housings (the HFM coding colour is chosen at ordering), satin tin metal,
 never white.
@@ -165,9 +169,27 @@ def dlw32mh():
     save("L_CMC_Murata_DLW32MH_3225", [(core, FERRITE), (caps, METAL)])
 
 
+def micro_fit():
+    # Horizontal: the housing lies from 0.98 behind the pins to 8.92 ahead of them (STEP +y), over the 3.0 mm peg
+    body = box(-3.325, 6.325, -0.98, 8.92, 0.0, 6.2)
+    body = body.cut(box(-2.1, 5.1, 1.5, 9.0, 1.0, 5.2))               # the plug's cavity, open at the mating face
+    body = body.union(box(-0.2, 3.2, 5.9, 8.6, 6.2, 6.7))             # latch ramp on the top face
+    metal = metal_pins([(0.0, 0.0, 0.9, 3.0), (3.0, 0.0, 0.9, 3.0)])
+    for x in (0.0, 3.0):
+        metal = metal.union(box(x - 0.32, x + 0.32, 1.0, 7.6, 2.78, 3.42))     # contacts in the cavity
+    peg = pin(1.5, 4.32, 2.7, -2.0, 0.5)
+    save("Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", [(body.union(peg), HOUSING), (metal, METAL)])
+
+
+def r_1225():
+    body = box(-1.1, 1.1, -3.2, 3.2, 0.05, 0.65)
+    caps = box(-1.6, -1.1, -3.2, 3.2, 0.0, 0.62).union(box(1.1, 1.6, -3.2, 3.2, 0.0, 0.62))
+    save("R_1225_3264Metric", [(body, FERRITE), (caps, METAL)])
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     import sys
-    for f in (hfm_quad, hfm_single, hmtd, mx150, pico_clasp, dlw32mh, gecko):
+    for f in (hfm_quad, hfm_single, hmtd, mx150, pico_clasp, dlw32mh, gecko, micro_fit, r_1225):
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
             f()
