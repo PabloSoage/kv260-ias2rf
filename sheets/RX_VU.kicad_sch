@@ -6,7 +6,7 @@
 	(paper "A1")
 	(title_block
 		(title "RX_VU - VHF/UHF receive front end")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "VHF/UHF receive front end: bias tee, LNA, preselectors, RFFC5072 converter")
 	)

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "ADC_RADAR - AD9484 radar ADC and its AD8352 drivers")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "AD9484 8-bit 400/500 MSPS Radar IF Digitizer & AD8352 Driver")
 	)

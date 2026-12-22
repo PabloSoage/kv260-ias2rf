@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "ROUTING - 4 x M3SWA2 SPDT channel routing, IF SMAs")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "50-ohm Coplanar Waveguide RF Switch Matrix, SMAs & ESD Protection")
 	)

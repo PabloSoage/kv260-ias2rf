@@ -9,7 +9,7 @@
 	(paper "A3")
 	(title_block
 		(title "KV260-IAS2RF")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "8-Layer RF/Radar/SDR Front-End for Kria KV260 (Apache-2.0)")
 	)

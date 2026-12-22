@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DAC_RADAR - AD9708 radar chirp DAC, reconstruction filter, balun")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "AD9708 8-bit 160 MSPS Radar LFM Chirp TX & 7th-Order Elliptic LPF")
 	)

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "IAS_LINK - Hirose IAS1 link to the Kria, AC coupling, terminations")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "Kria KV260 IAS1 High-Speed LVDS & Housekeeping Interface")
 	)

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "KVPWR - single power entry: input choke, KV260 supply eFuse")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "Single power entry: L1004 common-mode choke, U1010 KV260 eFuse, J1004")
 	)

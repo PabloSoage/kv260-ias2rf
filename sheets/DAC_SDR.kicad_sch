@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DAC_SDR - AD9767 dual SDR DAC, interleaved, filters and baluns")
-		(rev "Rev08.1")
+		(rev "Rev09")
 		(company "KV260-IAS2RF")
 		(comment 1 "AD9767 Dual 14-bit 125 MSPS SDR I/Q TX & Elliptic LPFs")
 	)

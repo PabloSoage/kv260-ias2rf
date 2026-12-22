@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "PSU - vehicle and bench power for the adapter and the KV260")
-		(rev "1")
+		(rev "1.1")
 		(company "kv260-ias2rf")
 	)
 	(layers
