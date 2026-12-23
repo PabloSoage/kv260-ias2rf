@@ -1432,10 +1432,11 @@ within ±50 mV of zero and turns back by more than 5 mV inside that band, withou
 other corner dwells 179 ps or less with monotonic edges. The slow corner is listed for the bench (scope at
 N11/N12 or the IDELAY eye at 500 MHz).
 
-**CAN (`U1506` to a 2 m harness, 120 Ω at the far end).** TCAN3403 IBIS, `D1531` as 11 pF (and 17 pF) per line,
-the harness as a 120 Ω line `[E]`. At 2 and 5 Mb/s, every corner: dominant 2.07 V or more at `J1503` (2.04 V at
-the far end), recessive 0.044 V or less, settled within 27 % of the bit. The 17 pF case changes nothing
-visible.
+**CAN (`U1506` to a 2 m harness, 120 Ω at the far end).** TCAN3403 IBIS, `D1531` as 11, 17, 20 and 25 pF per
+line (the fitted BORN `PESD1CAN` is 20 pF typical and 25 pF maximum `[V]`), the harness as a 120 Ω line `[E]`. At
+2 and 5 Mb/s, every corner: dominant 2.07 V or more at `J1503` (2.04 V at the far end), recessive 0.044 V or less,
+settled within 27 % of the bit. The capacitance changes the levels by 1 mV at most. One node and one terminated
+line only: a bus with more nodes is not covered.
 
 ### 9.15 Rev09: what the bench must confirm (15 December 2026)
 
