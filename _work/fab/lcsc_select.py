@@ -69,7 +69,7 @@ C0G, XR = ("C0G", "NP0", "C0G(NP0)"), ("X7R", "X7S", "X6S")
 RULES = {
     ("100n", "C_0402_1005Metric"): ("C", "100n", "0402", 16, XR),
     # Rev09 G2: the former X5R lines take named X7R/X7S/X6S parts whose DC-bias curves were read from Samsung's
-    # pages (_work/ansys/cap_curves.py of the docs repository), same case and value unless stated
+    # pages, same case and value unless stated
     ("10u", "C_0805_2012Metric"): ("P", "CL21B106KOQNNNE", r"^CL21B106KOQNNNE"),      # X7R 16 V, up to +5V0
     ("1u", "C_0402_1005Metric"): ("P", "CL05X105KA5NQNC", r"^CL05X105KA5NQNC"),      # X6S 25 V, the X5R curve
     ("1n", "C_0402_1005Metric"): ("C", "1n", "0402", 25, XR),
