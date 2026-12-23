@@ -4436,7 +4436,7 @@
 		)
 		(uuid "916245c4-c5e3-507e-9825-f23e8b85d46b")
 	)
-	(text "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 820 fitted parts"
+	(text "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 822 fitted parts"
 		(exclude_from_sim no)
 		(at 368.3 279.4 0)
 		(effects

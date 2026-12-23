@@ -114,6 +114,6 @@ RF lines off 50 Ω.
 
 | Check | Result |
 |---|---|
-| Script run on the placed board | 17 files in the zip (8 copper layers, 2 mask, 2 paste, 2 silkscreen, outline, drill, job file), **BOM 241 lines / 820 parts, 234 with a code, CPL 820 placements, DRC 0 errors, 0 unconnected pads, 0 parity problems (22 December, Rev09)**. Before: 236 lines / 785 parts (19 November, single power entry and RJ45 shield RC on the Rev08 board; 224 / 770 pre-KVPWR, 214 / 739 on 17 Nov) |
+| Script run on the placed board | 17 files in the zip (8 copper layers, 2 mask, 2 paste, 2 silkscreen, outline, drill, job file), **BOM 242 lines / 822 parts, 235 with a code, CPL 822 placements, DRC 0 errors, 0 unconnected pads, 0 parity problems (23 December, Rev09)**. Before: 241 lines / 820 parts (22 December, before the CAN port change); 236 lines / 785 parts (19 November, single power entry and RJ45 shield RC on the Rev08 board; 224 / 770 pre-KVPWR, 214 / 739 on 17 Nov) |
 | CPL against BOM | The same 785 references in both (19 Nov) |
 | Settings against JLCPCB's KiCad guide | Protel extensions, subtract soldermask, zone check; Excellon mm, decimal, absolute, alternate oval mode, all as the guide lists |

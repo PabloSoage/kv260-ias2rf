@@ -673,7 +673,7 @@ def rebuild_and_wire_root():
     add_rect(302.26, 266.70, 574.04, 353.06, stroke_rgb=(40, 100, 70), fill_rgba=(245, 253, 248, 0.95))
     add_text("KV260-IAS2RF — VERIFIED HARDWARE & GATEWARE PARAMETERS", 304.80, 271.78, 1.524, bold=True)
     specs = [
-        ("PCB Stackup & Form Factor:", "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 820 fitted parts"),
+        ("PCB Stackup & Form Factor:", "8-layer JLCPCB JLC08161H-2116C (L2/L5/L7 solid GND), 822 fitted parts"),
         ("Radar RX & TX Channels:", "AD9484 (8b, 400 MSPS -> 100 MSPS DDC) | AD9708 (8b, 100 / 125 MSPS LFM chirp)"),
         ("SDR I/Q Channels:", "AD9253 (2x14b, 50 / 62.5 MSPS) | AD9767 (2x14b, 100 / 125 MSPS)"),
         ("Phased-Array Steering:", "8x ADAR1000 (32 channels, 10.5 GHz X-band AERIS-10, 25 MHz SPI + TR strobes)"),

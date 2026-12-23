@@ -80,6 +80,7 @@ RULES = {
     ("0.3p", "C_0402_1005Metric"): ("C", "0.3p", "0402", 25, C0G),
     ("5p", "C_0402_1005Metric"): ("C", "5p", "0402", 25, C0G),
     ("22p", "C_0402_1005Metric"): ("C", "22p", "0402", 25, C0G),
+    ("22p 1% 100V", "C_0603_1608Metric"): ("P", "GCM1885C2A220FA16", r"^GCM1885C2A220FA16"),  # CAN pair: 1 % needed
     ("8.2p", "C_0402_1005Metric"): ("C", "8.2p", "0402", 25, C0G),
     ("20p", "C_0402_1005Metric"): ("C", "20p", "0402", 25, C0G),
     ("62p", "C_0402_1005Metric"): ("C", "62p", "0402", 25, C0G),
@@ -238,7 +239,7 @@ RULES = {
     ("BM06B-SRSS-TB", "JST_SH_BM06B-SRSS-TB_1x06-1MP_P1.00mm_Vertical"): (
         "P", "BM06B-SRSS-TB", r"^BM06B-SRSS-TB\(LF\)\(SN\)$"),
     ("TCAN3403DDFRQ1", "SOT-23-8"): ("P", "TCAN3403DDFRQ1", r"^TCAN3403DDFRQ1$"),   # Rev08 audit P1: +-58 V bus
-    ("PESD1CAN", "SOT-23"): ("P", "PESD1CAN", r"^PESD1CAN(,215|-U)?$"),
+    ("PESD2CANFD36UT-Q", "SOT-23"): ("P", "PESD2CANFD36UT-Q", r"^PESD2CANFD36UT-Q"),
     ("PTC 0.2A hold", "Fuse_0805_2012Metric"): ("P", "JK-SMD0805-020", r"^JK-SMD0805-020"),
     ("CH340X", "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL"): ("P", "CH340X", r"^CH340X$"),
     ("USBLC6-2SC6", "SOT-23-6"): ("P", "USBLC6-2SC6", r"^USBLC6-2SC6"),

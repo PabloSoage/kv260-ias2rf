@@ -9910,7 +9910,7 @@
 		)
 		(uuid "4b10e37d-57f1-579a-840c-36541d43e5f8")
 	)
-	(text "6. Vehicle CAN (PS CAN1, R5F core 1): J1503 3/2 (CANH/CANL) -> D1531, C1551/C1552 (22 pF 1 %, matched pair) -> U1506 TCAN3403. RXD -> R1556/R1557 -> J1502 pin 8 (J9 CLK_N, 1.2 V)."
+	(text "6. Vehicle CAN (PS CAN1, R5F core 1): J1503 1/4 (CANH/CANL) -> D1531, C1551/C1552 (22 pF 1 %, matched pair) -> U1506 TCAN3403. RXD -> R1556/R1557 -> J1502 pin 8 (J9 CLK_N, 1.2 V)."
 		(exclude_from_sim no)
 		(at 20.32 364.49 0)
 		(effects

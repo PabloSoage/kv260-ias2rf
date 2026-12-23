@@ -1443,7 +1443,8 @@ with a twisted pair. `D1531` is now a `PESD2CANFD36UT-Q` (36 V stand-off, AEC-Q1
 `U1506`, with `C1551` and `C1552`, 22 pF 1 % C0G, next to it. The port tolerates 118 mA with equal lines and 111 mA
 with 0.1 pF of difference between them (91 mA before the change); 200 mA is not reached. The 1 % is a requirement:
 with 5 % capacitors the port is worse than before. Both lines run 0.15 mm wide on the outer layers with one via
-each: 12.95 mm and 3.770 pF of copper on `CANH`, 13.17 mm and 3.750 pF on `CANL`, 0.02 pF apart. `R1558`, `R1559`
+each: 12.95 mm and 3.770 pF of copper on `CANH`, 13.17 mm and 3.750 pF on `CANL`, 0.02 pF apart. As routed, the port tolerates 117 mA without counting that copper, and
+123 mA with it. `R1558`, `R1559`
 (2.2 kΩ, 1206) and `C1553` (4.7 nF) are footprints only; fitted, they raise 118 mA to 135 mA. The new diode takes
 1.5 A of 8/20 µs surge against 7 A for the old one. The script is `_work/rev09_can_bci.py`.
 
