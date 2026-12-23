@@ -276,7 +276,8 @@ balls; the die draws on all its balls of a rail at once, so from a plane the pat
 in parallel. Both boards above are computed with the same model. Without the four bottom-side
 caps VCCINT went over its target from 81 MHz (149 mΩ at 100 MHz). Above 100 MHz the package and
 the die's own capacitance take over, which a board model cannot see; UG483 sets the board's job at
-100 kHz–10 MHz, where VCCINT is at less than half its target.
+100 kHz–10 MHz, where VCCINT is at less than half its target. The solved planes of Rev09 give VCCINT 25 mΩ in that band and
+122 mΩ at 100 MHz, 2 % over the target at that point only, and `+1V8_D` over its target from 22 MHz (§9.15 lists it for the bench) `[E]`.
 
 The other rails' plots: [`sim/pdn_1V8_D.png`](sim/pdn_1V8_D.png), [`sim/pdn_2V5.png`](sim/pdn_2V5.png),
 [`sim/pdn_3V3_D.png`](sim/pdn_3V3_D.png).
@@ -1457,8 +1458,9 @@ first board measures them.
 |---|---|---|---|
 | `FPGA_CLK` at 500 MHz, max corner (§9.14) | 388 ps within ±50 mV of zero, no extra crossing `[V]` | `N11`/`N12` differential with an active probe, and MMCM lock and the IDELAY eye at 500 MHz | Retune `R1115`/`R1116` |
 | `AD9484` `AVDD` (`+1V8_A`), DC drop | 113 mV worst from the regulator to the pins: 1.737 V, 1.718 V with the LDO's 1 % against the ADC's 1.70 V minimum `[E]` | `+1V8_A` at `U501`'s decoupling at full load, against `TP6` | Thicker `+1V8_A` copper or more vias on its feed in the next revision |
-| `+1V8_D` impedance above 22 MHz | Crosses the 0.7 Ω target at 22 MHz, 3.1 Ω at 100 MHz, a plane resonance at 708 MHz `[E]` | Ripple on `+1V8_D` at Bank 35's decoupling with the ADAR SPI and the DAC buses busy | Add one or two 100 nF 0402 near `U1101` Bank 35 (helps 22 to 100 MHz; does nothing for the 708 MHz resonance) |
+| `+1V8_D` impedance above 22 MHz | Crosses the 0.7 Ω target at 22 MHz, 3.1 Ω at 100 MHz, a plane resonance at 750 MHz `[E]` | Ripple on `+1V8_D` at Bank 35's decoupling with the ADAR SPI and the DAC buses busy | Add one or two 100 nF 0402 near `U1101` Bank 35 (helps 22 to 100 MHz; does nothing for the 750 MHz resonance) |
 | `SGRX` eye and `AD9253` at 1 Gb/s | `SGRX` 250 to 290 ps open of an 800 ps UI at typ and min, the narrowest eye that passes; `AD9253` passes at 875 Mb/s (43 to 69 % of the UI) `[E]` | The IDELAY eye scan in the gateware on both | Retune the IDELAY taps from the scan |
+| Radiated emissions of the harness, CISPR 25 Class 5 | CAN at 500 kbit/s passes by 2.9 dB at worst, at 90.7 MHz with the local ground; CAN at 1 Mbit/s is 3.1 dB over there. Clocks through the board's copper stay 30 dB or more under the limit. Noise between the board's ground and the enclosure, and from the ICs, is not modelled `[E]` | Common-mode noise on `J1503` and `J1001`, 30 MHz to 1 GHz, first in the FM band | A common-mode choke at `J1503`, after checking bulk current injection again; a shorter or wider bond to the chassis |
 
 ## 10. How it was checked
 
