@@ -678,7 +678,7 @@
   {
    "fault": "CAN bus shorted to +12-24 V (battery, jump start)",
    "limiter": "TCAN3403-Q1: +-58 V bus fault protection [V]",
-   "result": "survives; PESD1CAN clamps the transients above 24 V",
+   "result": "survives; PESD2CANFD36UT-Q clamps the transients above 36 V",
    "note": "the TCAN330 (+-14 V) of the first audit would not have",
    "ok": true
   },

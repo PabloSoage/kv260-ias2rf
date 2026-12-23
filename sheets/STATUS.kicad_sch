@@ -9910,7 +9910,7 @@
 		)
 		(uuid "4b10e37d-57f1-579a-840c-36541d43e5f8")
 	)
-	(text "6. Vehicle CAN (PS CAN1, R5F core 1): J1503 3/2 (CANH/CANL) -> D1531 -> U1506 TCAN330. RXD -> R1556/R1557 -> J1502 pin 8 (J9 CLK_N, 1.2 V)."
+	(text "6. Vehicle CAN (PS CAN1, R5F core 1): J1503 3/2 (CANH/CANL) -> D1531, C1551/C1552 (22 pF 1 %, matched pair) -> U1506 TCAN3403. RXD -> R1556/R1557 -> J1502 pin 8 (J9 CLK_N, 1.2 V)."
 		(exclude_from_sim no)
 		(at 20.32 364.49 0)
 		(effects
@@ -19113,7 +19113,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PESD1CAN"
+		(property "Value" "PESD2CANFD36UT-Q"
 			(at 232.41 273.05 0)
 			(effects
 				(font
@@ -19140,7 +19140,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ESD on CANH and CANL, 36 V stand-off, 3.9 pF, AEC-Q101"
 			(at 232.41 255.27 0)
 			(hide yes)
 			(effects
@@ -20388,4 +20388,426 @@
 			(type default)
 		)
 		(uuid "74f3d425-fa24-45cc-b668-9cdd716bd3ff")
-	))
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 264.16 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9b3b5145-8dd5-4570-b56d-e102464dcece")
+		(property "Reference" "C1551"
+			(at 266.70 254.00 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "22p 1% 100V"
+			(at 266.70 256.54 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 264.16 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 264.16 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "CANH to ground for BCI, 1 % C0G: the pair must match"
+			(at 264.16 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "e571dee8-ffe0-4c23-813b-83c68c76dda6")
+		)
+		(pin "2"
+			(uuid "fc6981b5-b9be-45dc-88c1-dece3dc73cef")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "C1551")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CAN_H"
+		(at 264.16 251.46 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "a497d2c8-a45b-4ddb-90ce-bc8652178857")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 264.16 259.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "12b605af-bb0b-4364-a28d-0a83a9d6b81f")
+		(property "Reference" "#PWR2729"
+			(at 266.70 257.81 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 266.70 260.35 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 264.16 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 264.16 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 264.16 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "ddb79c48-b4a8-4267-9e0e-3ab63fee2eee")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "#PWR2729")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 287.02 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "460b537b-cf72-429c-86a8-29738f91f4e1")
+		(property "Reference" "C1552"
+			(at 289.56 254.00 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "22p 1% 100V"
+			(at 289.56 256.54 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 287.02 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 287.02 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "CANL to ground for BCI, 1 % C0G: the pair must match"
+			(at 287.02 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "83a8d7fb-2996-4d84-8007-85c80832fd95")
+		)
+		(pin "2"
+			(uuid "29628e7f-a74b-4e17-a0cc-bf0b3d516d41")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "C1552")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CAN_L"
+		(at 287.02 251.46 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "bbeae8be-7c96-41bc-b699-e7591ceb618c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 287.02 259.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "4495368a-53d2-4428-8366-6944f3588da6")
+		(property "Reference" "#PWR2730"
+			(at 289.56 257.81 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 289.56 260.35 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 287.02 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 287.02 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 287.02 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "db6e9728-a5d8-47d1-8bbe-778681718af4")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "#PWR2730")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 309.88 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "58bbbd16-3067-48b6-859e-bd921e655848")
+		(property "Reference" "R1558"
+			(at 312.42 254.00 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "2.2k"
+			(at 312.42 256.54 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 309.88 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 309.88 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "BCI option, not fitted: CANH to CAN_SPLIT, 1206 for 250 mW"
+			(at 309.88 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "17099fa8-c6d0-4d11-8ccf-4aaeb59923e1")
+		)
+		(pin "2"
+			(uuid "90eadc25-dec8-4f5b-b9a1-8a3fe4854302")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "R1558")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CAN_H"
+		(at 309.88 251.46 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "e0567918-0ec1-47bc-a877-5986ca36cc65")
+	)
+	(label "CAN_SPLIT"
+		(at 309.88 259.08 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "3d2b1368-3a99-400b-a11d-ffac6829bf91")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 332.74 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "8a3fd214-aca9-4a41-bf1a-a75a9b5d04e8")
+		(property "Reference" "R1559"
+			(at 335.28 254.00 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "2.2k"
+			(at 335.28 256.54 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 332.74 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 332.74 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "BCI option, not fitted: CANL to CAN_SPLIT, 1206 for 250 mW"
+			(at 332.74 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "38587b11-73e4-40c2-8d8a-303d40530952")
+		)
+		(pin "2"
+			(uuid "a5217f11-0772-4223-8104-7388b5d3c768")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "R1559")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CAN_L"
+		(at 332.74 251.46 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "e6990070-29bb-4666-9b7b-465dade2afb0")
+	)
+	(label "CAN_SPLIT"
+		(at 332.74 259.08 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "a079f593-08c9-458c-aeb1-cbe916067601")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 355.60 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "777d6589-67d9-4333-8033-f34209095419")
+		(property "Reference" "C1553"
+			(at 358.14 254.00 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "4.7n"
+			(at 358.14 256.54 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 355.60 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 355.60 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" "BCI option, not fitted: CAN_SPLIT to ground"
+			(at 355.60 255.27 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "00e8dac5-ed9d-4353-997f-a03151804c03")
+		)
+		(pin "2"
+			(uuid "ecd7064e-8707-4b67-8a05-5a52bcd42d33")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "C1553")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CAN_SPLIT"
+		(at 355.60 251.46 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "14d39166-67ad-403e-b90e-1834aaf7441d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 355.60 259.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f8717fff-1589-4c57-bb84-779f33609478")
+		(property "Reference" "#PWR2731"
+			(at 358.14 257.81 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 358.14 260.35 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" ""
+			(at 355.60 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Datasheet" ""
+			(at 355.60 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Description" ""
+			(at 355.60 259.08 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(pin "1"
+			(uuid "b2a9c323-1189-4e21-8481-98d176e85b73")
+		)
+		(instances
+			(project "KV260-IAS2RF"
+				(path "/56c49378-41a8-4cbc-b1f4-3d0ea65d2366/b9a2f118-1044-5470-8ad4-47f9640e7c61"
+					(reference "#PWR2731")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

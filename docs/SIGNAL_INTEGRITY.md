@@ -1432,11 +1432,20 @@ within ±50 mV of zero and turns back by more than 5 mV inside that band, withou
 other corner dwells 179 ps or less with monotonic edges. The slow corner is listed for the bench (scope at
 N11/N12 or the IDELAY eye at 500 MHz).
 
-**CAN (`U1506` to a 2 m harness, 120 Ω at the far end).** TCAN3403 IBIS, `D1531` as 11, 17, 20 and 25 pF per
-line (the fitted BORN `PESD1CAN` is 20 pF typical and 25 pF maximum `[V]`), the harness as a 120 Ω line `[E]`. At
+**CAN (`U1506` to a 2 m harness, 120 Ω at the far end).** TCAN3403 IBIS, 11, 17, 20, 25 and 27 pF per line
+to ground at `J1503` (fitted: 22 pF plus 3.9 pF typical, 4.3 pF maximum, of `D1531` `[V]`), the harness as a 120 Ω line `[E]`. At
 2 and 5 Mb/s, every corner: dominant 2.07 V or more at `J1503` (2.04 V at the far end), recessive 0.044 V or less,
 settled within 27 % of the bit. The capacitance changes the levels by 1 mV at most. One node and one terminated
 line only: a bus with more nodes is not covered.
+
+**CAN port against bulk current injection (23 December 2026) `[E]`.** The target is 100 mA (ISO 11452-4, level II)
+with a twisted pair. `D1531` is now a `PESD2CANFD36UT-Q` (36 V stand-off, AEC-Q101) in the path from `J1503` to
+`U1506`, with `C1551` and `C1552`, 22 pF 1 % C0G, next to it. The port tolerates 118 mA with equal lines and 111 mA
+with 0.1 pF of difference between them (91 mA before the change); 200 mA is not reached. The 1 % is a requirement:
+with 5 % capacitors the port is worse than before. Both lines run 0.15 mm wide on the outer layers with one via
+each: 12.95 mm and 3.770 pF of copper on `CANH`, 13.17 mm and 3.750 pF on `CANL`, 0.02 pF apart. `R1558`, `R1559`
+(2.2 kΩ, 1206) and `C1553` (4.7 nF) are footprints only; fitted, they raise 118 mA to 135 mA. The new diode takes
+1.5 A of 8/20 µs surge against 7 A for the old one. The script is `_work/rev09_can_bci.py`.
 
 ### 9.15 Rev09: what the bench must confirm (15 December 2026)
 

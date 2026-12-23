@@ -30,7 +30,7 @@ STATUS sheet (Rev08) - the connection specification. See docs/REV08_PLAN.md sect
   TXD: TXD = NOR(pin 6, pin 10) = TX. An NPN stays off while the K26 is unconfigured, even against a weak
   pull-up, so the bus stays recessive; the TCAN3403 also times out a stuck dominant TXD. Pins 6 and 10 are therefore
   no longer grounds; 7 and 9 still are. The bus leaves on J1503, now a 6-way JST-SH shared with the GPS receiver
-  (2 CANL, 3 CANH, 1 and 4 ground), behind a PESD1CAN. No termination: a tap on a car's bus must not terminate it.
+  (2 CANL, 3 CANH, 1 and 4 ground), behind a PESD2CANFD36UT-Q. No termination: a tap on a car's bus must not terminate it.
 
 These parts were first planned on the CONTROL sheet; that A1 sheet has no free area large enough to draw them
 legibly, so they have their own sheet, joined to CONTROL by PMOD_SPARE1/2 and to CLOCK by XO_SCL/XO_SDA.
@@ -67,8 +67,8 @@ PARTS = {
     "Q1530": ("Transistor_BJT:Q_NPN_BEC", "MMBT3904", "Package_TO_SOT_SMD:SOT-23",
               "CAN TX from FPC pin 6; with Q1531 a NOR into TXD (one of pins 6, 10 is a J9 ground)"),
     "Q1531": ("Transistor_BJT:Q_NPN_BEC", "MMBT3904", "Package_TO_SOT_SMD:SOT-23", "CAN TX from FPC pin 10"),
-    "D1531": ("Power_Protection:NUP2105L", "PESD1CAN", "Package_TO_SOT_SMD:SOT-23",
-              "ESD on CANH and CANL"),
+    "D1531": ("Power_Protection:NUP2105L", "PESD2CANFD36UT-Q", "Package_TO_SOT_SMD:SOT-23",
+              "ESD on CANH and CANL, 36 V stand-off, 3.9 pF, AEC-Q101"),
     "U1505": ("74xGxx:74LVC1G17", "SN74LVC1G17DCKR", "Package_TO_SOT_SMD:SOT-353_SC-70-5",
               "PPS Schmitt buffer: drives J9 pin 12 through either cable type"),
     "D1530": ("Device:D_TVS", "PESD5V0F1BL", "Diode_SMD:D_SOD-882", "ESD on the GPS PPS input"),
@@ -99,7 +99,7 @@ PINS = {
               "B7": "USB_DN", "A8": "NC", "B8": "NC", "SH": GND},
     "J1502": {"12": "J9_PPS12", "4": "J9_PPS4", "6": "J9_CAN_TX6", "10": "J9_CAN_TX10", "8": "J9_CAN_RX",
               "7": GND, "9": GND, "MP": GND, **{str(n): "NC" for n in (1, 2, 3, 5, 11, 13, 14, 15)}},
-    "J1503": {"1": GND, "2": "CAN_L", "3": "CAN_H", "4": GND, "5": "GPS_PPS_IN", "6": "GPS_3V3", "MP": GND},
+    "J1503": {"1": "CAN_H", "2": GND, "3": "GPS_PPS_IN", "4": "CAN_L", "5": GND, "6": "GPS_3V3", "MP": GND},
     "U1506": {"1": "CAN_TXD", "2": GND, "3": V3D, "4": "CAN_RXD", "5": V3D, "6": "CAN_L", "7": "CAN_H", "8": GND},
     "Q1530": {"1": "CAN_TXB6", "2": GND, "3": "CAN_TXD"},
     "Q1531": {"1": "CAN_TXB10", "2": GND, "3": "CAN_TXD"},
@@ -167,6 +167,13 @@ two("R1555", R("2.2k", "TXD pull-up: recessive unless an NPN conducts"), V3D, "C
 two("R1556", R("1.8k", "RXD divider, top: 3.3 V to 1.18 V for J9's 1.2 V bank"), "CAN_RXD", "J9_CAN_RX")
 two("R1557", R("1k", "RXD divider, bottom"), "J9_CAN_RX", GND)
 two("C1550", C("100n", "TCAN330 VCC"), V3D, GND)
+# bulk current injection on the CAN port (Rev09, _work/rev09_can_bci.py); R1558, R1559 and C1553 are not fitted
+C0603, R1206 = "Capacitor_SMD:C_0603_1608Metric", "Resistor_SMD:R_1206_3216Metric"
+two("C1551", C("22p 1% 100V", "CANH to ground, matched with C1552", C0603), "CAN_H", GND)
+two("C1552", C("22p 1% 100V", "CANL to ground, matched with C1551", C0603), "CAN_L", GND)
+two("R1558", R("2.2k", "option, not fitted", R1206), "CAN_H", "CAN_SPLIT")
+two("R1559", R("2.2k", "option, not fitted", R1206), "CAN_L", "CAN_SPLIT")
+two("C1553", C("4.7n", "option, not fitted"), "CAN_SPLIT", GND)
 
 FILTERS = {}
 HIER = {"XO_SCL": "input", "XO_SDA": "bidirectional", "PMOD_SPARE1": "output", "PMOD_SPARE2": "input"}

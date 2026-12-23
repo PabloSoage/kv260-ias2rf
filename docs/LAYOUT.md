@@ -485,7 +485,7 @@ in [INTEGRATIONS §2.1](INTEGRATIONS.md).
 below) and moved 0.6 mm east, because its wider west tab would have sat on
 `LINK_RX_D1_N`, which runs straight down x 189.65 on L1; the tab now clears it by 0.26 mm (the LVDS class asks for
 0.15) and has its own ground via, since that track cuts it off from the L1 pour. `F1501`'s `+3V3_D` via, now under
-the new pin 1, moved under the PTC's body. The transceiver `U1506` (TCAN330DCNT; the TCAN3403DDFRQ1, same pins, since the Rev08 audit, section 6.9), the ESD diode `D1531`, `Q1530` and
+the new pin 1, moved under the PTC's body. The transceiver `U1506` (TCAN330DCNT; the TCAN3403DDFRQ1, same pins, since the Rev08 audit, section 6.9), the ESD diode `D1531` (moved into the path from `J1503` in Rev09, with `C1551`/`C1552`: SIGNAL_INTEGRITY 9.14), `Q1530` and
 nine passives sit on the bottom south of the GPS circuit (x 186 to 194, y 115 to 128); `Q1531` and its two base
 resistors found room only east of the via field (x 203 to 207, y 120 to 127), so the FPC pin 10 line runs there and
 its collector comes back to `CAN_TXD`. The CAN signals use L1, L3, L6 and L8 only (`CANH`/`CANL` 0.2 mm, the GPS

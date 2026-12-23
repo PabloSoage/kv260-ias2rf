@@ -622,7 +622,7 @@ def check_faults():
          "+3V3_D buck current limit carries the trip current; C1540 1 uF", True),
         ("Fan J1002 shorted", "F1002 SMD1206P050TF (0.5 A hold, 1 A trip)", "trips; +5V0 holds (3 A buck)", "", True),
         ("CAN bus shorted to +12-24 V (battery, jump start)", "TCAN3403-Q1: +-58 V bus fault protection [V]",
-         "survives; PESD1CAN clamps the transients above 24 V", "the TCAN330 (+-14 V) of the first audit would not have", True),
+         "survives; PESD2CANFD36UT-Q clamps the transients above 36 V", "the TCAN330 (+-14 V) of the first audit would not have", True),
         ("CAN bus shorted to ground", "TCAN3403 driver current limit", "survives (rated)", "", True),
         ("USB-C host on J1501 with the board off", "LP5907 from VBUS powers only the CH340X", "1 k (R1533) into the FPGA's PMOD_SPARE1: under 3 mA", "", True),
     ]
