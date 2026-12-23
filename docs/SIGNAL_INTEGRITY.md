@@ -1506,10 +1506,22 @@ being bonded to the housing.
 
 **Vibration and shock `[E]`.** ISO 16750-3 random vibration and a 50 g, 6 ms shock, with 25 Hz isolators assumed.
 
-- First modes: 286 Hz or more for the main board with its holes clamped (240 Hz if they can rotate), 127 Hz for the PSU board (118 Hz).
-- With the isolators the boards see 26 g and every part checked stays under its limits. The highest is `U2` on the PSU board:
-  0.21 mm against 0.30 mm.
-- **Without isolators `U2` fails the shock:** 0.59 mm against 0.30 mm, and 532 microstrain against 500. The isolators are a requirement.
+Two structural models were run, and they do not agree on the first mode:
+
+| First mode | First model | Second model |
+|---|---|---|
+| Main board, link connectors tied to the KV260 / free | 306 / 286 Hz | 609 / 549 Hz |
+| PSU board | 127 Hz | 326 Hz |
+
+- **The gap is open.** The mass given to the parts and the way the mounts are modelled explain most of it. Take the first modes as a
+  range until a board is measured.
+- **With isolators** the boards see 26 g. In the first model the five parts checked (`U1101`, `J101` and `J102`; `U2` and `L1` on the PSU
+  board) stay under their limits; the closest is `U2`, 0.21 mm against 0.30 mm. There is no result per part of the second model for
+  this case.
+- **Without isolators the PSU board fails the shock in both models**, against a limit of 500 microstrain: `U2` reaches 532 (and
+  0.59 mm against 0.30 mm) in the first, and `Q4` 695 in the second, where `J1` is close at 481. The main board stays under it, 343 at
+  worst. The isolators are a requirement.
+- **Random vibration** breaks no limit in either model on the parts checked.
 
 ## 10. How it was checked
 
