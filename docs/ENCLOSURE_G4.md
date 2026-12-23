@@ -208,7 +208,10 @@ overlaps a board:
   - the internal air temperature and the operating limit (section 1);
   - the fins;
   - the KV260 cooling options (section 4).
-- **F13/F14:** the isolators against the vehicle profile; the stack's modes, the BM20 joint and the SOM connector.
+- **Seam bonding:** the shielding depends on metal-to-metal contact at 57 mm or less along the seams (SIGNAL_INTEGRITY §9.16);
+  the west wall's 140 mm span has to reach it through the connector panel's screws. Check it with the first box.
+- **F13/F14:** the isolators against the vehicle profile (the simulation assumes 25 Hz and 10 % damping, and the PSU board
+  needs them, SIGNAL_INTEGRITY §9.16); the stack's modes, the BM20 joint and the SOM connector.
 - **Drawings to read before machining:**
   - the MX150 sealed receptacle's length;
   - the feed-throughs' (USB, DP), the M12's and the DT's cut-outs and inner bodies;

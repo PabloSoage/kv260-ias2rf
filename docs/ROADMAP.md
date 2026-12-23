@@ -300,8 +300,9 @@ regressions passing in the new clock domain.
 ## Rev09 (December 2026)
 
 The vehicle version: schematic, layout and fabrication files done, no tag yet. Changes in
-[history/README.md](history/README.md), results in SIGNAL_INTEGRITY §9.11 to §9.15. Still open: radiated emissions above
-50 MHz and with a remote ground, bulk current injection, the CAN choke that depends on them, and the first board.
+[history/README.md](history/README.md), results in SIGNAL_INTEGRITY §9.11 to §9.16. No simulation is
+pending: radiated emissions, bulk current injection and shielding are done, and the CAN port has no choke. Still open: the first
+board, with the measurements of SIGNAL_INTEGRITY §9.15.
 
 ## Rev08 (planned 16 November 2026, released as `rev08` and `rev08.1`)
 

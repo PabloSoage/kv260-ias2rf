@@ -1461,6 +1461,55 @@ first board measures them.
 | `+1V8_D` impedance above 22 MHz | Crosses the 0.7 Ω target at 22 MHz, 3.1 Ω at 100 MHz, a plane resonance at 750 MHz `[E]` | Ripple on `+1V8_D` at Bank 35's decoupling with the ADAR SPI and the DAC buses busy | Add one or two 100 nF 0402 near `U1101` Bank 35 (helps 22 to 100 MHz; does nothing for the 750 MHz resonance) |
 | `SGRX` eye and `AD9253` at 1 Gb/s | `SGRX` 250 to 290 ps open of an 800 ps UI at typ and min, the narrowest eye that passes; `AD9253` passes at 875 Mb/s (43 to 69 % of the UI) `[E]` | The IDELAY eye scan in the gateware on both | Retune the IDELAY taps from the scan |
 | Radiated emissions of the harness, CISPR 25 Class 5 | CAN at 500 kbit/s passes by 2.9 dB at worst, at 90.7 MHz with the local ground; CAN at 1 Mbit/s is 3.1 dB over there. Clocks through the board's copper stay 30 dB or more under the limit. Noise between the board's ground and the enclosure, and from the ICs, is not modelled `[E]` | Common-mode noise on `J1503` and `J1001`, 30 MHz to 1 GHz, first in the FM band | A common-mode choke at `J1503`, after checking bulk current injection again; a shorter or wider bond to the chassis |
+| Undervoltage lockout of the eFuses (`U1010`; `U3`, `U4` on the PSU board) | 7.48 V falling and 8.00 V rising by hand; the maker's model ignores the external divider, so no simulation confirms them `[E]` | Slow supply ramp down and up at each eFuse input | Change the divider |
+| `+5V0`, `+3V3_D`, `+2V5`, `+1V0` and `ETH_1V0`, load steps | Not simulated with the converters' own models `[E]` | The 0.5 to 2.5 A step on `+5V0` at `TP1`, and a step on each of the others | More output capacitance |
+| Switching nodes of the bucks | Positive peak under the absolute maximum even undamped; the negative ring is not bounded `[E]` | Each switching node with a short-ground probe, the negative side first | A snubber, or a slower edge where the part allows it |
+| `Y1201`, the Ethernet PHY's 25 MHz | Load capacitors chosen from an estimated 2 pF of track `[E]` | Frequency offset, within ±30 ppm | Change `C1201` and `C1202` |
+
+### 9.16 Rev09: crosstalk, tolerances, vias, shielding, ESD and vibration (24 December 2026)
+
+The crosstalk, tolerance and via runs used the board as it was on 3 December, before the later Rev09 layout changes.
+
+| Check | Result |
+|---|---|
+| **Crosstalk between LVDS pairs** | 1.26 % of the aggressor's swing at worst (`LINK_TX_CLK` into `LINK_TX_D0`), about 4 mV, against a ±100 mV threshold `[V]`. Two pairs at a time; a whole bus switching together is not covered |
+| **Buck switching nodes into the DAC clocks** | 87 dB down or more to 3 GHz `[V]`; coupling through a shared supply plane is not in this figure |
+| **Laminate tolerance** on the RF paths | 0.15 dB or less to 1 GHz and 0.54 dB or less at 3 GHz, except the common leg of `U1306`, 0.89 dB at 3 GHz; delay moves 13 ps at most `[V]`. Copper roughness, on the smaller blocks: 0.25 dB at 3 GHz at most. Dielectric and copper thickness were not varied |
+| **Current in single vias** | 0.82 A at worst (`+5V0` near `C1020`), then 0.76 A (`+3V3_D` near `C1013`) and 0.63 A (`+5V0` near `R1002`), against a guide of about 1 A for 10 °C of rise with 20 µm of plating `[E]` |
+| **eFuses, start and overload** | Start ramp and current limit within about 1 % of the hand figures; a hard short trips in 30 µs `[V]`. The lockout thresholds are not confirmed (§9.15) |
+
+**Shielding of the housing `[E]`.** Field inside an empty box against the field with no box, 30 MHz to 6 GHz, lowest and
+highest of three points:
+
+| Housing | 30 to 200 MHz | 200 MHz to 1 GHz | 1 to 6 GHz |
+|---|---|---|---|
+| Aluminium, seams bonded at 57 mm or less | 45.5 to 66.9 dB | 4.8 to 44.4 dB | −6.8 to 30.5 dB |
+| Aluminium, seams on the gasket only | 6.3 to 15.8 dB | 0.0 to 19.7 dB | 5.7 to 24.6 dB (to 4.1 GHz) |
+| Printed, uncoated | −0.1 dB | −0.3 to −0.1 dB | −2.2 to −0.3 dB (to 4.1 GHz) |
+
+- **The bonding does the shielding below 200 MHz:** 31 to 51 dB more than the gasket alone.
+- **Around 0.9 to 1.3 GHz the box hardly shields:** 4.8 dB at 904 MHz and −6.8 dB at 1320 MHz. The empty box's first
+  resonance, near 1.05 GHz, was not solved and may be worse; the boards inside add loss that is not modelled.
+- The printed enclosure does not shield at all.
+- These figures do not reduce the harness emissions of §9.15: the harness radiates outside the box.
+
+**ESD, IEC 61000-4-2 contact discharge, 8 kV, on the nine external connectors `[E]`.** The pass depends on each connector's shell
+being bonded to the housing.
+
+- **12 V input:** the clamp holds 47 V against parts rated 65 V or more.
+- **CAN:** with the present `D1531` the estimate is 52 V at 4 kV and 59 V at 8 kV, against the 58 V fault limit of `U1506`. At 8 kV
+  the pass rests only on that part's own ±8 kV contact rating.
+- **GPS and ADAR lines:** a diode and a series resistor on each line; the current left into the ICs is 0.47 A at worst, under the
+  1.33 A of a 2 kV human-body discharge.
+- **Ethernet:** `D1201` was added after this run, which had no diode there; the run was not repeated.
+- **USB and DisplayPort:** no protection on this board. They rely on the KV260's own and on the shell's bond to the wall.
+
+**Vibration and shock `[E]`.** ISO 16750-3 random vibration and a 50 g, 6 ms shock, with 25 Hz isolators assumed.
+
+- First modes: 286 Hz or more for the main board with its holes clamped (240 Hz if they can rotate), 127 Hz for the PSU board (118 Hz).
+- With the isolators the boards see 26 g and every part checked stays under its limits. The highest is `U2` on the PSU board:
+  0.21 mm against 0.30 mm.
+- **Without isolators `U2` fails the shock:** 0.59 mm against 0.30 mm, and 532 microstrain against 500. The isolators are a requirement.
 
 ## 10. How it was checked
 
