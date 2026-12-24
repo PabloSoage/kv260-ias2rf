@@ -4,11 +4,11 @@
 DRC errors and zero schematic-parity problems. It has not been fabricated, and no hardware has
 been validated.** Rev09 is the vehicle version: automotive connectors, Ethernet and part grades. Radiated emissions and immunity are only partly simulated ([Status](#status)).
 
-> **Rev09 baseline:** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB with dedicated-pin **automotive Ethernet (1000BASE-T1, `U1201` DP83TG720S-Q1) + dual-lane `IAS1` (`~2.94 Gb/s` aggregate)**, failover in the dual-FPGA Vivado 2026.1 gateware ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)), sealed RF connectors, a sealed aluminium housing as a concept ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)), and `0` KiCad DRC / parity errors. The earlier revisions are archived in [docs/history/README.md](docs/history/README.md) and tagged `rev01` to `rev08.1`; Rev09 has no tag yet.
+> **Rev09 baseline:** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB with dedicated-pin **automotive Ethernet (1000BASE-T1, `U1201` DP83TG720S-Q1) + dual-lane `IAS1` (`~2.94 Gb/s` aggregate)**, failover in the dual-FPGA Vivado 2026.1 gateware ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)), sealed RF connectors, a sealed aluminium housing as a concept ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)), and `0` KiCad DRC / parity errors. The earlier revisions are archived in [docs/history/README.md](docs/history/README.md) and tagged `rev01` to `rev09`.
 
 ![The board, 3D render](docs/img/board_iso.png)
 
-**Explore it in 3-D:** [pablosoage.github.io/kv260-ias2rf](https://pablosoage.github.io/kv260-ias2rf/). Turn the board, the KV260 and the enclosure, open the case, hover a part to see what it is and what it does, and look at the board layer by layer. The explorer still shows Rev08.1.
+**Explore it in 3-D:** [pablosoage.github.io/kv260-ias2rf](https://pablosoage.github.io/kv260-ias2rf/). Turn the board, the KV260 and the enclosure, open the case, hover a part to see what it is and what it does, and look at the board layer by layer.
 
 An adapter board for the **AMD Kria KV260 Vision AI Starter Kit**. It plugs into the KV260's IAS1
 camera connector and carries the converters, a common clock and a front-end FPGA. It serves two
@@ -129,11 +129,11 @@ Every connector, LED, switch and chip, numbered as in the drawing; the bottom si
 
 ## Schematics and layout
 
-The PDFs and the high-resolution files are not in the repository: the links below open the last release, [`rev08.1`](https://github.com/PabloSoage/kv260-ias2rf/releases/tag/rev08.1) (each older tag has its own; Rev09's come with its tag, and the scripts below rebuild them), and the books open in the [online reader](https://pablosoage.github.io/kv260-ias2rf/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf).
+The PDFs and the high-resolution files are not in the repository: the links below open the last release, [`rev09`](https://github.com/PabloSoage/kv260-ias2rf/releases/tag/rev09) (each older tag has its own, and the scripts below rebuild them), and the books open in the [online reader](https://pablosoage.github.io/kv260-ias2rf/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf).
 
-- **[Schematic, all 12 sheets including full wired overview (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_schematic.pdf)** · [High-res SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#1-schematics-sch))
-- **[Layout, all 8 copper layers + combined + transparent tracks (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_layout.pdf)** · [Per-layer SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#2-8-layer-pcb-layout-layout))
-- **[Complete Project Documentation Book (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_Documentation.pdf)**, and the same book lighter, with the normal renders instead of the 4K ones: [Lite PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_Documentation-Lite.pdf) (both reproducible locally via [`export_documentation.py`](export_documentation.py), `--lite` for the second)
+- **[Schematic, all 12 sheets including full wired overview (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_schematic.pdf)** · [High-res SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#1-schematics-sch))
+- **[Layout, all 8 copper layers + combined + transparent tracks (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_layout.pdf)** · [Per-layer SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#2-8-layer-pcb-layout-layout))
+- **[Complete Project Documentation Book (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_Documentation.pdf)**, and the same book lighter, with the normal renders instead of the 4K ones: [Lite PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_Documentation-Lite.pdf) (both reproducible locally via [`export_documentation.py`](export_documentation.py), `--lite` for the second)
 - KiCad 10 sources: [`KV260-IAS2RF.kicad_pro`](KV260-IAS2RF.kicad_pro), the root
   schematic and [`sheets/`](sheets/) (twelve hierarchical sheets), the 8-layer board
   [`KV260-IAS2RF.kicad_pcb`](KV260-IAS2RF.kicad_pcb), and custom libraries in
@@ -157,7 +157,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 
 ![Full wired circuit overview (all sheets connected)](docs/img/sch/ROOT.png)
 
-> *High-resolution vector PDF (`sch/FULL_CIRCUIT.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_highres.zip)) and 4K schematic PNGs are indexed in [docs/img/highres/README.md](docs/img/highres/README.md).*
+> *High-resolution vector PDF (`sch/FULL_CIRCUIT.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)) and 4K schematic PNGs are indexed in [docs/img/highres/README.md](docs/img/highres/README.md).*
 
 ---
 
@@ -204,7 +204,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 | [docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md) | **Dual-FPGA Gateware.** Artix-7 + Kria K26 RTL, Vivado 2026.1 utilization/timing/floorplans/schematics, CSR map, wideband SDR & AERIS-10 radar DSP, and XSim e2e simulation |
 | [docs/HMI.md](docs/HMI.md) | **In-car HMI.** The ten touchscreen screens, a Slint application in Rust that runs on the KV260 (Linux KMS), a PC or a phone's browser, its data service and the PL's result streams behind it, and which job runs on the PL, the A53s, the R5F cores, the GPU and the VCU |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | **Possible integrations.** USB GPS, a 77 GHz radar over CAN, engine live data through opendash (measured against an emulated ECU), a 3D LiDAR, their behaviour in fog, and `kria_bev_grid`, a fusion occupancy grid for the PL |
-| [KV260-IAS2RF_Documentation.pdf](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_Documentation.pdf) (release asset) | **Unified Offline Book.** Every document of the project in one PDF, with the vector Vivado floorplans, the 14-page schematic (12 sheets), the 10-page 8-layer layout, the PSU board's schematic and 5-page 4-layer layout, 4K renders, and simulations (generated via [`export_documentation.py`](export_documentation.py)) |
+| [KV260-IAS2RF_Documentation.pdf](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_Documentation.pdf) (release asset) | **Unified Offline Book.** Every document of the project in one PDF, with the vector Vivado floorplans, the 14-page schematic (12 sheets), the 10-page 8-layer layout, the PSU board's schematic and 5-page 4-layer layout, 4K renders, and simulations (generated via [`export_documentation.py`](export_documentation.py)) |
 | [docs/SHOPPING_LIST.md](docs/SHOPPING_LIST.md) | Parts and checklist per stage, with indicative costs |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Master system architecture and BOM |
 | [docs/BLOCKERS_AND_RISKS.md](docs/BLOCKERS_AND_RISKS.md) | Engineering blockers closed, with evidence and sources, plus open risks |
@@ -220,7 +220,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 | [docs/JLCPCB_QUOTE.md](docs/JLCPCB_QUOTE.md) | Itemized JLCPCB board, assembly, and LCSC BOM pricing |
 | [docs/img/highres/README.md](docs/img/highres/README.md) | Index of all 4K PNG renders and lossless SVG/PDF vector schematics, layouts, heatsinks, and Vivado FPGA views |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Staged development plan and exit criteria |
-| [docs/history/README.md](docs/history/README.md) | **Revision Archive.** Preserved engineering audit notes and stack/revision milestones (`rev01` to `rev08.1`) |
+| [docs/history/README.md](docs/history/README.md) | **Revision Archive.** Preserved engineering audit notes and stack/revision milestones (`rev01` to `rev09`) |
 
 ---
 
@@ -407,7 +407,7 @@ LM5177 four-switch buck-boost to 12.0 V, and one TPS26631 eFuse per output (2.0 
 the KV260's `J12`). Both boards keep running through ISO 16750-2 Load Dump A and B, a 24 V jump start and cranking
 Levels I, II and IV; with two cables, the BM20 link carries 38 mA a contact at the worst load instead of 132 mA.
 Design values, simulations (steady state, loop, input filter, vehicle events, thermal, conducted noise), layout and
-installation: [docs/PSU_SPEC.md](docs/PSU_SPEC.md); schematic [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_PSU_schematic.pdf) and 4-layer layout [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev08.1/KV260-IAS2RF_PSU_layout.pdf) (also in the 3-D explorer's Layers tab); KiCad project in `psu/`.
+installation: [docs/PSU_SPEC.md](docs/PSU_SPEC.md); schematic [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_PSU_schematic.pdf) and 4-layer layout [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_PSU_layout.pdf) (also in the 3-D explorer's Layers tab); KiCad project in `psu/`.
 
 ![The PSU board, 3D render](docs/img/psu/psu_iso.png)
 

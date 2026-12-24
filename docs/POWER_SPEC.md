@@ -156,8 +156,8 @@ Topology (`KVPWR` sheet). `J1001` passes both +12 V and return through `L1004` (
 | `C1093` | 22 nF (0603) on `dVdT`: t_dVdT = 20.8e3 x 12 V x 22 nF = 5.49 ms | SLVSE94G §8.3.1 Equation 2: controlled soft-start slew into KV260 bulk capacitance |
 | `C1094`, `C1095` | 1 uF 100 V 1206 X7R (`IN_SYS`), 10 uF 25 V 1206 X7R (`+12V_KV` at `J1004`) | High-voltage ceramic buffer (>= 67 V abs max on `IN_SYS`) + output decoupling at jumper |
 | `D1004` | `SS34` (C8678, 40 V, 3 A SMA Schottky) on `+12V_KV` to `GND` | Clamps inductive negative kick on the KV260 jumper when `U1010` opens on fault (SLVSE94G §9.5.1) |
-| `J1004` | `JST B2PS-VH` (C158007, right-angle, 10 A): pin 1 `+12V_KV`, pin 2 `GND` | Mates with `VHR-2N` / 18 AWG (15 cm) to 5.5 x 2.5 mm centre-positive barrel plug for KV260 `J12` |
-| `R1218`, `C1223` | 1 MΩ 0603 in parallel with 1 nF 2 kV X7R 1206 on `J1201` RJ45 shield to `GND` | Breaks the DC / 50 Hz earth loop to an earthed PC or switch while keeping the RF / ESD bond (`CONTROL` sheet) |
+| `J1004` | Molex Micro-Fit 3.0 `43650-0200` (C192562, right-angle, latched): **pin 1 `GND`, pin 2 `+12V_KV`**. Rev08 had a JST VH with the two pins the other way round: do not reuse its cable | Mates with `43645-0200` + 2 x `43030` crimps / 18 AWG (15 cm) to 5.5 x 2.5 mm centre-positive barrel plug for KV260 `J12` |
+| `R1218`, `C1223` | 1 MΩ 0603 in parallel with 1 nF 2 kV X7R 1206 on the `J1201` shield to `GND` | Breaks the DC / 50 Hz earth loop to an earthed PC or switch while keeping the RF / ESD bond (`CONTROL` sheet) |
 
 Transients (`_work/power/power_audit.py`, `docs/sim/power_transients.png`, `docs/sim/power_audit.json`). The 4-node
 backward-Euler solver models `J1001 -> L1004 -> VIN_J -> F1001/LM74502 (+12V)` in parallel with `Q1010/U1010 (+12V_KV)`

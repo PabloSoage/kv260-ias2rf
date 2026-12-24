@@ -299,7 +299,7 @@ regressions passing in the new clock domain.
 
 ## Rev09 (December 2026)
 
-The vehicle version: schematic, layout and fabrication files done, no tag yet. Changes in
+The vehicle version: schematic, layout and fabrication files done, released as `rev09`. Changes in
 [history/README.md](history/README.md), results in SIGNAL_INTEGRITY §9.11 to §9.16. No simulation is
 pending: radiated emissions, bulk current injection and shielding are done, and the CAN port has no choke. Still open: the first
 board, with the measurements of SIGNAL_INTEGRITY §9.15.

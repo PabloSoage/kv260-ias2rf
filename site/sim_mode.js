@@ -71,8 +71,8 @@ export function createSimController(ctx) {
   const DOMAIN_META = [
     { id: "rf", label: "RF / SI" },
     { id: "power", label: "Power PDN" },
-    { id: "thermal", label: "Thermal CFD" },
-    { id: "mech", label: "Mech FEA" },
+    { id: "thermal", label: "Thermal CFD (Rev08.1)" },
+    { id: "mech", label: "Mech FEA (Rev08.1)" },
     { id: "g8", label: "Gateware G-8" },
     { id: "audit", label: "RF and power audit" },
   ];
@@ -931,15 +931,15 @@ export function createSimController(ctx) {
       bar.innerHTML = `<strong>Power/PDN:</strong><span>Active Rail: <code>${escapeHtml(sel.powerRail)}</code></span><span class="mono" style="color:var(--cyan)">Copper + Regulator + Decaps highlighted</span>`;
     } else if (domain === "thermal") {
       const c = sims.thermal.cases.find((x) => x.id === sel.thermalCase);
-      bar.innerHTML = `<strong>Thermal CFD:</strong><span>${escapeHtml(c?.title || "")}</span><span class="sim-grad-bar"></span><span class="mono">40 °C -> 120 °C Tj</span>`;
+      bar.innerHTML = `<strong>Thermal CFD, Rev08.1 bench enclosure:</strong><span>${escapeHtml(c?.title || "")}</span><span class="sim-grad-bar"></span><span class="mono">40 °C -> 120 °C Tj</span>`;
     } else if (domain === "mech") {
       const ld = sims.mechanical.load_cases.find((x) => x.id === sel.mechLoad);
-      bar.innerHTML = `<strong>Mech FEA:</strong><span>${escapeHtml(ld?.title || "")}</span><span class="sim-grad-bar"></span><span class="mono">Case von Mises 0..${ld?.case_vm_peak_MPa} MPa (Allow 17.4 MPa) &middot; Boards 0..500 ue &middot; Src: case3d_v2.json</span>`;
+      bar.innerHTML = `<strong>Mech FEA, Rev08.1 bench enclosure:</strong><span>${escapeHtml(ld?.title || "")}</span><span class="sim-grad-bar"></span><span class="mono">Case von Mises 0..${ld?.case_vm_peak_MPa} MPa (Allow 17.4 MPa) &middot; Boards 0..500 ue &middot; Src: case3d_v2.json</span>`;
     } else if (domain === "g8") {
       const gm = sims.gateware_g8.modes.find((m) => m.id === sel.g8Mode);
       bar.innerHTML = `<strong>Gateware G-8:</strong><span>${escapeHtml(gm?.title || "")}</span><span class="mono" style="color:var(--green)">${gm?.passed ? "PASS" : "FAIL"}</span>`;
     } else if (domain === "audit") {
-      bar.innerHTML = `<strong>RF &amp; Power Audit:</strong><span>14 audited parts &middot; IF rej 84-99 dB &middot; 13.4 W worst</span><span class="mono" style="color:var(--cyan)">Src: docs/sim/rf_audit.json, docs/sim/power_audit.json</span>`;
+      bar.innerHTML = `<strong>RF &amp; Power Audit:</strong><span>14 audited parts &middot; IF rej 84-99 dB &middot; 13.6 W worst</span><span class="mono" style="color:var(--cyan)">Src: docs/sim/rf_audit.json, docs/sim/power_audit.json</span>`;
     }
   }
 
@@ -1037,7 +1037,7 @@ export function createSimController(ctx) {
       sub.innerHTML = `
         <div class="btn-grid-3">
           <button class="btn btn-sm ${sel.auditView === "rf" ? "active" : ""}" id="sim-aud-rf" type="button">RF HP300</button>
-          <button class="btn btn-sm ${sel.auditView === "power" ? "active" : ""}" id="sim-aud-pwr" type="button">Power/PTC</button>
+          <button class="btn btn-sm ${sel.auditView === "power" ? "active" : ""}" id="sim-aud-pwr" type="button">Power/Fuse</button>
           <button class="btn btn-sm ${sel.auditView === "transients" ? "active" : ""}" id="sim-aud-trn" type="button">Transients</button>
         </div>
         <select id="sim-aud-part" class="sim-select" aria-label="Select audited part">
@@ -1287,12 +1287,12 @@ export function createSimController(ctx) {
       bodyHtml = `
         <div class="control-row">
           <span class="badge" style="border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,0.14)">RF AND POWER AUDIT</span>
-          <a class="mono" style="font-size:10px;color:var(--cyan);text-decoration:none" href="pdf.html?file=docs%2FKV260-IAS2RF_Documentation.pdf#page=204" target="_blank" rel="noopener">AUDIT_Rev08.md (p.204)</a>
+          <a class="mono" style="font-size:10px;color:var(--cyan);text-decoration:none" href="pdf.html?file=docs%2FKV260-IAS2RF_Documentation.pdf#page=218" target="_blank" rel="noopener">AUDIT_Rev08.md (p.218)</a>
         </div>
         <div class="sim-highlight-box">
           <strong>Pre-Order RF &amp; Power Audit Closure (18-19 Nov 2026)</strong>
           <div class="mono">HP300: loss ${hp.loss_db ?? 1.13} dB (${hp.loss_p99 ?? 1.51} dB p99) · RL ${hp.rl_db ?? 12.7} dB · Stop &lt;=175 MHz ${hp.stop_db ?? 52.8} dB (${hp.stop_p1 ?? 51.7} dB p1) · IF rej 31-46 -&gt; 84-99 dB</div>
-          <div class="mono">Input: ${bdg.input_typ_ma ?? 973} mA (${pIn.p_typ_w ?? 11.68} W) typ · ${bdg.input_worst_ma ?? 1116} mA (${pIn.p_worst_w ?? 13.4} W) worst · F1001 2.0 A trips &gt;${pIn.ptc_trip_c_worst_12v ?? 83.9} C @ 12 V</div>
+          <div class="mono">Input: ${bdg.input_typ_ma ?? 973} mA (${pIn.p_typ_w ?? 11.68} W) typ · ${bdg.input_worst_ma ?? 1116} mA (${pIn.p_worst_w ?? 13.4} W) worst · F1001 3 A fuse, ${pIn.fuse_continuous_a_125c ?? 2.28} A continuous at 125 °C, margin ${pIn.margin_125c ?? 1.76}x</div>
           <div class="sim-chips">
             ${(aud.audited_parts || []).map((r) => `<button type="button" class="net-chip pick-sim-part ${sel.auditFocusRef === r ? "active" : ""}" data-ref="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join("")}
           </div>

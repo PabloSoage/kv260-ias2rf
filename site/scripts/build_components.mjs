@@ -321,7 +321,8 @@ function parseSheetSpecs() {
       const j = balancedCall(txt, parenStart);
       const strs = extractPythonStringArgs(txt.slice(start, j));
       const best = bestDescFromStrs(strs, ref);
-      if (best) specs.set(ref, { desc: best, source_file: `_work/sheets/${fn}` });
+      const drawnFp = strs.slice(1).find((t) => /^[A-Za-z0-9_.-]+:[^\s:]+$/.test(t)) || null;
+      if (best) specs.set(ref, { desc: best, footprint: drawnFp, source_file: `_work/sheets/${fn}` });
     }
 
     // 2. Two-terminal helper calls: two("REF", R|C|C0402|L|LED("val", "why"), ...)
@@ -694,7 +695,7 @@ const KV260_PARTS = [
     assembly: "kv260",
     subassembly: "carrier",
     bbox_mm: [1.78, 92.96, 11.18, 107.36, -3.0, 11.5],
-    role: "12 V 3 A power input for the KV260 carrier and K26 SOM, fed from adapter J1004 via a VHR-2N jumper through the U1010 3.0 A eFuse (POWER_SPEC.md §1.4, BOARD_MANUAL.md §6; never power J1001 and J12 from separate supplies).",
+    role: "12 V 3 A power input for the KV260 carrier and K26 SOM, fed from adapter J1004 (Micro-Fit 3.0) by a short harness through the U1010 3.0 A eFuse (POWER_SPEC.md §1.4, BOARD_MANUAL.md §6; never power J1001 and J12 from separate supplies).",
     citation: "AMD UG1089; POWER_SPEC.md §1.4",
     manual_link: "docs/POWER_SPEC.md#14-single-power-entry-for-the-kv260-and-adapter",
   },
@@ -820,7 +821,7 @@ const STACKUP = [
   { id: "B.Cu", name: "L8 Bottom Copper (B.Cu)", role: "1 oz ENIG bottom pads (J101, J102, LM74502 protection, PE4312, TCA6416A)", thickness_mm: 0.035, z_mm: 0.0, color: "#48b5c4" },
   { id: "F.Mask", name: "Top Soldermask (F.Mask)", role: "KV260 translucent green LPI mask over copper", thickness_mm: 0.02, z_mm: 1.64, color: "#197a3a" },
   { id: "F.SilkS", name: "Top Silkscreen (F.SilkS)", role: "Off-white reference designators and pin-1 markers", thickness_mm: 0.01, z_mm: 1.66, color: "#e6e6e0" },
-  { id: "Edge.Cuts", name: "Board Outline (Edge.Cuts)", role: "140 x 132 mm milled perimeter, RJ45 tab, J961 & J18 clearances", thickness_mm: 0.0, z_mm: 0.8, color: "#f0b429" },
+  { id: "Edge.Cuts", name: "Board Outline (Edge.Cuts)", role: "140 x 132 mm milled perimeter, Ethernet tab, J961 & J18 clearances", thickness_mm: 0.0, z_mm: 0.8, color: "#f0b429" },
 ];
 
 function extractNetTraces(pcbText) {
@@ -932,7 +933,7 @@ function build() {
     // Pads & nets (KiCad 10 omits net code in pad block: `(net "NAME")`, older KiCad uses `(net 1 "NAME")`)
     const pads = {};
     const compNets = new Set();
-    const padRe = /\(pad "([^"]*)"[\s\S]*?\(net (?:\d+\s+)?"((?:[^"\\]|\\.)*)"\)/g;
+    const padRe = /\(pad "([^"]*)"(?:(?!\(pad ")[\s\S])*?\(net (?:\d+\s+)?"((?:[^"\\]|\\.)*)"\)/g;
     let pm;
     while ((pm = padRe.exec(block)) !== null) {
       const pNum = pm[1] || "?";
@@ -947,7 +948,10 @@ function build() {
     }
 
     const bomInfo = bom.get(`${value}@@${footprint}`) || bom.get(`${value}@@`) || null;
-    const specInfo = sheetSpecs.get(ref) || null;
+    // a sheet description written for another footprint is about a part that has since been replaced
+    const drawnSpec = sheetSpecs.get(ref) || null;
+    const bareFp = (f) => f.split(":").pop();
+    const specInfo = drawnSpec?.footprint && bareFp(drawnSpec.footprint) !== bareFp(footprint) ? null : drawnSpec;
     const manualInfo = manual.get(ref) || null;
 
     const cleanBomDesc = bomInfo && bomInfo.bom_desc
@@ -962,6 +966,18 @@ function build() {
       specInfo.desc.split(/\W+/).filter((w) => w.length > 3).filter((w) => manualInfo.desc.toLowerCase().includes(w.toLowerCase())).length >= 5
     );
     const REV08_AUDIT_OVERRIDES = {
+      F1001: {
+        desc: "3 A time-lag fuse, 1206, 63 V, in the adapter's 12 V input; not resettable (Rev09: replaces the PTC, whose solder joints fell under 15 years)",
+        link: "docs/POWER_SPEC.md",
+      },
+      F1002: {
+        desc: "0.5 A PTC resettable fuse for the enclosure fan output J1002",
+        link: "docs/POWER_SPEC.md",
+      },
+      L1201: {
+        desc: "Common-mode choke of the 1000BASE-T1 pair, between the PHY U1201 and J1201",
+        link: "docs/CONTROL_SPEC.md",
+      },
       C1441: {
         desc: "11 pF C0G 0402 series input capacitor, preselector B high-pass (Rev08 audit R1)",
         link: "docs/AUDIT_Rev08.md",
@@ -1006,10 +1022,6 @@ function build() {
         desc: "TCAN3403DDFRQ1 3.3 V CAN transceiver (+-58 V bus fault protection, pin 5 VIO on +3V3_D, STB low; Rev08 audit P1)",
         link: "docs/AUDIT_Rev08.md",
       },
-      F1001: {
-        desc: "mSMD200-24V 1812 PTC resettable fuse, 2.0 A hold (trips above 83.9 C at 12 V / 73.1 C at 10.5 V worst case; Rev08 audit P3)",
-        link: "docs/AUDIT_Rev08.md",
-      },
       R1031: {
         desc: "3.24 kOhm 0402 1% feedback divider resistor setting +1V0 buck to 1.017 V nominal (0.983 V at balls at full load; Rev08 audit P7)",
         link: "docs/AUDIT_Rev08.md",
@@ -1022,17 +1034,9 @@ function build() {
         desc: "330 Ohm 0402 series resistor on GPS PPS line copy limiting back-powering into unpowered K26 to 7.6 mA (Rev08 audit P2b)",
         link: "docs/AUDIT_Rev08.md",
       },
-      J961: {
-        desc: "VHF/UHF SMA antenna input: direct 30-170 MHz and converted from 300 MHz to 3 GHz (170-300 MHz not covered); selectable 3.3/5 V bias tee via AP22652 (Rev08 audit R1/R6/R7)",
-        link: "docs/AUDIT_Rev08.md",
-      },
       J1102: {
         desc: "12-pin 2x6 Pmod header (Artix bank 15 <-> K26 HDA); Pmod back-powering gated in gateware on both FPGAs (kria_present / adapter_alive, PMOD_SPARE2 open-drain; Rev08 audit P2)",
         link: "docs/AUDIT_Rev08.md",
-      },
-      J1004: {
-        desc: "JST B2PS-VH 2-pin 3.96 mm horizontal 12 V output header feeding KV260 J12 over a short VHR-2N jumper (single-entry return via BM20 link by design, 132 mA/contact at 3.19 A worst)",
-        link: "docs/POWER_SPEC.md#14-single-power-entry-for-the-kv260-and-adapter",
       },
       L1004: {
         desc: "ZEGMCM9070-501T 6 A common-mode choke (600 Ohm @ 100 MHz, 450 Ohm min, 2 x 8 mOhm) on both J1001 entry lines (attenuates common-mode noise by 2.9 dB at 65 kHz to 9.5 dB at 100 MHz; 0.30 W at 4.31 A worst)",
@@ -1063,7 +1067,7 @@ function build() {
         link: "docs/AUDIT_Rev08.md",
       },
       R1218: {
-        desc: "1 MOhm 0603 bleed resistor in parallel with C1223 on the J1201 Ethernet RJ45 shield",
+        desc: "1 MOhm 0603 bleed resistor in parallel with C1223 on the shield of the J1201 H-MTD Ethernet jack",
         link: "docs/AUDIT_Rev08.md",
       },
     };
@@ -1080,7 +1084,7 @@ function build() {
     } else if (cleanBomDesc) {
       description = cleanBomDesc;
     }
-    description = description.replace(/\+3V0_RF/g, "+2V8_RF").replace(/\bTCAN330\b/g, "TCAN3403");
+    description = description.replace(/\*\*|`/g, "").replace(/\+3V0_RF/g, "+2V8_RF").replace(/\bTCAN330\b/g, "TCAN3403");
     const calloutText = manualInfo
       ? (typeof manualInfo.callout === "string" ? manualInfo.callout.replace(/\+3V0_RF/g, "+2V8_RF") : manualInfo.callout)
       : null;

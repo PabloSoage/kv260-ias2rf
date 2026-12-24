@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KV260-IAS2RF | Interactive 3-D Explorer, Stack-up &amp; Browser HMI</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb020'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%230b0d10'%3ER8%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb020'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%230b0d10'%3ER9%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">REV08</span>
+      <span class="brand-badge">REV09</span>
       <div class="brand-title">
         <strong>KV260-IAS2RF Explorer</strong>
         <span>8-Layer Radar &amp; Wideband SDR Front-End for AMD Kria KV260</span>
@@ -44,12 +44,12 @@
           <div class="hero-top">
             <div class="hero-copy">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <span class="badge">FINAL REV08 HARDWARE</span>
+                <span class="badge">REV09 VEHICLE VERSION</span>
                 <span class="badge badge-wasm">RUST/WASM CORE</span>
                 <span class="badge badge-cyan">VEHICLE CAN + GPS PPS</span>
               </div>
               <h1>Dual-FPGA 10.5 GHz Phased-Array Radar &amp; DC-1 GHz SDR for AMD Kria KV260</h1>
-              <p>Scroll into the interactive 3-D workstation below: inspect 802 routed PCB parts powered by a spatial Rust/WASM picker, pulse routed copper traces, peel the 8-layer stack-up, tear down the K26 SOM, and drive live Slint &amp; DSP WASM simulations.</p>
+              <p>Scroll into the interactive 3-D workstation below: inspect 822 fitted PCB parts powered by a spatial Rust/WASM picker, pulse routed copper traces, peel the 8-layer stack-up, tear down the K26 SOM, and drive live Slint &amp; DSP WASM simulations.</p>
             </div>
             <div class="hero-actions">
               <button id="btn-enter-explorer" class="btn btn-primary" type="button">Enter 3-D Explorer</button>
@@ -59,9 +59,9 @@
 
           <div class="story-grid">
             <button type="button" class="story-card in-view" data-story="board">
-              <span class="story-step">01 / REV08 ADAPTER BOARD</span>
+              <span class="story-step">01 / REV09 ADAPTER BOARD</span>
               <strong>8-Layer ENIG &amp; XC7A50T Front-End</strong>
-              <span>802 parts on 140 x 132 mm FR4 with 13 coaxial SMA launches, Si549 500/400 MHz clock tree, and 64b/66b IAS1 + SGMII failover link.</span>
+              <span>822 parts on 140 x 132 mm FR4 with 13 RF ports on sealed HFM connectors, 1000BASE-T1 automotive Ethernet, Si549 500/400 MHz clock tree, and 64b/66b IAS1 + SGMII failover link.</span>
             </button>
             <button type="button" class="story-card in-view" data-story="radar">
               <span class="story-step">02 / CONVERTERS &amp; SIGNAL CHAIN</span>
@@ -71,7 +71,7 @@
             <button type="button" class="story-card in-view" data-story="can">
               <span class="story-step">03 / KV260 &amp; MIRROR-SAFE J9 FFC</span>
               <strong>Vehicle CAN 2.0 + GPS 10 ns PPS</strong>
-              <span>J1502 joins J9 for HDA10 PPS + PS CAN1 EMIO via U1506 TCAN3403DDFRQ1 (+-58 V, VIO +3V3_D) and Q1530/Q1531 NOR gate (J1503 6-way JST-SH tap).</span>
+              <span>J1502 joins J9 for HDA10 PPS + PS CAN1 EMIO via U1506 TCAN3403DDFRQ1 (+-58 V, VIO +3V3_D) and Q1530/Q1531 NOR gate (J1503 latched Gecko header).</span>
             </button>
             <button type="button" class="story-card in-view" data-story="kv260">
               <span class="story-step">04 / K26 MPSoC &amp; TX_KEY SAFETY</span>
@@ -92,8 +92,8 @@
             <div class="btn-grid sim-domain-grid" id="sim-domain-btns">
               <button class="btn btn-sm" data-sim-domain="rf" type="button">RF / SI</button>
               <button class="btn btn-sm" data-sim-domain="power" type="button">Power PDN</button>
-              <button class="btn btn-sm" data-sim-domain="thermal" type="button">Thermal CFD</button>
-              <button class="btn btn-sm" data-sim-domain="mech" type="button">Mech FEA</button>
+              <button class="btn btn-sm" data-sim-domain="thermal" type="button">Thermal, Rev08.1</button>
+              <button class="btn btn-sm" data-sim-domain="mech" type="button">FEA, Rev08.1</button>
               <button class="btn btn-sm" data-sim-domain="g8" type="button">Gateware (G-8)</button>
               <button class="btn btn-sm" data-sim-domain="audit" type="button">RF &amp; power audit</button>
             </div>
@@ -165,7 +165,7 @@
               <button class="btn btn-sm" data-cam="iso" type="button">Iso</button>
               <button class="btn btn-sm" data-cam="top" type="button">Top</button>
               <button class="btn btn-sm" data-cam="bottom" type="button">Bottom</button>
-              <button class="btn btn-sm" data-cam="front" type="button">Front SMA</button>
+              <button class="btn btn-sm" data-cam="front" type="button">Front RF</button>
               <button class="btn btn-sm" data-cam="back" type="button">Back I/O</button>
               <button class="btn btn-sm" data-cam="reset" type="button">Reset</button>
             </div>
@@ -214,7 +214,7 @@
           <div id="inspector-empty" class="panel-card">
             <h3>Component &amp; KV260 Inspector</h3>
             <p style="margin:0;color:var(--text-muted)">
-              Click or tap any component on the Rev08 board (e.g. <strong>U1506</strong> TCAN3403 CAN, <strong>U501</strong> AD9484, <strong>U1101</strong> XC7A50T, <strong>J1502/J1503</strong>), any KV260 part (<strong>K26_XCK26</strong>, <strong>KV260_J9_RPI</strong>, <strong>SOM240_1</strong>), heatsink <strong>HS1..HS4</strong>, or any part of the PSU board (<strong>U2</strong> LM5177, <strong>U1</strong> LTC4364).
+              Click or tap any component on the Rev09 board (e.g. <strong>U1506</strong> TCAN3403 CAN, <strong>U501</strong> AD9484, <strong>U1101</strong> XC7A50T, <strong>J1502/J1503</strong>), any KV260 part (<strong>K26_XCK26</strong>, <strong>KV260_J9_RPI</strong>, <strong>SOM240_1</strong>), heatsink <strong>HS1..HS4</strong>, or any part of the PSU board (<strong>U2</strong> LM5177, <strong>U1</strong> LTC4364).
             </p>
             <div class="btn-grid">
               <button class="btn btn-sm quick-pick" data-ref="U501" type="button">U501 (AD9484)</button>
@@ -340,11 +340,30 @@
           </div>
         </div>
 
+        <div class="panel-card">
+          <h3>Rev09 at a Glance</h3>
+          <p style="margin:0;color:var(--text-muted)">Simulated on the routed copper, not yet fabricated or measured. <strong>[E]</strong> marks a result that rests on an estimated model. The Thermal and Mech FEA views of the explorer are of Rev08.1 in its printed bench enclosure.</p>
+          <table class="kv-table">
+            <thead><tr><th>Check</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Design rules, zones refilled</td><td>0 errors, 0 unrouted connections and 0 schematic differences on both boards</td></tr>
+              <tr><td>Radiated emissions, CISPR 25 Class 5 [E]</td><td>CAN at 500 kbit/s passes by 2.9 dB at worst (90.7 MHz); at 1 Mbit/s it is 3.1 dB over</td></tr>
+              <tr><td>Conducted emissions, CISPR 25 Class 5 [E]</td><td>Met with 7.1 dB at worst</td></tr>
+              <tr><td>Bulk current injection on CAN [E]</td><td>About 117 mA tolerated against the 100 mA target</td></tr>
+              <tr><td>Housing shielding [E]</td><td>45 dB or more from 30 to 200 MHz with bonded seams; little around 0.9 to 1.3 GHz</td></tr>
+              <tr><td>Temperature in the sealed housing [E]</td><td>54 &deg;C outside at most, set by the KV260's K26</td></tr>
+              <tr><td>50 g shock [E]</td><td>The PSU board needs its vibration isolators; without them it exceeds the strain limit</td></tr>
+              <tr><td>Solder fatigue, 15 years [E]</td><td>No part of either board under 15 years at 1 % failure</td></tr>
+              <tr><td>Left for the first board</td><td>Noise between the board's ground and the housing, noise of the ICs, and the narrow cases of SIGNAL_INTEGRITY &sect;9.15</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="docs-grid">
           <div class="doc-card">
             <div>
               <strong>Complete Hardware &amp; Software Documentation (PDF)</strong>
-              <p>312-page compiled reference streamed cleanly on demand via vendored Mozilla PDF.js (HTTP byte ranges).</p>
+              <p>332-page compiled reference streamed cleanly on demand via vendored Mozilla PDF.js (HTTP byte ranges).</p>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=1" target="_blank" rel="noopener">Open Documentation PDF</a>
@@ -354,11 +373,11 @@
           <div class="doc-card">
             <div>
               <strong>PSU Board: Vehicle Supply for Both Boards (<code>docs/PSU_SPEC.md</code>)</strong>
-              <p>LTC4364 surge stopper + LM5177 buck-boost feeding the adapter and the KV260 by their own cables: ISO 7637-2 / 16750-2 events, loop, thermal, conducted noise and its audit (p.148); its printed honeycomb enclosure with thermal model and FEA.</p>
+              <p>LTC4364 surge stopper + LM5177 buck-boost feeding the adapter and the KV260 by their own cables: ISO 7637-2 / 16750-2 events, loop, thermal, conducted noise and its audit (p.157); its printed honeycomb enclosure with thermal model and FEA.</p>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a class="btn btn-sm btn-primary" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=148" target="_blank" rel="noopener">PSU_SPEC (p.148)</a>
-              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=155" target="_blank" rel="noopener">Enclosure (p.155)</a>
+              <a class="btn btn-sm btn-primary" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=157" target="_blank" rel="noopener">PSU_SPEC (p.157)</a>
+              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=165" target="_blank" rel="noopener">Enclosure (p.165)</a>
               <a class="btn btn-sm" href="#tab=explorer&amp;view=psu&amp;enc=open">PSU in 3-D Explorer</a>
               <a class="btn btn-sm" href="#tab=layers&amp;board=psu">PSU Layers</a>
               <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_PSU_schematic.pdf#page=1" target="_blank" rel="noopener">PSU Schematic PDF</a>
@@ -377,12 +396,12 @@
           </div>
           <div class="doc-card">
             <div>
-              <strong>Rev08 RF &amp; Power Audit (<code>docs/AUDIT_Rev08.md</code>)</strong>
-              <p>Full pre-order RF &amp; power audit: R1 HP300 high-pass (84-99 dB IF rejection), P1 TCAN3403, P2 Pmod gating, P3 F1001 2 A PTC, P4-P8 power fixes, and final re-audit (p.204).</p>
+              <strong>RF &amp; Power Audit of Rev08.1 (<code>docs/AUDIT_Rev08.md</code>)</strong>
+              <p>Full pre-order RF &amp; power audit: R1 HP300 high-pass (84-99 dB IF rejection), P1 TCAN3403, P2 Pmod gating, P3 F1001 2 A PTC, P4-P8 power fixes, and final re-audit (p.218).</p>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a class="btn btn-sm btn-primary" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=204" target="_blank" rel="noopener">AUDIT_Rev08 (p.204)</a>
-              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=237" target="_blank" rel="noopener">v2 Thermal (p.237)</a>
+              <a class="btn btn-sm btn-primary" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=218" target="_blank" rel="noopener">AUDIT_Rev08 (p.218)</a>
+              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=257" target="_blank" rel="noopener">Bench Enclosure Thermal (p.257)</a>
             </div>
           </div>
           <div class="doc-card">
@@ -398,13 +417,13 @@
           <div class="doc-card">
             <div>
               <strong>FPGA Co-Simulation &amp; Vehicle Integrations</strong>
-              <p>XSim <code>tb_system</code> verification (p.65), LVDS/pin map (p.74), CAN/GPS/LiDAR/Radar integrations (p.94), and Mechanical/Enclosure (p.219).</p>
+              <p>XSim <code>tb_system</code> verification (p.66), LVDS/pin map (p.75), CAN/GPS/LiDAR/Radar integrations (p.95), and Mechanical/Enclosure (p.234).</p>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=65" target="_blank" rel="noopener">System Sim (p.65)</a>
-              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=94" target="_blank" rel="noopener">Integrations (p.94)</a>
-              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=176" target="_blank" rel="noopener">SI (p.176)</a>
-              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=219" target="_blank" rel="noopener">Mechanical (p.219)</a>
+              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=66" target="_blank" rel="noopener">System Sim (p.66)</a>
+              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=95" target="_blank" rel="noopener">Integrations (p.95)</a>
+              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=186" target="_blank" rel="noopener">SI (p.186)</a>
+              <a class="btn btn-sm" href="pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=234" target="_blank" rel="noopener">Mechanical (p.234)</a>
             </div>
           </div>
         </div>
@@ -418,7 +437,7 @@
             <tbody>
               <tr>
                 <td><code>assets/board.glb</code></td>
-                <td>Rev08 PCB + clean KiCad/repo 3-D bodies + 9 procedural replacements</td>
+                <td>Rev09 PCB + clean KiCad/repo 3-D bodies + 9 procedural replacements</td>
                 <td>Project hardware, baked 2048x2048 PCB surface textures, and <code>mech/models3d/USB_C_HRO_TYPE-C-31-E-17.wrl</code> (Apache-2.0, repository LICENSE); KiCad 10 official STEP library bodies CC-BY-SA 4.0 + KiCad Libraries Exception. Zero EasyEDA cached models redistributed.</td>
               </tr>
               <tr>
@@ -428,8 +447,13 @@
               </tr>
               <tr>
                 <td><code>assets/enclosure.glb</code></td>
-                <td>High-res closed v2 enclosure STLs (30 deg smooth normals), TPU bumpers, <code>HS1..HS4</code> &amp; <code>OD5015</code></td>
+                <td>Rev08.1's printed bench enclosure (shown with its thermal and strength results): v2 STLs (30 deg smooth normals), TPU bumpers, <code>HS1..HS4</code> &amp; <code>OD5015</code></td>
                 <td>Apache-2.0 (project mechanical geometry in <code>mech/</code> &amp; <code>site/scripts/build_assets.mjs</code>).</td>
+              </tr>
+              <tr>
+                <td><code>assets/enclosure_g4.glb</code></td>
+                <td>Rev09's sealed aluminium housing (concept): tray, three connector panels and lid</td>
+                <td>Apache-2.0 (project mechanical geometry in <code>mech/</code>).</td>
               </tr>
               <tr>
                 <td><code>vendor/three-0.170.0/</code></td>

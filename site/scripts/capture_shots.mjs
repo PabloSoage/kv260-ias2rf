@@ -510,7 +510,7 @@ async function run() {
     })()`);
     console.log("Behavioral checks (Desktop):", t35Checks);
 
-    // Close-ups: J1503 vertical + J1201 RJ45 orientation
+    // Close-ups: J1503 and J1201 orientation
     await client.evalJs(`
       window.__SITE_API.isolate("board");
       window.__SITE_API.setExplode(0);
@@ -525,7 +525,7 @@ async function run() {
       window.__SITE_API.setExplode(0);
       window.__SITE_API.setCameraLookAt(-0.1054, 0.005, -0.0545, -0.165, 0.042, -0.095);
     `);
-    await snap("sma_row_closeup.png", 500);
+    await snap("hfm_row_closeup.png", 500);
 
     await client.evalJs(`
       window.__SITE_API.clearSelection();
@@ -558,16 +558,7 @@ async function run() {
       window.__SITE_API.setExplode(0);
       window.__SITE_API.selectPart("J1201", true);
     `);
-    await snap("j1201_rj45_closeup.png", 700);
-
-    await client.evalJs(`
-      window.__SITE_API.clearSelection();
-      window.__SITE_API.isolate("all");
-      window.__SITE_API.setEnclosure("closed");
-      window.__SITE_API.setExplode(0);
-      window.__SITE_API.setCameraLookAt(-0.0035, 0.0345, -0.005, -0.030, 0.062, 0.026);
-    `);
-    await snap("grommet_closeup.png", 700);
+    await snap("j1201_hmtd_closeup.png", 700);
 
     // 9. Layer Stack-up Mode (with peeled SVGs)
     await client.evalJs(`
@@ -722,9 +713,7 @@ async function run() {
       window.__SITE_API.setExplode(0);
       window.__SITE_API.setCameraPreset("iso");
     `);
-    const openB64 = await snap("tmp_enc_open.png", 450);
-    await composeSideBySide(openB64, "assets/img/case_v2_open.jpg", "compare_enclosure_open.png", "LIVE WEBGL (HIGH-RES SMOOTH)", "REF: docs/img/case_v2_open.jpg");
-    try { fs.unlinkSync(path.join(SHOTS_DIR, "tmp_enc_open.png")); } catch {}
+    await snap("housing_open.png", 450);
 
     await client.evalJs(`
       window.__SITE_API.isolate("board");
@@ -755,28 +744,21 @@ async function run() {
     );
     try { fs.unlinkSync(path.join(SHOTS_DIR, "tmp_board_iso.png")); } catch {}
 
-    // Same-angle connector close-ups: J1201 (RJ45), J1001 (Barrel Jack), J1501 (USB-C)
-    await client.evalJs(`
-      window.__SITE_API.isolate("board");
-      window.__SITE_API.setCameraLookAt(-0.0195, 0.008, 0.0212, -0.048, 0.030, 0.052);
-    `);
-    const j1201B64 = await snap("tmp_j1201.png", 350);
-    await composeSideBySide(j1201B64, "docs/img/mount_rj45.jpg", "compare_j1201_rj45.png", "LIVE WEBGL: J1201 RJ45 TAB", "REF: docs/img/mount_rj45.jpg", [0.20, 0.08, 0.56, 0.90], null);
-    try { fs.unlinkSync(path.join(SHOTS_DIR, "tmp_j1201.png")); } catch {}
+    // The vehicle connectors, one by one
+    await client.evalJs(`window.__SITE_API.isolate("board");`);
+    for (const ref of ["J901", "J961", "J1001", "J1004", "J1501"]) {
+      await client.evalJs(`window.__SITE_API.selectPart("${ref}", true);`);
+      await snap(`connector_${ref}.png`, 700);
+    }
 
+    // The Rev09 housing by default, and the printed enclosure of the thermal results
     await client.evalJs(`
-      window.__SITE_API.setCameraLookAt(-0.0428, 0.007, -0.0948, -0.075, 0.036, -0.128);
+      window.__SITE_API.clearSelection();
+      window.__SITE_API.isolate("all");
+      window.__SITE_API.setEnclosure("closed");
+      window.__SITE_API.setCameraPreset("front");
     `);
-    const j1001B64 = await snap("tmp_j1001.png", 350);
-    await composeSideBySide(j1001B64, "assets/img/board_iso.png", "compare_j1001_dc.png", "LIVE WEBGL: J1001 BARREL JACK", "REF: board_iso.png (J1001)", [0.20, 0.08, 0.56, 0.90], [0.06, 0.25, 0.30, 0.35]);
-    try { fs.unlinkSync(path.join(SHOTS_DIR, "tmp_j1001.png")); } catch {}
-
-    await client.evalJs(`
-      window.__SITE_API.setCameraLookAt(0.0138, 0.005, -0.0644, -0.025, 0.032, -0.095);
-    `);
-    const j1501B64 = await snap("tmp_j1501.png", 350);
-    await composeSideBySide(j1501B64, "assets/img/board_iso.png", "compare_j1501_usbc.png", "LIVE WEBGL: J1501 USB-C TAB", "REF: board_iso.png (J1501)", [0.20, 0.08, 0.56, 0.90], [0.20, 0.06, 0.28, 0.32]);
-    try { fs.unlinkSync(path.join(SHOTS_DIR, "tmp_j1501.png")); } catch {}
+    await snap("housing_front.png", 700);
 
     // 14. Vendored PDF.js Streaming Reader Verification (Desktop #page=180 & Phone #page=1)
     const pdfDeskUrl = `http://127.0.0.1:${port}/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf#page=180`;

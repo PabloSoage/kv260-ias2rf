@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-19T15:20:56.599Z",
+  "generated_at": "2026-12-23T23:57:05.290Z",
   "copied_images": 29,
   "rf_si": {
     "pairs": [
@@ -33,11 +33,13 @@
         "eye_ideal_mV": 517,
         "eye_summary_mV": null,
         "zc_spread_ps": 29,
-        "routed_segments": 14,
+        "routed_segments": 16,
         "components": [
           "U1101",
           "R1115",
+          "R1136",
           "R1117",
+          "R1137",
           "R1116",
           "R1118",
           "U401"
@@ -355,7 +357,7 @@
         "eye_ideal_mV": null,
         "eye_summary_mV": 656.6,
         "zc_spread_ps": null,
-        "routed_segments": 95,
+        "routed_segments": 97,
         "components": [
           "U1101",
           "R1215",
@@ -735,10 +737,10 @@
         "eye_ideal_mV": null,
         "eye_summary_mV": null,
         "zc_spread_ps": null,
-        "routed_segments": 16,
+        "routed_segments": 0,
         "components": [
-          "J1201",
-          "U1201"
+          "U1201",
+          "J1201"
         ],
         "source_files": [
           "_work/sim/lvds_skew_8layer.json"
@@ -844,10 +846,10 @@
         "eye_ideal_mV": null,
         "eye_summary_mV": null,
         "zc_spread_ps": null,
-        "routed_segments": 18,
+        "routed_segments": 0,
         "components": [
-          "J1201",
-          "U1201"
+          "U1201",
+          "J1201"
         ],
         "source_files": [
           "_work/sim/lvds_skew_8layer.json"
@@ -877,10 +879,10 @@
         "eye_ideal_mV": null,
         "eye_summary_mV": null,
         "zc_spread_ps": null,
-        "routed_segments": 12,
+        "routed_segments": 0,
         "components": [
-          "J1201",
-          "U1201"
+          "U1201",
+          "J1201"
         ],
         "source_files": [
           "_work/sim/lvds_skew_8layer.json"
@@ -1021,10 +1023,10 @@
         "eye_ideal_mV": null,
         "eye_summary_mV": null,
         "zc_spread_ps": null,
-        "routed_segments": 48,
+        "routed_segments": 0,
         "components": [
-          "J1201",
-          "U1201"
+          "U1201",
+          "J1201"
         ],
         "source_files": [
           "_work/sim/lvds_skew_8layer.json"
@@ -1078,16 +1080,6 @@
         "components": [
           "J401",
           "J402",
-          "J911",
-          "J912",
-          "J921",
-          "J922",
-          "J931",
-          "J932",
-          "J941",
-          "J942",
-          "J951",
-          "J952",
           "J961",
           "D401",
           "D961",
@@ -1784,7 +1776,6 @@
         "id": "aaf_lpf",
         "title": "IF_RX_C 7th-Order Elliptic Anti-Alias LPF (fc = 55.6 MHz)",
         "components": [
-          "J951",
           "C953",
           "C954",
           "C955",
@@ -2298,7 +2289,7 @@
           "C1185",
           "C1187"
         ],
-        "routed_segments": 276,
+        "routed_segments": 280,
         "target_z_mohm": 120,
         "sim_z_band_mohm": 51,
         "sim_z_100MHz_mohm": 61,
@@ -2639,7 +2630,7 @@
           "C1053",
           "C1129"
         ],
-        "routed_segments": 296,
+        "routed_segments": 309,
         "target_z_mohm": 700,
         "sim_z_band_mohm": 109,
         "sim_z_100MHz_mohm": 109,
@@ -2962,7 +2953,7 @@
           "C1156",
           "C1161"
         ],
-        "routed_segments": 252,
+        "routed_segments": 263,
         "target_z_mohm": 2000,
         "sim_z_band_mohm": 146,
         "sim_z_100MHz_mohm": 146,
@@ -3256,8 +3247,8 @@
         "rail": "+3V3_D",
         "label": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
         "voltage_V": 3.3,
-        "current_mA": 1890,
-        "power_W": 6.24,
+        "current_mA": 1943,
+        "power_W": 6.41,
         "regulator_ref": "U1002",
         "inductor_ref": "L1010",
         "loads": [
@@ -3285,11 +3276,8 @@
           "R1517",
           "C1146",
           "R1522",
-          "R1214",
           "R1128",
           "R1127",
-          "C1211",
-          "R1205",
           "R1011",
           "C1180",
           "C1147",
@@ -3305,18 +3293,14 @@
           "C1144",
           "C1141",
           "U1008",
-          "FB1201",
           "C806",
           "U1006",
           "C1148",
           "C1140",
           "C1143",
-          "R1202",
           "U1102",
           "R1123",
           "R1513",
-          "C1212",
-          "R1203",
           "R1120",
           "C1135",
           "R1514",
@@ -3325,7 +3309,6 @@
           "R1511",
           "R1515",
           "R1130",
-          "C1213",
           "C807",
           "C704",
           "C1150",
@@ -3342,7 +3325,6 @@
           "R941",
           "U1313",
           "R911",
-          "JP1301",
           "U1505",
           "C1370",
           "C1501",
@@ -3353,9 +3335,15 @@
           "F1501",
           "R1212",
           "C1550",
-          "R1555"
+          "R1555",
+          "FB1201",
+          "FB1203",
+          "U1202",
+          "C1229",
+          "C1230",
+          "JP1301"
         ],
-        "routed_segments": 726,
+        "routed_segments": 703,
         "target_z_mohm": 1000,
         "sim_z_band_mohm": 37,
         "sim_z_100MHz_mohm": 37,
@@ -3675,7 +3663,7 @@
           "C402",
           "C403"
         ],
-        "routed_segments": 77,
+        "routed_segments": 80,
         "target_z_mohm": 1000,
         "sim_z_band_mohm": 37,
         "sim_z_100MHz_mohm": null,
@@ -3703,8 +3691,8 @@
         "rail": "+5V0",
         "label": "+5V0 Main Buck (LMR33630)",
         "voltage_V": 5,
-        "current_mA": 2409,
-        "power_W": 12.04,
+        "current_mA": 2448,
+        "power_W": 12.24,
         "regulator_ref": "U1001",
         "inductor_ref": "L1001",
         "loads": [
@@ -3740,7 +3728,6 @@
           "R1030",
           "R1521",
           "C1010",
-          "F1002",
           "C1006",
           "C1009",
           "C1030",
@@ -3750,9 +3737,10 @@
           "C1008",
           "FB601",
           "C1060",
-          "JP1301"
+          "JP1301",
+          "F1002"
         ],
-        "routed_segments": 321,
+        "routed_segments": 317,
         "target_z_mohm": null,
         "sim_z_band_mohm": null,
         "sim_z_100MHz_mohm": null,
@@ -3790,7 +3778,7 @@
           "C1043",
           "FB502"
         ],
-        "routed_segments": 106,
+        "routed_segments": 108,
         "target_z_mohm": null,
         "sim_z_band_mohm": null,
         "sim_z_100MHz_mohm": null,
@@ -3831,7 +3819,7 @@
           "C703",
           "C804"
         ],
-        "routed_segments": 65,
+        "routed_segments": 70,
         "target_z_mohm": null,
         "sim_z_band_mohm": null,
         "sim_z_100MHz_mohm": null,
@@ -3905,7 +3893,7 @@
           "C1306",
           "C1331"
         ],
-        "routed_segments": 398,
+        "routed_segments": 396,
         "target_z_mohm": null,
         "sim_z_band_mohm": null,
         "sim_z_100MHz_mohm": null,
@@ -3948,7 +3936,7 @@
           "R922",
           "R912"
         ],
-        "routed_segments": 14,
+        "routed_segments": 61,
         "target_z_mohm": null,
         "sim_z_band_mohm": null,
         "sim_z_100MHz_mohm": null,
@@ -4187,7 +4175,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 87.4,
             "T_j_C": 89.9,
             "T_hs_mean_C": null,
@@ -4488,7 +4476,7 @@
             "margin_Tj_C": 32.37,
             "rating_type": "Tj_125",
             "pos_mm": [
-              -11.803,
+              -10.203,
               100.141,
               0.8
             ]
@@ -4725,7 +4713,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 87.86,
             "T_j_C": 90.36,
             "T_hs_mean_C": null,
@@ -5026,7 +5014,7 @@
             "margin_Tj_C": 32.06,
             "rating_type": "Tj_125",
             "pos_mm": [
-              -11.803,
+              -10.203,
               100.141,
               0.8
             ]
@@ -5263,7 +5251,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 87.22,
             "T_j_C": 89.72,
             "T_hs_mean_C": null,
@@ -5564,7 +5552,7 @@
             "margin_Tj_C": 32.42,
             "rating_type": "Tj_125",
             "pos_mm": [
-              -11.803,
+              -10.203,
               100.141,
               0.8
             ]
@@ -5801,7 +5789,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 87.67,
             "T_j_C": 90.17,
             "T_hs_mean_C": null,
@@ -6102,7 +6090,7 @@
             "margin_Tj_C": 32.08,
             "rating_type": "Tj_125",
             "pos_mm": [
-              -11.803,
+              -10.203,
               100.141,
               0.8
             ]
@@ -6339,7 +6327,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 61.65,
             "T_j_C": 64.15,
             "T_hs_mean_C": null,
@@ -6640,7 +6628,7 @@
             "margin_Tj_C": 58.37,
             "rating_type": "Tj_125",
             "pos_mm": [
-              -11.803,
+              -10.203,
               100.141,
               0.8
             ]
@@ -6877,7 +6865,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 41.27,
             "T_j_C": 43.77,
             "T_hs_mean_C": null,
@@ -7178,7 +7166,7 @@
             "margin_Tj_C": 78.18,
             "rating_type": "Tj_125",
             "pos_mm": [
-              -11.803,
+              -10.203,
               100.141,
               0.8
             ]
@@ -7269,7 +7257,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 98.35,
             "T_j_C": 100.85,
             "T_hs_mean_C": null,
@@ -7687,7 +7675,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 98.52,
             "T_j_C": 101.02,
             "T_hs_mean_C": null,
@@ -8105,7 +8093,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 72.88,
             "T_j_C": 75.38,
             "T_hs_mean_C": null,
@@ -8523,7 +8511,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 52.47,
             "T_j_C": 54.97,
             "T_hs_mean_C": null,
@@ -8964,7 +8952,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 101.68,
             "T_j_C": 104.18,
             "T_hs_mean_C": null,
@@ -9359,7 +9347,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 94.93,
             "T_j_C": 97.43,
             "T_hs_mean_C": null,
@@ -9782,7 +9770,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 89.03,
             "T_j_C": 91.53,
             "T_hs_mean_C": null,
@@ -10254,7 +10242,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 100.1,
             "T_j_C": 106.1,
             "T_hs_mean_C": null,
@@ -10587,7 +10575,7 @@
             "refs": [
               "U1201"
             ],
-            "label": "RTL8211FSI GbE PHY",
+            "label": "RTL8211FSI GbE PHY (Rev08.1)",
             "T_board_C": 90.76,
             "T_j_C": 94.49,
             "T_hs_mean_C": null,
@@ -11340,7 +11328,6 @@
           "Audio LPF 4.5 kHz"
         ],
         "hardware_parts": [
-          "J951",
           "C953",
           "L951",
           "C955",
@@ -11459,7 +11446,6 @@
           "AGC + 2.7 kHz SSB"
         ],
         "hardware_parts": [
-          "J951",
           "C953",
           "L951",
           "C955",
@@ -12048,8 +12034,6 @@
           "CA-CFAR Detector"
         ],
         "hardware_parts": [
-          "J921",
-          "J922",
           "T701",
           "U701",
           "U502",
@@ -12139,9 +12123,6 @@
           "T802",
           "U701",
           "T701",
-          "J942",
-          "J952",
-          "J941",
           "U1312"
         ],
         "hardware_nets": [
@@ -12466,21 +12447,21 @@
             "rail": "+5V0",
             "part": "LMR33630ADDA",
             "rating_a": 3,
-            "typ_ma": 2099,
-            "worst_ma": 2409,
-            "use": 0.803,
-            "typ_w": 1.166,
-            "worst_w": 1.339
+            "typ_ma": 2115,
+            "worst_ma": 2448,
+            "use": 0.816,
+            "typ_w": 1.175,
+            "worst_w": 1.36
           },
           {
             "rail": "+3V3_D",
             "part": "TPS563201",
             "rating_a": 3,
-            "typ_ma": 1778,
-            "worst_ma": 1890,
-            "use": 0.63,
-            "typ_w": 0.652,
-            "worst_w": 0.693
+            "typ_ma": 1800,
+            "worst_ma": 1943,
+            "use": 0.648,
+            "typ_w": 0.66,
+            "worst_w": 0.712
           },
           {
             "rail": "+2V5",
@@ -12553,8 +12534,8 @@
             "worst_w": 0.007
           }
         ],
-        "input_typ_ma": 973,
-        "input_worst_ma": 1116
+        "input_typ_ma": 980,
+        "input_worst_ma": 1134
       },
       "windows": [
         {
@@ -12679,14 +12660,14 @@
           "abs_ok": true
         },
         {
-          "part": "RTL8211FSI, 3.3 V +-5 % [E]",
+          "part": "DP83TG720S-Q1 VDDA3P3, VDDIO (via FB1201, FB1203), 3.3 V +-10 %",
           "rail": "+3V3_D",
-          "vmin": 3.126,
+          "vmin": 3.076,
           "vmax": 3.493,
-          "rmin": 3.135,
-          "rmax": 3.465,
-          "absmax": 3.63,
-          "ok": false,
+          "rmin": 2.97,
+          "rmax": 3.63,
+          "absmax": 4,
+          "ok": true,
           "abs_ok": true
         },
         {
@@ -12776,12 +12757,13 @@
         }
       ],
       "input": {
-        "p_typ_w": 11.68,
-        "p_worst_w": 13.4,
-        "ptc_hold_a": 2,
-        "ptc_trip_c_worst_12v": 83.9,
-        "ptc_trip_c_worst_10v5": 73.10000000000001,
-        "ptc_trip_c_typ_12v": "never (85+)"
+        "p_typ_w": 11.76,
+        "p_worst_w": 13.61,
+        "fuse_rating_a": 3,
+        "fuse_continuous_a_25c": 2.4,
+        "fuse_continuous_a_125c": 2.28,
+        "i_worst_10v5_a": 1.297,
+        "margin_125c": 1.76
       },
       "startup": {
         "nominal": {
@@ -12838,54 +12820,60 @@
       },
       "transients": [
         {
-          "vds_max": 44.3991,
-          "q1010_vds_max": 57.3317,
-          "e1003": 0.1928,
+          "vds_max": 44.3958,
+          "q1010_vds_max": 57.4299,
+          "e1003": 0.1926,
           "e1001": 0,
           "e_smaj16": 0,
-          "p1003": 454.0391,
+          "p1003": 453.5435,
           "p1001": 0,
+          "i2t_f1001": 0.0325,
+          "if1001_max": 16.1013,
           "u1010_ovp_tripped": false,
           "u1010_ovp_time_us": null,
-          "vinj_max": 13.3548,
-          "vinj_min": -44.4228,
-          "vin_max": 13.3266,
-          "vin_min": -44.0096,
-          "v12_max": 13.307,
-          "v12_min": 0.3895,
-          "vkv_max": 13.3386,
-          "vkv_min": 3.9996,
+          "vinj_max": 13.3542,
+          "vinj_min": -44.5204,
+          "vin_max": 13.3182,
+          "vin_min": -44.0044,
+          "v12_max": 13.2982,
+          "v12_min": 0.3914,
+          "vkv_max": 13.3385,
+          "vkv_min": 3.9991,
           "kind": "ISO 7637-2 pulse 1 (-150 V, 10 ohm, 2 ms; supply disconnected)",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 2.1,
-          "d1001_limit_j": 0.84
+          "d1001_limit_j": 0.84,
+          "f1001_i2t_pct": 1.98
         },
         {
-          "vds_max": 38.7772,
-          "q1010_vds_max": 34.5903,
-          "e1003": 0.0147,
+          "vds_max": 38.6624,
+          "q1010_vds_max": 34.7513,
+          "e1003": 0.0146,
           "e1001": 0,
           "e_smaj16": 0,
-          "p1003": 2068.9285,
+          "p1003": 2051.8144,
           "p1001": 0,
+          "i2t_f1001": 0.0116,
+          "if1001_max": 46.3007,
           "u1010_ovp_tripped": true,
-          "u1010_ovp_time_us": 11.71,
-          "vinj_max": 58.8264,
-          "vinj_min": 11.3906,
-          "vin_max": 57.3812,
-          "vin_min": 11.3488,
-          "v12_max": 18.6099,
-          "v12_min": 11.3206,
-          "vkv_max": 13.8793,
-          "vkv_min": 7.5953,
+          "u1010_ovp_time_us": 11.68,
+          "vinj_max": 59.0599,
+          "vinj_min": 11.3923,
+          "vin_max": 57.2642,
+          "vin_min": 11.3401,
+          "v12_max": 18.6078,
+          "v12_min": 11.3118,
+          "vkv_max": 13.8782,
+          "vkv_min": 7.5926,
           "kind": "ISO 7637-2 pulse 2a (+112 V, 2 ohm, 50 us)",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 0.332,
-          "d1001_limit_j": 0.1328
+          "d1001_limit_j": 0.1328,
+          "f1001_i2t_pct": 0.71
         },
         {
           "vds_max": 0,
@@ -12895,22 +12883,25 @@
           "e_smaj16": 0,
           "p1003": 0,
           "p1001": 0,
+          "i2t_f1001": 0,
+          "if1001_max": 0.8862,
           "u1010_ovp_tripped": false,
           "u1010_ovp_time_us": null,
-          "vinj_max": 13.3666,
-          "vinj_min": 13.2698,
-          "vin_max": 13.3311,
-          "vin_min": 13.2634,
-          "v12_max": 13.3071,
-          "v12_min": 13.2551,
-          "vkv_max": 13.3387,
-          "vkv_min": 13.2889,
+          "vinj_max": 13.3667,
+          "vinj_min": 13.2646,
+          "vin_max": 13.3224,
+          "vin_min": 13.2573,
+          "v12_max": 13.2983,
+          "v12_min": 13.2486,
+          "vkv_max": 13.3386,
+          "vkv_min": 13.2875,
           "kind": "ISO 7637-2 pulse 3a (-220 V, 50 ohm, 0.1 us)",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 0.0177,
-          "d1001_limit_j": 0.0071
+          "d1001_limit_j": 0.0071,
+          "f1001_i2t_pct": 0
         },
         {
           "vds_max": 0,
@@ -12920,147 +12911,165 @@
           "e_smaj16": 0,
           "p1003": 0,
           "p1001": 0,
+          "i2t_f1001": 0,
+          "if1001_max": 1.0731,
           "u1010_ovp_tripped": false,
           "u1010_ovp_time_us": null,
-          "vinj_max": 13.38,
-          "vinj_min": 13.2801,
-          "vin_max": 13.3364,
-          "vin_min": 13.268,
-          "v12_max": 13.3071,
-          "v12_min": 13.2597,
+          "vinj_max": 13.3808,
+          "vinj_min": 13.2779,
+          "vin_max": 13.3272,
+          "vin_min": 13.2618,
+          "v12_max": 13.2983,
+          "v12_min": 13.253,
           "vkv_max": 13.3387,
-          "vkv_min": 13.2934,
+          "vkv_min": 13.2921,
           "kind": "ISO 7637-2 pulse 3b (+150 V, 50 ohm, 0.1 us)",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 0.0177,
-          "d1001_limit_j": 0.0071
+          "d1001_limit_j": 0.0071,
+          "f1001_i2t_pct": 0
         },
         {
-          "vds_max": 31.0519,
-          "q1010_vds_max": 31.0922,
+          "vds_max": 31.5795,
+          "q1010_vds_max": 31.0124,
           "e1003": 0,
           "e1001": 0,
           "e_smaj16": 0,
           "p1003": 0,
           "p1001": 0,
+          "i2t_f1001": 0.0207,
+          "if1001_max": 11.1085,
           "u1010_ovp_tripped": true,
-          "u1010_ovp_time_us": 475,
+          "u1010_ovp_time_us": 480,
           "vinj_max": 35.0001,
-          "vinj_min": 6.359,
+          "vinj_min": 6.0418,
           "vin_max": 35.0001,
-          "vin_min": 5.9651,
-          "v12_max": 18.3098,
-          "v12_min": 3.9482,
-          "vkv_max": 14.4229,
-          "vkv_min": 3.9079,
+          "vin_min": 5.5275,
+          "v12_max": 18.323,
+          "v12_min": 3.4206,
+          "vkv_max": 14.4454,
+          "vkv_min": 3.9877,
           "kind": "ISO 16750-2 load dump, test B (suppressed to 35 V, 0.5 ohm, 400 ms)",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 29.6985,
-          "d1001_limit_j": 11.8794
+          "d1001_limit_j": 11.8794,
+          "f1001_i2t_pct": 1.26
         },
         {
-          "vds_max": 50.6706,
-          "q1010_vds_max": 52.0433,
-          "e1003": 116.5424,
+          "vds_max": 50.8434,
+          "q1010_vds_max": 52.2427,
+          "e1003": 115.6602,
           "e1001": 0,
           "e_smaj16": 0,
-          "p1003": 1675.2415,
+          "p1003": 1661.61,
           "p1001": 0,
+          "i2t_f1001": 44.4904,
+          "if1001_max": 30.4932,
           "u1010_ovp_tripped": true,
           "u1010_ovp_time_us": 275,
-          "vinj_max": 55.8193,
-          "vinj_min": 12.6436,
-          "vin_max": 54.5918,
-          "vin_min": 12.6017,
-          "v12_max": 18.3036,
-          "v12_min": 3.9213,
-          "vkv_max": 14.5478,
-          "vkv_min": 3.776,
+          "vinj_max": 56.0159,
+          "vinj_min": 12.6439,
+          "vin_max": 54.4913,
+          "vin_min": 12.5914,
+          "v12_max": 18.3704,
+          "v12_min": 3.6479,
+          "vkv_max": 14.547,
+          "vkv_min": 3.7732,
           "kind": "ISO 16750-2 load dump, test A (87 V unsuppressed, 1 ohm, 400 ms)",
           "ok": false,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 29.6985,
-          "d1001_limit_j": 11.8794
+          "d1001_limit_j": 11.8794,
+          "f1001_i2t_pct": 2712.83
         },
         {
-          "vds_max": 20.0584,
-          "q1010_vds_max": 20.0023,
+          "vds_max": 20.0578,
+          "q1010_vds_max": 20.0245,
           "e1003": 0,
           "e1001": 0,
           "e_smaj16": 0,
           "p1003": 0,
           "p1001": 0,
+          "i2t_f1001": 0.0003,
+          "if1001_max": 2.3727,
           "u1010_ovp_tripped": true,
-          "u1010_ovp_time_us": 113,
+          "u1010_ovp_time_us": 117,
           "vinj_max": 24.0011,
-          "vinj_min": 13.3642,
+          "vinj_min": 13.3645,
           "vin_max": 24.0011,
-          "vin_min": 13.3255,
-          "v12_max": 18.3083,
-          "v12_min": 3.9427,
-          "vkv_max": 14.4572,
-          "vkv_min": 3.9988,
+          "vin_min": 13.3163,
+          "v12_max": 18.3084,
+          "v12_min": 3.9433,
+          "vkv_max": 14.4995,
+          "vkv_min": 3.9766,
           "kind": "Jump start, 24 V for 60 s (ISO 16750-2 4.3.1.2), first 50 ms",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 363.7307,
-          "d1001_limit_j": 145.4923
+          "d1001_limit_j": 145.4923,
+          "f1001_i2t_pct": 0.02
         },
         {
-          "vds_max": 31.0633,
-          "q1010_vds_max": 43.2937,
+          "vds_max": 30.3999,
+          "q1010_vds_max": 42.3688,
           "e1003": 0,
           "e1001": 0,
           "e_smaj16": 0,
           "p1003": 0,
           "p1001": 0,
+          "i2t_f1001": 0.0113,
+          "if1001_max": 38.7998,
           "u1010_ovp_tripped": false,
           "u1010_ovp_time_us": null,
-          "vinj_max": 12.902,
-          "vinj_min": -30.302,
-          "vin_max": 13.0494,
-          "vin_min": -30.1812,
-          "v12_max": 13.1481,
-          "v12_min": 0.8821,
-          "vkv_max": 13.1882,
-          "vkv_min": 3.9993,
+          "vinj_max": 12.8857,
+          "vinj_min": -29.3825,
+          "vin_max": 13.0568,
+          "vin_min": -29.2347,
+          "v12_max": 13.1484,
+          "v12_min": 1.1652,
+          "vkv_max": 13.1829,
+          "vkv_min": 3.9819,
           "kind": "Reverse battery, -14 V (ISO 16750-2 4.7), first 50 ms",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 363.7307,
-          "d1001_limit_j": 145.4923
+          "d1001_limit_j": 145.4923,
+          "f1001_i2t_pct": 0.69
         },
         {
           "vds_max": 0,
-          "q1010_vds_max": 5.8691,
+          "q1010_vds_max": 5.3767,
           "e1003": 0,
           "e1001": 0,
           "e_smaj16": 0,
           "p1003": 0,
           "p1001": 0,
+          "i2t_f1001": 0.3936,
+          "if1001_max": 6.2497,
           "u1010_ovp_tripped": false,
           "u1010_ovp_time_us": null,
-          "vinj_max": 13.3733,
-          "vinj_min": 4.2622,
-          "vin_max": 13.3359,
-          "vin_min": 4.1325,
-          "v12_max": 13.3107,
-          "v12_min": 4.0438,
+          "vinj_max": 13.3734,
+          "vinj_min": 4.261,
+          "vin_max": 13.3267,
+          "vin_min": 4.0971,
+          "v12_max": 13.3015,
+          "v12_min": 4.0078,
           "vkv_max": 13.3419,
-          "vkv_min": 3.8456,
+          "vkv_min": 3.9307,
           "kind": "ISO 16750-2 cranking, starting profile level II (4.5 V for 15 ms, 6 V ripple, 0.05 ohm)",
           "ok": true,
           "u1010_ok": true,
           "smaj16_ok": true,
           "d1003_limit_j": 13.2816,
-          "d1001_limit_j": 5.3126
+          "d1001_limit_j": 5.3126,
+          "f1001_i2t_pct": 24
         }
       ],
       "single_entry_steady": {
@@ -13078,9 +13087,12 @@
         },
         "l1004_cm_choke": {
           "r_both_mohm": 16,
-          "p_at_1p89a_w": 0.0572,
-          "p_at_4p12a_w": 0.2716,
-          "p_at_4p31a_w": 0.2972
+          "i_typ_a": 1.9,
+          "i_rated_a": 4.134,
+          "i_max_a": 4.324,
+          "p_at_1p89a_w": 0.0578,
+          "p_at_4p12a_w": 0.2735,
+          "p_at_4p31a_w": 0.2992
         }
       },
       "faults": [
@@ -13108,7 +13120,7 @@
         {
           "fault": "CAN bus shorted to +12-24 V (battery, jump start)",
           "limiter": "TCAN3403-Q1: +-58 V bus fault protection [V]",
-          "result": "survives; PESD1CAN clamps the transients above 24 V",
+          "result": "survives; PESD2CANFD36UT-Q clamps the transients above 36 V",
           "note": "the TCAN330 (+-14 V) of the first audit would not have",
           "ok": true
         },
@@ -13185,9 +13197,9 @@
       },
       {
         "id": "pwr_ptc",
-        "title": "Regulator Use & F1001 PTC Hold Current (P3, P5)",
+        "title": "Regulator Use & F1001 Fuse Margin (P3, P5)",
         "src": "assets/img/sim_results/power_budget_ptc.png",
-        "cap": "TPS563201 3 A upgrade (63% use) and mSMD200-24V 2 A PTC (trips >83.9 C @ 12 V / >73.1 C @ 10.5 V).",
+        "cap": "TPS563201 3 A buck (63% use) and the 3 A input fuse of Rev09 (margin 1.76x at 125 C).",
         "source_file": "docs/sim/power_budget_ptc.png"
       },
       {
@@ -13231,7 +13243,7 @@
         "ref": "U1506",
         "code": "P1",
         "title": "TCAN3403DDFRQ1 +-58 V CAN Transceiver",
-        "summary": "Replaced TCAN330 (+-14 V abs max) with TCAN3403-Q1 (+-58 V bus fault, pin 5 VIO moved to +3V3_D, STB low): survives 12-24 V battery/jump-start shorts with 1890 mA +3V3_D rail inside 3.0-3.6 V.",
+        "summary": "Replaced TCAN330 (+-14 V abs max) with TCAN3403-Q1 (+-58 V bus fault, pin 5 VIO moved to +3V3_D, STB low): survives 12-24 V battery/jump-start shorts with 1943 mA +3V3_D rail inside 3.0-3.6 V.",
         "source_file": "docs/sim/power_audit.json",
         "doc_link": "docs/AUDIT_Rev08.md"
       },
@@ -13239,7 +13251,7 @@
         "ref": "U1002",
         "code": "P5",
         "title": "+3V3_D TPS563201 (3 A) Buck",
-        "summary": "Upgraded from 2 A TPS562201 (89-95% use) to pin-compatible 3 A TPS563201: 1778 mA typ / 1890 mA worst (63% use, 0.693 W dissipation).",
+        "summary": "Upgraded from 2 A TPS562201 (89-95% use) to pin-compatible 3 A TPS563201: 1800 mA typ / 1943 mA worst (65% use, 0.712 W dissipation).",
         "source_file": "docs/sim/power_audit.json",
         "doc_link": "docs/AUDIT_Rev08.md"
       },
@@ -13262,8 +13274,8 @@
       "F1001": {
         "ref": "F1001",
         "code": "P3",
-        "title": "mSMD200-24V 2.0 A Hold PTC",
-        "summary": "Upgraded from 1.5 A hold (tripped >56 C) to 2.0 A hold: worst input 1116 mA (13.4 W) trips only above 83.9 C @ 12 V and 73.1 C @ 10.5 V; typical (85+ C) never trips.",
+        "title": "3 A Time-Lag Fuse, 1206",
+        "summary": "Rev09 replaces the 2 A PTC, whose solder joints reached 14.4 years against 15: 3 A fuse, 2.28 A continuous at 125 C against 1.297 A worst at 10.5 V (margin 1.76x). It does not reset.",
         "source_file": "docs/sim/power_audit.json",
         "doc_link": "docs/AUDIT_Rev08.md"
       },
@@ -13334,7 +13346,7 @@
       "J961": {
         "ref": "J961",
         "code": "R1/R6/R7",
-        "title": "VHF/UHF SMA Input (30-170 MHz & 300 MHz-3 GHz)",
+        "title": "VHF/UHF Antenna Input (30-170 MHz & 300 MHz-3 GHz)",
         "summary": "Direct 30-170 MHz, converted 300 MHz-3 GHz (170-300 MHz not covered due to 135 MHz IF + HP300); AP22652 bias tee limits 5 V short to 95-155 mA (FB1302 250 mA / L1301 170 mA safe); prefer JP1301 3.3 V; external limiter for co-sited TX (+25 dBm LNA abs max).",
         "source_file": "docs/sim/rf_audit.json",
         "doc_link": "docs/AUDIT_Rev08.md"
@@ -13710,7 +13722,29 @@
         "source_file": "_work/sim/lvds_skew_8layer.json"
       }
     ],
+    "R1136": [
+      {
+        "domain": "rf",
+        "domain_label": "RF / SI",
+        "target_id": "CLK_FPGA",
+        "title": "/CLK_FPGA (1 Gbps)",
+        "metric": "Skew 95.5 ps · Eye 499 mV",
+        "status": "WARN",
+        "source_file": "_work/sim/lvds_skew_8layer.json"
+      }
+    ],
     "R1117": [
+      {
+        "domain": "rf",
+        "domain_label": "RF / SI",
+        "target_id": "CLK_FPGA",
+        "title": "/CLK_FPGA (1 Gbps)",
+        "metric": "Skew 95.5 ps · Eye 499 mV",
+        "status": "WARN",
+        "source_file": "_work/sim/lvds_skew_8layer.json"
+      }
+    ],
+    "R1137": [
       {
         "domain": "rf",
         "domain_label": "RF / SI",
@@ -14629,7 +14663,7 @@
         "domain": "thermal",
         "domain_label": "Thermal CFD",
         "target_id": "rev08_hs4_clean_fine_70C",
-        "title": "RTL8211FSI GbE PHY @ 70 °C",
+        "title": "RTL8211FSI GbE PHY (Rev08.1) @ 70 °C",
         "metric": "Tj=89.9 °C / 85 °C (-2.4 °C)",
         "status": "FAIL",
         "source_file": "mech/v2_cfd/results_built_v2.json"
@@ -14970,188 +15004,6 @@
         "source_file": "docs/sim/sma_tvsn08_14.csv"
       }
     ],
-    "J911": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      }
-    ],
-    "J912": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      }
-    ],
-    "J921": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "radar",
-        "title": "10.5 GHz FMCW Phased-Array Radar (Range-Doppler + CFAR)",
-        "metric": "PASS",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      }
-    ],
-    "J922": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "radar",
-        "title": "10.5 GHz FMCW Phased-Array Radar (Range-Doppler + CFAR)",
-        "metric": "PASS",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      }
-    ],
-    "J931": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      }
-    ],
-    "J932": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      }
-    ],
-    "J941": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "tx",
-        "title": "TX Chain Cleanliness (AM / NBFM / USB / CW / Chirp)",
-        "metric": "PASS",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      }
-    ],
-    "J942": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "tx",
-        "title": "TX Chain Cleanliness (AM / NBFM / USB / CW / Chirp)",
-        "metric": "PASS",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      }
-    ],
-    "J951": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      },
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "aaf_lpf",
-        "title": "IF_RX_C 7th-Order Elliptic Anti-Alias LPF (fc = 55.6 MHz)",
-        "metric": "fc=55.6 MHz · Stop -50.2 dB",
-        "status": "PASS",
-        "source_file": "docs/sim/aaf_lpf.csv"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "hf_am",
-        "title": "HF Shortwave AM (7.1 MHz)",
-        "metric": "PASS · 10 dB SINAD: -104.4 dBm",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "hf_ssb",
-        "title": "HF Single-Sideband USB/LSB (14.2 MHz)",
-        "metric": "PASS · 10 dB SINAD: -118.5 dBm · Rej 56.4 dB",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      }
-    ],
-    "J952": [
-      {
-        "domain": "rf",
-        "domain_label": "RF S-Param",
-        "target_id": "sma_tvsn08_14",
-        "title": "SMA Edge Launch (TVS 0.14 pF + L2/L3 Ground Cutout)",
-        "metric": "S11<=-21.8 dB @ 2.5 GHz",
-        "status": "PASS",
-        "source_file": "docs/sim/sma_tvsn08_14.csv"
-      },
-      {
-        "domain": "g8",
-        "domain_label": "Gateware G-8",
-        "target_id": "tx",
-        "title": "TX Chain Cleanliness (AM / NBFM / USB / CW / Chirp)",
-        "metric": "PASS",
-        "status": "PASS",
-        "source_file": "fpga/sim/signals/results.json"
-      }
-    ],
     "J961": [
       {
         "domain": "rf",
@@ -15211,7 +15063,7 @@
         "domain": "audit",
         "domain_label": "RF & Power Audit",
         "target_id": "J961",
-        "title": "R1/R6/R7: VHF/UHF SMA Input (30-170 MHz & 300 MHz-3 GHz)",
+        "title": "R1/R6/R7: VHF/UHF Antenna Input (30-170 MHz & 300 MHz-3 GHz)",
         "metric": "Direct 30-170 MHz, converted 300 MHz-3 GHz (170-300 MHz not covered due to 135 MHz IF + HP300); AP22652 bias tee limits 5 V short to 95-155 mA (FB1302 250 mA / L1301 170 mA safe); prefer JP1301 3.3 V; external limiter for co-sited TX (+25 dBm LNA abs max).",
         "status": "PASS",
         "source_file": "docs/sim/rf_audit.json"
@@ -15512,7 +15364,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -15898,7 +15750,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -15945,7 +15797,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -16613,7 +16465,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -16814,7 +16666,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -16832,7 +16684,7 @@
         "domain_label": "RF & Power Audit",
         "target_id": "U1002",
         "title": "P5: +3V3_D TPS563201 (3 A) Buck",
-        "metric": "Upgraded from 2 A TPS562201 (89-95% use) to pin-compatible 3 A TPS563201: 1778 mA typ / 1890 mA worst (63% use, 0.693 W dissipation).",
+        "metric": "Upgraded from 2 A TPS562201 (89-95% use) to pin-compatible 3 A TPS563201: 1800 mA typ / 1943 mA worst (65% use, 0.712 W dissipation).",
         "status": "PASS",
         "source_file": "docs/sim/power_audit.json"
       }
@@ -16968,7 +16820,7 @@
         "domain_label": "RF & Power Audit",
         "target_id": "U1506",
         "title": "P1: TCAN3403DDFRQ1 +-58 V CAN Transceiver",
-        "metric": "Replaced TCAN330 (+-14 V abs max) with TCAN3403-Q1 (+-58 V bus fault, pin 5 VIO moved to +3V3_D, STB low): survives 12-24 V battery/jump-start shorts with 1890 mA +3V3_D rail inside 3.0-3.6 V.",
+        "metric": "Replaced TCAN330 (+-14 V abs max) with TCAN3403-Q1 (+-58 V bus fault, pin 5 VIO moved to +3V3_D, STB low): survives 12-24 V battery/jump-start shorts with 1943 mA +3V3_D rail inside 3.0-3.6 V.",
         "status": "PASS",
         "source_file": "docs/sim/power_audit.json"
       }
@@ -17059,17 +16911,6 @@
         "source_file": "docs/sim/pdn_3V3_D.csv"
       }
     ],
-    "R1214": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
     "R1128": [
       {
         "domain": "power",
@@ -17082,28 +16923,6 @@
       }
     ],
     "R1127": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
-    "C1211": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
-    "R1205": [
       {
         "domain": "power",
         "domain_label": "Power / PDN",
@@ -17288,17 +17107,6 @@
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
     ],
-    "FB1201": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
     "C806": [
       {
         "domain": "power",
@@ -17343,17 +17151,6 @@
         "source_file": "docs/sim/pdn_3V3_D.csv"
       }
     ],
-    "R1202": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
     "U1102": [
       {
         "domain": "power",
@@ -17377,28 +17174,6 @@
       }
     ],
     "R1513": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
-    "C1212": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
-    "R1203": [
       {
         "domain": "power",
         "domain_label": "Power / PDN",
@@ -17487,17 +17262,6 @@
       }
     ],
     "R1130": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      }
-    ],
-    "C1213": [
       {
         "domain": "power",
         "domain_label": "Power / PDN",
@@ -17693,26 +17457,6 @@
         "source_file": "docs/sim/pdn_3V3_D.csv"
       }
     ],
-    "JP1301": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+3V3_D",
-        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
-        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
-        "status": "PASS",
-        "source_file": "docs/sim/pdn_3V3_D.csv"
-      },
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+5V0",
-        "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
-        "status": "PASS",
-        "source_file": "docs/SIGNAL_INTEGRITY.md"
-      }
-    ],
     "U1505": [
       {
         "domain": "power",
@@ -17821,6 +17565,81 @@
         "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
         "status": "PASS",
         "source_file": "docs/sim/pdn_3V3_D.csv"
+      }
+    ],
+    "FB1201": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+3V3_D",
+        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
+        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
+        "status": "PASS",
+        "source_file": "docs/sim/pdn_3V3_D.csv"
+      }
+    ],
+    "FB1203": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+3V3_D",
+        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
+        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
+        "status": "PASS",
+        "source_file": "docs/sim/pdn_3V3_D.csv"
+      }
+    ],
+    "U1202": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+3V3_D",
+        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
+        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
+        "status": "PASS",
+        "source_file": "docs/sim/pdn_3V3_D.csv"
+      }
+    ],
+    "C1229": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+3V3_D",
+        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
+        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
+        "status": "PASS",
+        "source_file": "docs/sim/pdn_3V3_D.csv"
+      }
+    ],
+    "C1230": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+3V3_D",
+        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
+        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
+        "status": "PASS",
+        "source_file": "docs/sim/pdn_3V3_D.csv"
+      }
+    ],
+    "JP1301": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+3V3_D",
+        "title": "+3V3_D Digital I/O & Clock (TPS563201 3 A)",
+        "metric": "|Z|=37 vs 1000 mΩ · Drop 39 mV",
+        "status": "PASS",
+        "source_file": "docs/sim/pdn_3V3_D.csv"
+      },
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+5V0",
+        "title": "+5V0 Main Buck (LMR33630)",
+        "metric": "5 V · 2448 mA (12.24 W)",
+        "status": "PASS",
+        "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
     ],
     "Y401": [
@@ -18001,7 +17820,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -18021,7 +17840,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18032,7 +17851,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -18061,7 +17880,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -18126,7 +17945,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -18155,7 +17974,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       },
@@ -18175,7 +17994,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18186,7 +18005,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18197,7 +18016,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18208,7 +18027,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18219,7 +18038,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18230,7 +18049,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18241,7 +18060,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18252,7 +18071,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18263,7 +18082,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18274,18 +18093,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
-        "status": "PASS",
-        "source_file": "docs/SIGNAL_INTEGRITY.md"
-      }
-    ],
-    "F1002": [
-      {
-        "domain": "power",
-        "domain_label": "Power / PDN",
-        "target_id": "+5V0",
-        "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18296,7 +18104,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18307,7 +18115,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18318,7 +18126,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18329,7 +18137,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18340,7 +18148,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18351,7 +18159,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18362,7 +18170,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18373,7 +18181,7 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -18384,7 +18192,18 @@
         "domain_label": "Power / PDN",
         "target_id": "+5V0",
         "title": "+5V0 Main Buck (LMR33630)",
-        "metric": "5 V · 2409 mA (12.04 W)",
+        "metric": "5 V · 2448 mA (12.24 W)",
+        "status": "PASS",
+        "source_file": "docs/SIGNAL_INTEGRITY.md"
+      }
+    ],
+    "F1002": [
+      {
+        "domain": "power",
+        "domain_label": "Power / PDN",
+        "target_id": "+5V0",
+        "title": "+5V0 Main Buck (LMR33630)",
+        "metric": "5 V · 2448 mA (12.24 W)",
         "status": "PASS",
         "source_file": "docs/SIGNAL_INTEGRITY.md"
       }
@@ -19430,8 +19249,8 @@
         "domain": "audit",
         "domain_label": "RF & Power Audit",
         "target_id": "F1001",
-        "title": "P3: mSMD200-24V 2.0 A Hold PTC",
-        "metric": "Upgraded from 1.5 A hold (tripped >56 C) to 2.0 A hold: worst input 1116 mA (13.4 W) trips only above 83.9 C @ 12 V and 73.1 C @ 10.5 V; typical (85+ C) never trips.",
+        "title": "P3: 3 A Time-Lag Fuse, 1206",
+        "metric": "Rev09 replaces the 2 A PTC, whose solder joints reached 14.4 years against 15: 3 A fuse, 2.28 A continuous at 125 C against 1.297 A worst at 10.5 V (margin 1.76x). It does not reset.",
         "status": "PASS",
         "source_file": "docs/sim/power_audit.json"
       }

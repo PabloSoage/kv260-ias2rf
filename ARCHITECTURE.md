@@ -304,13 +304,13 @@ one frequency to every output, the DACs take CMOS clocks, and a TCXO cannot reac
 account in [docs/CLOCK_SPEC.md](docs/CLOCK_SPEC.md). What is drawn:
 
 ```
-  J401 SMA CLK_REF_IN <-- AERIS-10, AD9523 output, 400 MHz   (radar mode)   -> CLK0
+  J401 U.FL, or J903 port 4 with R416 <-- AERIS-10 400 MHz   (radar mode)   -> CLK0
   Y401 Si549 programmable XO, 400 or 500 MHz via I2C         (SDR mode, default) -> CLK1
   U401 ADCLK948: selects CLK0/CLK1, 8 LVPECL outputs, AC-coupled with 200 ohm + 100 pF
         Q0 --> AD9484   (400/500 MSPS)
         Q1 --> AD9253   (divides by 8 internally: 50 / 62.5 MSPS)
         Q2 --> front-end FPGA (generates the DACs' CMOS clocks with their data)
-        Q3 --> J402 SMA CLK_OUT
+        Q3 --> J402 U.FL CLK_OUT (inside the enclosure)
 ```
 
 **The master clock is AERIS's AD9523 whenever the radar is in use** `[V]`: it already phase-aligns

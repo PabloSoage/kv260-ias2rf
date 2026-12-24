@@ -1332,6 +1332,34 @@ function buildEnclosureGlb() {
   console.log(`Built enclosure.glb (${(fs.statSync(outPath).size / 1e6).toFixed(2)} MB, 30-deg crease smooth STL meshes + HS1..HS4 + OD5015)`);
 }
 
+// Rev09's sealed aluminium housing (_work/mech/build_case_g4.py): tray with its three connector panels, and lid
+function buildEnclosureG4Glb() {
+  const gb = new GlbBuilder();
+  const mAlu = gb.addMaterial("g4_aluminium", [0.40, 0.41, 0.42, 1.0], 0.85, 0.52);
+  const mPanel = gb.addMaterial("g4_panel", [0.30, 0.31, 0.33, 1.0], 0.85, 0.48);
+  const add = (name, file, mat) => {
+    const g = readBinaryStlCreaseSmooth(path.join(ROOT_DIR, "mech", file), false, 30);
+    return gb.addNode({ name, mesh: gb.addMesh(name, gb.addOptimizedPrimitives(g.positions, g.normals, g.indices, mat, 0)) });
+  };
+  const tray = [
+    add("CASE_G4_TRAY", "case_g4_tray.stl", mAlu),
+    add("CASE_G4_PANEL_NOSE", "case_panel_nose.stl", mPanel),
+    add("CASE_G4_PANEL_WEST", "case_panel_west.stl", mPanel),
+    add("CASE_G4_PANEL_J961", "case_panel_j961.stl", mPanel),
+  ];
+  const lid = [add("CASE_G4_LID", "case_g4_lid.stl", mAlu)];
+  const root = gb.addNode({
+    name: "ENCLOSURE_G4_ROOT",
+    children: [
+      gb.addNode({ name: "ENCLOSURE_G4_TRAY_GROUP", children: tray }),
+      gb.addNode({ name: "ENCLOSURE_G4_LID_GROUP", children: lid }),
+    ],
+  });
+  const outPath = path.join(ASSETS_DIR, "enclosure_g4.glb");
+  gb.save(outPath, [root]);
+  console.log(`Built enclosure_g4.glb (${(fs.statSync(outPath).size / 1e6).toFixed(2)} MB)`);
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -1359,4 +1387,5 @@ if (process.argv[2] === "--psu-case") {
   buildBoardGlb(compJson);
   buildKv260Glb(compJson);
   buildEnclosureGlb();
+  buildEnclosureG4Glb();
 }

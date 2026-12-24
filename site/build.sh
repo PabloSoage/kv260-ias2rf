@@ -47,8 +47,17 @@ CLEAN_PCB_W="$(win_path "$CLEAN_PCB")"
 RAW_GLB="$TMP_DIR/raw_board.glb"
 RAW_GLB_W="$(win_path "$RAW_GLB")"
 
+# The fills stored in the board file can be older than its copper: export from a copy with its zones refilled. The
+# copy sits beside the project for its design rules, and is removed at once.
+FILLED_PCB="$TMP_DIR/board_filled.kicad_pcb"
+for e in kicad_pcb kicad_pro; do cp "$ROOT_DIR/KV260-IAS2RF.$e" "$ROOT_DIR/_site_tmp.$e"; done
+"$KICAD" pcb drc --refill-zones --save-board -o "$(win_path "$TMP_DIR/refill.rpt")" "$ROOT_W/_site_tmp.kicad_pcb" >/dev/null
+mv "$ROOT_DIR/_site_tmp.kicad_pcb" "$FILLED_PCB"
+rm -f "$ROOT_DIR"/_site_tmp.kicad_*
+PCB_W="$(win_path "$FILLED_PCB")"
+
 echo "[1/7] Substituting KiCad STEP models and stripping unmapped cached VRML blocks..."
-node "$SITE_DIR/scripts/strip_pcb.mjs" "$PCB" "$CLEAN_PCB"
+node "$SITE_DIR/scripts/strip_pcb.mjs" "$FILLED_PCB" "$CLEAN_PCB"
 
 KV_CONN_PCB="$TMP_DIR/kv260_conn.kicad_pcb"
 KV_CONN_GLB="$TMP_DIR/kv260_conn.glb"

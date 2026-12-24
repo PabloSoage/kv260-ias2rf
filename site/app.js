@@ -15,40 +15,42 @@ const BOARD_REG_ROTY = -Math.PI / 2;
 const DOC_PDF_PAGE_MAP = {
   "README.md": 6,
   "docs/BOARD_MANUAL.md": 30,
-  "docs/FPGA_GATEWARE.md": 39,
-  "docs/SYSTEM_SIM.md": 65,
-  "fpga/SYSTEM_SIM.md": 65,
-  "docs/LINK_PROTOCOL.md": 68,
-  "docs/PINMAP.md": 74,
-  "docs/HMI.md": 86,
-  "docs/INTEGRATIONS.md": 94,
-  "docs/IAS_LINK_SPEC.md": 114,
-  "docs/CLOCK_SPEC.md": 118,
-  "docs/CONTROL_SPEC.md": 132,
-  "docs/POWER_SPEC.md": 139,
-  "docs/POWER_AND_STACKUP.md": 139,
-  "docs/LAYOUT.md": 166,
-  "docs/SIGNAL_INTEGRITY.md": 176,
-  "docs/AUDIT_Rev08.md": 204,
-  "docs/3D_MODELS.md": 215,
-  "docs/MECHANICAL.md": 219,
-  "docs/ENCLOSURE.md": 223,
-  "docs/ENCLOSURE_V2_THERMAL.md": 237,
-  "docs/FABRICATION.md": 259,
-  "docs/JLCPCB_QUOTE.md": 262,
-  "fpga/README.md": 63,
-  "fpga/eth/REV06.md": 78,
-  "fpga/eth/REDUNDANCY.md": 80,
-  "sw/README.md": 85,
-  "docs/ADC_RADAR_SPEC.md": 121,
-  "docs/ADC_SDR_SPEC.md": 124,
-  "docs/DAC_RADAR_SPEC.md": 126,
-  "docs/DAC_SDR_SPEC.md": 128,
-  "docs/ROUTING_SPEC.md": 130,
-  "docs/PSU_SPEC.md": 148,
-  "docs/SYMBOLS.md": 161,
-  "docs/img/highres/README.md": 270,
-  "docs/PSU_ENCLOSURE.md": 155,
+  "docs/FPGA_GATEWARE.md": 40,
+  "docs/SYSTEM_SIM.md": 66,
+  "fpga/SYSTEM_SIM.md": 66,
+  "docs/LINK_PROTOCOL.md": 69,
+  "docs/PINMAP.md": 75,
+  "docs/HMI.md": 87,
+  "docs/INTEGRATIONS.md": 95,
+  "docs/IAS_LINK_SPEC.md": 115,
+  "docs/CLOCK_SPEC.md": 119,
+  "docs/CONTROL_SPEC.md": 137,
+  "docs/POWER_SPEC.md": 146,
+  "docs/POWER_AND_STACKUP.md": 146,
+  "docs/LAYOUT.md": 176,
+  "docs/SIGNAL_INTEGRITY.md": 186,
+  "docs/AUDIT_Rev08.md": 218,
+  "docs/3D_MODELS.md": 230,
+  "docs/MECHANICAL.md": 234,
+  "docs/ENCLOSURE.md": 243,
+  "docs/ENCLOSURE_V2_THERMAL.md": 257,
+  "docs/FABRICATION.md": 279,
+  "docs/JLCPCB_QUOTE.md": 282,
+  "fpga/README.md": 64,
+  "fpga/eth/REV06.md": 79,
+  "fpga/eth/REDUNDANCY.md": 81,
+  "sw/README.md": 86,
+  "docs/ADC_RADAR_SPEC.md": 122,
+  "docs/ADC_SDR_SPEC.md": 125,
+  "docs/DAC_RADAR_SPEC.md": 127,
+  "docs/DAC_SDR_SPEC.md": 129,
+  "docs/ROUTING_SPEC.md": 131,
+  "docs/PSU_SPEC.md": 157,
+  "docs/SYMBOLS.md": 171,
+  "docs/img/highres/README.md": 290,
+  "docs/PSU_ENCLOSURE.md": 165,
+  "docs/RX_VU_SPEC.md": 133,
+  "docs/ENCLOSURE_G4.md": 238,
 };
 
 function docToPdfHref(docPath) {
@@ -87,13 +89,13 @@ const GALLERY_SECTIONS = [
     ],
   },
   {
-    title: "Final Vehicle-CAN Rev08 Board & Closed-Case v2 Renders",
+    title: "Rev09 Board & Rev08.1 Bench Enclosure Renders",
     items: [
-      { src: "assets/img/board_iso.png", title: "Rev08 Final Adapter Isometric", cap: "Updated Rev08 board with routed vehicle CAN (U1506, Q1530/Q1531, J1503 6-way JST-SH)." },
-      { src: "assets/img/board_top.png", title: "Rev08 Final Top Side", cap: "Front SMA launch panel, ADAR1000 header, J1502 15-way FFC, J1503 6-pin CAN+PPS & Artix-7." },
-      { src: "assets/img/board_bottom.png", title: "Rev08 Final Bottom Side", cap: "U1506 TCAN3403DDFRQ1 CAN transceiver, Q1530/Q1531 NOR pair, D1531 PESD1CAN, J101/J102 plugs." },
-      { src: "assets/img/case_v2_closed.jpg", title: "Closed Enclosure v2 (PETG-CF + TPU)", cap: "Dual-fan intake/exhaust enclosure with printable filter frame and corner bumpers." },
-      { src: "assets/img/case_v2_open.jpg", title: "Closed Enclosure v2 (Open Service View)", cap: "Internal heatsink clearance, dual OD5015 lid fan and captive connector exits." },
+      { src: "assets/img/board_iso.png", title: "Rev09 Adapter, Isometric", cap: "The vehicle version: sealed HFM, H-MTD and MX150 connectors, latched Gecko header for CAN and GPS." },
+      { src: "assets/img/board_top.png", title: "Rev09 Top Side", cap: "Three HFM quads (J901-J903), the single HFM J961, H-MTD Ethernet J1201, MX150 power J1001 and the Artix-7." },
+      { src: "assets/img/board_bottom.png", title: "Rev09 Bottom Side", cap: "U1506 TCAN3403 CAN transceiver with its 36 V diode D1531 and matched 22 pF pair, J101/J102 plugs." },
+      { src: "assets/img/case_v2_closed.jpg", title: "Rev08.1 Bench Enclosure v2, Closed (PETG-CF + TPU)", cap: "Dual-fan intake/exhaust enclosure with printable filter frame and corner bumpers." },
+      { src: "assets/img/case_v2_open.jpg", title: "Rev08.1 Bench Enclosure v2, Open", cap: "Internal heatsink clearance, dual OD5015 lid fan and captive connector exits." },
     ],
   },
 ];
@@ -152,7 +154,8 @@ const assemblyRoot = new THREE.Group();
 const adapterGroup = new THREE.Group();
 let boardModel = null;
 let kv260Model = null;
-let enclosureModel = null;
+let enclosureModel = null; // the printed Rev08.1 enclosure and its heatsinks: only for the simulations run on it
+let enclosureG4Model = null; // Rev09's sealed aluminium housing, the one shown by default
 const kvNodes = {};
 const encNodes = {};
 let hoverBox = null;
@@ -849,9 +852,10 @@ async function loadModelsWithProgress() {
   if (renderer) renderer.render(scene, camera);
 
   const bakePromise = bakePcbSurfaceTextures(boardModel);
-  const [kGltf, eGltf] = await Promise.all([
+  const [kGltf, eGltf, g4Gltf] = await Promise.all([
     loadGlb("assets/kv260.glb", "kv", "kv260.glb"),
     loadGlb("assets/enclosure.glb", "enc", "enclosure.glb"),
+    loadGlb("assets/enclosure_g4.glb", "g4", "enclosure_g4.glb"),
     bakePromise,
   ]);
 
@@ -866,6 +870,9 @@ async function loadModelsWithProgress() {
   enclosureModel = eGltf.scene;
   assemblyRoot.add(enclosureModel);
   collect(enclosureModel);
+  enclosureG4Model = g4Gltf.scene;
+  assemblyRoot.add(enclosureG4Model);
+  collect(enclosureG4Model);
   batchStaticGroupByMaterial(encNodes.ENCLOSURE_BOTTOM_GROUP, { batchName: "ENC_BOT_BATCH" });
   batchStaticGroupByMaterial(encNodes.ENCLOSURE_BUMPERS_GROUP, { batchName: "ENC_BMP_BATCH" });
   batchStaticGroupByMaterial(encNodes.ENCLOSURE_LID_GROUP, { batchName: "ENC_LID_BATCH" });
@@ -910,7 +917,7 @@ function placePsuBeside() {
   psuGroup.visible = false;
   scene.updateMatrixWorld(true);
   const box = new THREE.Box3();
-  for (const o of [adapterGroup, kv260Model, enclosureModel]) if (o) box.expandByObject(o);
+  for (const o of [adapterGroup, kv260Model, enclosureModel, enclosureG4Model]) if (o) box.expandByObject(o);
   psuGroup.visible = wasVisible;
   const [cx, cy] = PSU_CENTRE_MM;
   const halfW = 0.071; // the enclosure's cable shelf reaches 70.5 mm left of the board's centre
@@ -1045,7 +1052,13 @@ function applyAnimatedScene() {
     kvNodes.KV260_HEATSINK.position.y = yHsSlide;
   }
 
-  const caseVis = showEnc && anim.caseVisFade > 0.02;
+  // the thermal and strength results shown are those of the printed enclosure, so those views (and Heatsinks) show it
+  const printed = state.isolateMode === "thermal" ||
+    (simCtrl?.isEnabled() && ["thermal", "mech"].includes(simCtrl.getDomain()));
+  const anyCaseVis = showEnc && anim.caseVisFade > 0.02;
+  const caseVis = anyCaseVis && printed;
+  const g4Vis = anyCaseVis && !printed;
+  const hsAdapterVis = showThermal && printed;
   const hideSlide = (1 - anim.caseVisFade) * 0.06;
   const yBottom = -0.045 * t - hideSlide;
   const yLid = anim.lidOpen * 0.085 + 0.150 * t + hideSlide;
@@ -1060,7 +1073,10 @@ function applyAnimatedScene() {
   // a closed lid hides the PSU's parts from the pointer, as the main case does the adapter's
   const psuPick = showPsu && !(psuCaseVis && anim.lidOpen < 0.5 && t < 0.2);
 
-  if (enclosureModel) enclosureModel.visible = showEnc || showThermal;
+  if (enclosureModel) enclosureModel.visible = printed && (showEnc || showThermal);
+  if (enclosureG4Model) enclosureG4Model.visible = g4Vis;
+  if (encNodes.ENCLOSURE_G4_TRAY_GROUP) encNodes.ENCLOSURE_G4_TRAY_GROUP.position.y = yBottom;
+  if (encNodes.ENCLOSURE_G4_LID_GROUP) encNodes.ENCLOSURE_G4_LID_GROUP.position.y = yLid;
   if (encNodes.ENCLOSURE_BOTTOM_GROUP) {
     encNodes.ENCLOSURE_BOTTOM_GROUP.visible = caseVis;
     encNodes.ENCLOSURE_BOTTOM_GROUP.position.y = yBottom;
@@ -1074,7 +1090,7 @@ function applyAnimatedScene() {
     encNodes.ENCLOSURE_LID_GROUP.position.y = yLid;
   }
   if (encNodes.ADAPTER_HEATSINKS_GROUP) {
-    encNodes.ADAPTER_HEATSINKS_GROUP.visible = showThermal;
+    encNodes.ADAPTER_HEATSINKS_GROUP.visible = hsAdapterVis;
     encNodes.ADAPTER_HEATSINKS_GROUP.position.y = yAdpHs;
   }
 
@@ -1092,7 +1108,7 @@ function applyAnimatedScene() {
       (hsVis ? 1 << 4 : 0) |
       (caseVis ? 1 << 5 : 0) |
       (caseVis ? 1 << 6 : 0) |
-      (showThermal ? 1 << 7 : 0) |
+      (hsAdapterVis ? 1 << 7 : 0) |
       (psuPick ? 1 << 8 : 0);
     const offsets = new Float32Array([
       yBoard,
@@ -1193,6 +1209,8 @@ function getActiveBounds() {
     kvNodes.KV260_COOLING_GROUP,
     encNodes.ENCLOSURE_BOTTOM_GROUP,
     encNodes.ENCLOSURE_LID_GROUP,
+    encNodes.ENCLOSURE_G4_TRAY_GROUP,
+    encNodes.ENCLOSURE_G4_LID_GROUP,
     encNodes.ADAPTER_HEATSINKS_GROUP,
     psuModel ? psuGroup : null,
   ];
@@ -1405,7 +1423,7 @@ function wireViewportPicking(canvas) {
       if (cur === psuGroup) { setIsolate(state.isolateMode === "psu" ? "all" : "psu"); return; }
       if (cur === kv260Model) { setIsolate(state.isolateMode === "kv260" ? "all" : "kv260"); return; }
       if (cur === encNodes.ADAPTER_HEATSINKS_GROUP) { setIsolate(state.isolateMode === "thermal" ? "all" : "thermal"); return; }
-      if (cur === enclosureModel) { setIsolate(state.isolateMode === "enclosure" ? "all" : "enclosure"); return; }
+      if (cur === enclosureModel || cur === enclosureG4Model) { setIsolate(state.isolateMode === "enclosure" ? "all" : "enclosure"); return; }
       cur = cur.parent;
     }
   });
@@ -1675,7 +1693,7 @@ function selectPart(id, shouldFocus = true, autoHighlightNet = true) {
     body.innerHTML = `
       <div class="panel-card">
         <div class="control-row">
-          <span class="badge ${isPsu ? "badge-cyan" : ""}">${isPsu ? "PSU BOARD" : "REV08 ADAPTER"}</span>
+          <span class="badge ${isPsu ? "badge-cyan" : ""}">${isPsu ? "PSU BOARD" : "REV09 ADAPTER"}</span>
           <span class="mono" style="color:var(--text-muted)">${escapeHtml(c.side)} &middot; ${escapeHtml(c.sheet || "-")}</span>
         </div>
         <h2 style="margin:0;font-size:17px;">${escapeHtml(c.ref)} <small style="font-weight:500;color:var(--text-muted)">${escapeHtml(c.value)}</small></h2>
@@ -1688,7 +1706,7 @@ function selectPart(id, shouldFocus = true, autoHighlightNet = true) {
           </div>
           <p style="margin:0;font-size:11px;line-height:1.4;">${escapeHtml(auditLine.summary)}</p>
           <div class="mono" style="font-size:10px;color:var(--text-muted);">
-            <a href="${docToPdfHref(auditLine.doc_link || "docs/AUDIT_Rev08.md")}" target="_blank" rel="noopener">docs/AUDIT_Rev08.md (p.180)</a> &middot; ${escapeHtml(auditLine.source_file)}
+            <a href="${docToPdfHref(auditLine.doc_link || "docs/AUDIT_Rev08.md")}" target="_blank" rel="noopener">docs/AUDIT_Rev08.md</a> &middot; ${escapeHtml(auditLine.source_file)}
           </div>
         </div>` : ""}
         ${c.callout ? `<p style="margin:0;font-size:11px;color:var(--cyan)"><strong>Manual callout:</strong> ${escapeHtml(c.callout)}</p>` : ""}

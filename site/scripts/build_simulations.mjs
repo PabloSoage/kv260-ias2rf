@@ -388,7 +388,7 @@ function build() {
     U1005_TPS7A8300: { refs: ["U1005"], limit_C: 125, label: "TPS7A8300 +1V8_A LDO" },
     U1006_TPS7A8300: { refs: ["U1006"], limit_C: 125, label: "TPS7A8300 +1V8_D LDO (1.85 V)" },
     U1007_TPS7A8300: { refs: ["U1007"], limit_C: 125, label: "TPS7A8300 +3V3_A LDO" },
-    U1201_RTL8211FSI: { refs: ["U1201"], limit_C: 85, label: "RTL8211FSI GbE PHY" },
+    U1201_RTL8211FSI: { refs: ["U1201"], limit_C: 85, label: "RTL8211FSI GbE PHY (Rev08.1)" },
     AD9708_AD9767: { refs: ["U701", "U801"], limit_C: 85, label: "AD9708 + AD9767 DACs" },
     U1312_RFFC5072: { refs: ["U1312"], limit_C: 85, label: "RFFC5072 Mixer / Synth" },
     U1301_SPF5043Z: { refs: ["U1301"], limit_C: 85, label: "SPF5043Z LNA 1" },
@@ -812,7 +812,7 @@ function build() {
   const hr2v8 = (pwrAudit.headroom || []).find((h) => h.ldo.includes("U1315")) || { worst_headroom: 0.232, dropout: 0.18 };
   const winVccaux = (pwrAudit.windows || []).find((w) => w.part.includes("VCCAUX")) || { vmin: 1.714, vmax: 1.873, rmin: 1.71, rmax: 1.89 };
   const winRffc = (pwrAudit.windows || []).find((w) => w.part.includes("RFFC5072")) || { vmin: 2.701, vmax: 2.889 };
-  const pwrIn = pwrAudit.input || { p_typ_w: 11.68, p_worst_w: 13.4, ptc_hold_a: 2.0, ptc_trip_c_worst_12v: 83.9, ptc_trip_c_worst_10v5: 73.1 };
+  const pwrIn = pwrAudit.input || { p_typ_w: 11.76, p_worst_w: 13.61, fuse_continuous_a_125c: 2.28, i_worst_10v5_a: 1.297, margin_125c: 1.76 };
   const hp = rfAudit.hp300 || { loss_db: 1.13, rl_db: 12.7, stop_db: 52.8, loss_p99: 1.51, rl_p1: 10.7, stop_p1: 51.7 };
   const ifRejBefore = rfAudit.if_rejection_db ? `${Math.round(rfAudit.if_rejection_db[0][0])}-${Math.round(rfAudit.if_rejection_db[1][0])}` : "31-46";
   const ifRejAfter = rfAudit.if_rejection_db ? `${Math.round(rfAudit.if_rejection_db[0][1])}-${Math.round(rfAudit.if_rejection_db[1][1])}` : "84-99";
@@ -849,8 +849,8 @@ function build() {
     {
       ref: "F1001",
       code: "P3",
-      title: "mSMD200-24V 2.0 A Hold PTC",
-      summary: `Upgraded from 1.5 A hold (tripped >56 C) to ${pwrIn.ptc_hold_a.toFixed(1)} A hold: worst input ${pwrAudit.budget?.input_worst_ma ?? 1116} mA (${pwrIn.p_worst_w} W) trips only above ${pwrIn.ptc_trip_c_worst_12v} C @ 12 V and ${pwrIn.ptc_trip_c_worst_10v5.toFixed(1)} C @ 10.5 V; typical (85+ C) never trips.`,
+      title: "3 A Time-Lag Fuse, 1206",
+      summary: `Rev09 replaces the 2 A PTC, whose solder joints reached 14.4 years against 15: 3 A fuse, ${pwrIn.fuse_continuous_a_125c} A continuous at 125 C against ${pwrIn.i_worst_10v5_a} A worst at 10.5 V (margin ${pwrIn.margin_125c}x). It does not reset.`,
       source_file: "docs/sim/power_audit.json",
     },
     {
@@ -912,7 +912,7 @@ function build() {
     {
       ref: "J961",
       code: "R1/R6/R7",
-      title: "VHF/UHF SMA Input (30-170 MHz & 300 MHz-3 GHz)",
+      title: "VHF/UHF Antenna Input (30-170 MHz & 300 MHz-3 GHz)",
       summary: `Direct 30-170 MHz, converted 300 MHz-3 GHz (170-300 MHz not covered due to 135 MHz IF + HP300); AP22652 bias tee limits 5 V short to 95-155 mA (FB1302 250 mA / L1301 170 mA safe); prefer JP1301 3.3 V; external limiter for co-sited TX (+25 dBm LNA abs max).`,
       source_file: "docs/sim/rf_audit.json",
     },
@@ -945,9 +945,9 @@ function build() {
     },
     {
       id: "pwr_ptc",
-      title: "Regulator Use & F1001 PTC Hold Current (P3, P5)",
+      title: "Regulator Use & F1001 Fuse Margin (P3, P5)",
       src: "assets/img/sim_results/power_budget_ptc.png",
-      cap: "TPS563201 3 A upgrade (63% use) and mSMD200-24V 2 A PTC (trips >83.9 C @ 12 V / >73.1 C @ 10.5 V).",
+      cap: "TPS563201 3 A buck (63% use) and the 3 A input fuse of Rev09 (margin 1.76x at 125 C).",
       source_file: "docs/sim/power_budget_ptc.png",
     },
     {
