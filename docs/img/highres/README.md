@@ -78,12 +78,12 @@ Generated directly from post-route Vivado 2026.1 checkpoints ([`docs/FPGA_GATEWA
 
 - **Bare Adapter PCB (`3840 × 2160` KiCad raytrace):**
   - [`board_iso_4k.png`](renders/board_iso_4k.png) · [`board_top_4k.png`](renders/board_top_4k.png) · [`board_bottom_4k.png`](renders/board_bottom_4k.png)
-- **Heatsink Placement, Envelope & Sizing (`3840 × 2160` Cycles + Vector Map):**
+- **Heatsink Placement, Envelope & Sizing (Rev08.1 board, `3840 × 2160` Cycles + Vector Map):**
   - [`board_heatsinks_4k.jpg`](renders/board_heatsinks_4k.jpg) (annotated 4K overview with ghosted `50 × 50 × 15 mm` overhead fan)
   - [`board_heatsinks_clean_4k.jpg`](renders/board_heatsinks_clean_4k.jpg) (clean 4K render without overlays)
   - [`board_heatsinks_closeup_4k.jpg`](renders/board_heatsinks_closeup_4k.jpg) (4K macro on `HS1`–`HS4` showing `4.0 mm` air gap between `HS2` `U401` and `HS3` `Y401`)
   - [`heatsink_mechanical_map.svg`](renders/heatsink_mechanical_map.svg) (vector CAD keep-out, height budget, and sizing table)
-- **Enclosure v2 & KV260 Assembly (`3840 × 2160` Cycles OPTIX + Reference Views):**
+- **Enclosure v2 & KV260 Assembly (Rev08.1 board in its printed bench enclosure, `3840 × 2160` Cycles OPTIX + Reference Views):**
   - [`case_v2_closed_4k.jpg`](renders/case_v2_closed_4k.jpg) · [`case_v2_open_4k.jpg`](renders/case_v2_open_4k.jpg) · [`case_v2_section_4k.jpg`](renders/case_v2_section_4k.jpg)
   - The 1600-px Enclosure v1/v2, FEA and mount views (`case_*.jpg`, `case3d_*.jpg`, `mount_*.jpg`) are in [`docs/img/`](..).
   - The Blender 4K views are published as JPEG (q90); their PNG masters stay out of the repository (`_work/mech/publish_4k.py`).
@@ -91,5 +91,7 @@ Generated directly from post-route Vivado 2026.1 checkpoints ([`docs/FPGA_GATEWA
 ---
 
 ## 5. Signal & Power Integrity Vector Plots (`sim/`)
+
+Plots of November 2026, on the Rev08.1 board or earlier; the Rev09 results are in [SIGNAL_INTEGRITY.md](../../SIGNAL_INTEGRITY.md) §9.11 to §9.16.
 
 - [`eyes_1g.svg`](sim/eyes_1g.svg) · [`eye_openings.svg`](sim/eye_openings.svg) · [`lvds_skew.svg`](sim/lvds_skew.svg) · [`pdn_impedance.svg`](sim/pdn_impedance.svg) · [`sma_launch.svg`](sim/sma_launch.svg) · [`dac_filters.svg`](sim/dac_filters.svg)

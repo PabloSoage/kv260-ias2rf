@@ -1,8 +1,8 @@
 # KV260-IAS2RF: an RF front-end carrier for the AMD Kria KV260
 
-**Status (22 December 2026, Rev09): schematic and layout complete, on 8 layers. The board is fully routed, with zero
+**Status (24 December 2026, Rev09): schematic and layout complete, on 8 layers. The board is fully routed, with zero
 DRC errors and zero schematic-parity problems. It has not been fabricated, and no hardware has
-been validated.** Rev09 is the vehicle version: automotive connectors, Ethernet and part grades. Radiated emissions and immunity are only partly simulated ([Status](#status)).
+been validated.** Rev09 is the vehicle version: automotive connectors, Ethernet and part grades. Radiated emissions and immunity are simulated with estimated models `[E]`, and only a first board can confirm them ([Status](#status)).
 
 > **Rev09 baseline:** **8-layer `JLC08161H-2116C`** RF front-end adapter PCB with dedicated-pin **automotive Ethernet (1000BASE-T1, `U1201` DP83TG720S-Q1) + dual-lane `IAS1` (`~2.94 Gb/s` aggregate)**, failover in the dual-FPGA Vivado 2026.1 gateware ([docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md)), sealed RF connectors, a sealed aluminium housing as a concept ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)), and `0` KiCad DRC / parity errors. The earlier revisions are archived in [docs/history/README.md](docs/history/README.md) and tagged `rev01` to `rev09`.
 
