@@ -88,13 +88,14 @@ def keepout(x0, y0, x1, y1):
             f' (xy {x1} {y1}) (xy {x0} {y1}))))')
 
 
-# 3-D models from _work/mech/rev09_models.py (envelopes from the makers' drawings)
+# 3-D models from _work/mech/rev09_models.py (drawn from the makers' drawings)
 MODELS = {"HFM_Rosenberger_AMS24D_Quad_RA", "HFM_Rosenberger_AMS24A_Single_RA", "HMTD_Rosenberger_E6S24A_RA",
           "Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal", "Molex_PicoClasp_501331-0607_1x06_P1.00mm_Vertical",
           "L_CMC_Murata_DLW32MH_3225", "Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical"}
 
 
 def model(name):
+    name += "_F" if "AMS24D" in name else ""         # the quads have one model per coding colour; J902 and J903 set theirs
     return (f'\t(model "${{KIPRJMOD}}/mech/models3d/{name}.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) '
             f'(rotate (xyz 0 0 0)))')
 

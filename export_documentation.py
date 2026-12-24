@@ -139,6 +139,8 @@ def drop_excluded_lines(md_text: str) -> str:
     out = []
     for line in md_text.splitlines():
         s = line.lstrip()
+        if s.startswith(("<details", "</details", "<summary")):        # folded on GitHub, open in the book
+            continue
         if (s.startswith("|") or s.startswith("- ") or s.startswith("* ")) and any(
             f"{x})" in line or f"{x}#" in line or f"({x}" in line or f"/{x}" in line for x in PDF_EXCLUDED_DOCS
         ):
@@ -149,13 +151,14 @@ def drop_excluded_lines(md_text: str) -> str:
 
 SHOWCASE_4K_RENDERS: list[tuple[str, str]] = [
     ("Adapter PCB: 4K Isometric Raytrace", "docs/img/highres/renders/board_iso_4k.png"),
+    ("Adapter PCB: 4K Connector Side", "docs/img/highres/renders/board_connectors_4k.png"),
     ("Adapter PCB: 4K Top Copper & Assembly", "docs/img/highres/renders/board_top_4k.png"),
     ("Adapter PCB: 4K Bottom Copper & Assembly", "docs/img/highres/renders/board_bottom_4k.png"),
-    ("Heatsink Placement Overview (HS1–HS5 + 50 mm Fan Wireframe)", "docs/img/highres/renders/board_heatsinks_4k.jpg"),
-    ("Heatsink Macro Close-Up (4.0 mm Thermal Gap U401/Y401)", "docs/img/highres/renders/board_heatsinks_closeup_4k.jpg"),
-    ("Enclosure v2: Closed Assembly with Filtered Intake & TPU Bumpers", "docs/img/highres/renders/case_v2_closed_4k.jpg"),
-    ("Enclosure v2: Open Tray with Kria K26 + RF Adapter Seated", "docs/img/highres/renders/case_v2_open_4k.jpg"),
-    ("Enclosure v2: Longitudinal Cross-Section (Fan Duct, SMAs & K26 Cooler)", "docs/img/highres/renders/case_v2_section_4k.jpg"),
+    ("Rev08.1: Heatsink Placement Overview (HS1–HS5 + 50 mm Fan Wireframe)", "docs/img/highres/renders/board_heatsinks_4k.jpg"),
+    ("Rev08.1: Heatsink Macro Close-Up (4.0 mm Thermal Gap U401/Y401)", "docs/img/highres/renders/board_heatsinks_closeup_4k.jpg"),
+    ("Rev08.1 Enclosure v2: Closed Assembly with Filtered Intake & TPU Bumpers", "docs/img/highres/renders/case_v2_closed_4k.jpg"),
+    ("Rev08.1 Enclosure v2: Open Tray with Kria K26 + RF Adapter Seated", "docs/img/highres/renders/case_v2_open_4k.jpg"),
+    ("Rev08.1 Enclosure v2: Longitudinal Cross-Section (Fan Duct, SMAs & K26 Cooler)", "docs/img/highres/renders/case_v2_section_4k.jpg"),
 ]
 
 VECTOR_FPGA_PDFS: list[tuple[str, str]] = [

@@ -1,0 +1,28 @@
+clamp_mm,protection,transceiver_input_pf,tolerated_ma
+150,24 V diode (before the change),10,94
+150,24 V diode (before the change),20,98
+150,24 V diode (before the change),40,101
+150,"36 V diode, 22 pF",10,126
+150,"36 V diode, 22 pF",20,126
+150,"36 V diode, 22 pF",40,130
+150,"36 V diode, 2 x 2.2 kohm, 22 pF",10,147
+150,"36 V diode, 2 x 2.2 kohm, 22 pF",20,146
+150,"36 V diode, 2 x 2.2 kohm, 22 pF",40,147
+450,24 V diode (before the change),10,92
+450,24 V diode (before the change),20,96
+450,24 V diode (before the change),40,100
+450,"36 V diode, 22 pF",10,122
+450,"36 V diode, 22 pF",20,124
+450,"36 V diode, 22 pF",40,129
+450,"36 V diode, 2 x 2.2 kohm, 22 pF",10,141
+450,"36 V diode, 2 x 2.2 kohm, 22 pF",20,144
+450,"36 V diode, 2 x 2.2 kohm, 22 pF",40,145
+750,24 V diode (before the change),10,91
+750,24 V diode (before the change),20,95
+750,24 V diode (before the change),40,99
+750,"36 V diode, 22 pF",10,118
+750,"36 V diode, 22 pF",20,124
+750,"36 V diode, 22 pF",40,128
+750,"36 V diode, 2 x 2.2 kohm, 22 pF",10,135
+750,"36 V diode, 2 x 2.2 kohm, 22 pF",20,143
+750,"36 V diode, 2 x 2.2 kohm, 22 pF",40,145

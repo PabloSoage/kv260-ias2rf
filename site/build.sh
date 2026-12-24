@@ -50,7 +50,7 @@ RAW_GLB_W="$(win_path "$RAW_GLB")"
 # The fills stored in the board file can be older than its copper: export from a copy with its zones refilled. The
 # copy sits beside the project for its design rules, and is removed at once.
 FILLED_PCB="$TMP_DIR/board_filled.kicad_pcb"
-for e in kicad_pcb kicad_pro; do cp "$ROOT_DIR/KV260-IAS2RF.$e" "$ROOT_DIR/_site_tmp.$e"; done
+for e in kicad_pcb kicad_pro kicad_dru; do cp "$ROOT_DIR/KV260-IAS2RF.$e" "$ROOT_DIR/_site_tmp.$e"; done
 "$KICAD" pcb drc --refill-zones --save-board -o "$(win_path "$TMP_DIR/refill.rpt")" "$ROOT_W/_site_tmp.kicad_pcb" >/dev/null
 mv "$ROOT_DIR/_site_tmp.kicad_pcb" "$FILLED_PCB"
 rm -f "$ROOT_DIR"/_site_tmp.kicad_*
@@ -134,7 +134,7 @@ echo "[7/7] Copying doc figures..."
 mkdir -p "$SITE_DIR/assets/img/sim" "$SITE_DIR/assets/img/integrations"
 cp -f "$ROOT_DIR"/docs/img/sim/*.png "$SITE_DIR/assets/img/sim/"
 cp -f "$ROOT_DIR"/docs/img/integrations/*.png "$SITE_DIR/assets/img/integrations/"
-cp -f "$ROOT_DIR"/docs/img/board_top.png "$ROOT_DIR"/docs/img/board_bottom.png "$ROOT_DIR"/docs/img/board_iso.png "$SITE_DIR/assets/img/"
+cp -f "$ROOT_DIR"/docs/img/board_{top,bottom,iso,connectors}.png "$ROOT_DIR"/docs/img/case_g4_{closed,open,back}.jpg "$SITE_DIR/assets/img/"
 cp -f "$ROOT_DIR"/docs/img/case_v2_closed.jpg "$ROOT_DIR"/docs/img/case_v2_open.jpg "$SITE_DIR/assets/img/"
 
 echo "Build complete. Asset sizes:"

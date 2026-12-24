@@ -1,0 +1,8 @@
+part,typical_c,worst_c,limit_c
+K26 module,83.9,84.5,85
+KV260 carrier,87.6,89.8,
+U1101 FPGA,74.7,76.6,100
+U1003,77.5,80.1,
+U1201 Ethernet PHY,75.8,76.7,
+Hottest adapter part (Q1010),,96.1,
+Lid,70.3,71.2,

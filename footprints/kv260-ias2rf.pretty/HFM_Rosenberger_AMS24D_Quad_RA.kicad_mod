@@ -31,5 +31,5 @@
 	(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "ffeba3a6-f529-4d8b-8324-21fc9c199571"))
 	(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "9053172f-6076-428e-bc38-c6024296c8b7"))
 	(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "9eeec997-6990-40c1-8d80-892d95cb9140"))
-	(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA_F.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

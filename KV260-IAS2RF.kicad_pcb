@@ -386664,7 +386664,7 @@
 		(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "db358759-4d62-4259-9d63-497d11c6fb9a"))
 		(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "e5efc25c-3e9e-448c-afc5-035fb906fc70"))
 		(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "18861713-bb94-440c-b325-8609d3db1716"))
-		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step"
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA_F.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -386781,7 +386781,7 @@
 		(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "f07a0620-5b86-4556-9281-38ca13e8df6d"))
 		(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "57ffc129-7b37-4627-bfaf-eff6a6b7683f"))
 		(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "5a10fdae-6c82-4e4b-a10d-c51abf5f88b0"))
-		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step"
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA_C.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -386898,7 +386898,7 @@
 		(fp_rect (start -7.000 -3.000) (end 7.000 11.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "93731319-05f5-46e7-8183-32e3d95b414e"))
 		(fp_rect (start -7.250 -3.250) (end 7.250 11.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "664223d4-4d8a-4857-acee-755caeebe8b4"))
 		(fp_rect (start -7.000 -0.900) (end 7.000 11.000) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid "30fdfc65-f089-411a-a6a5-76c1a7cb50ed"))
-		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA.step"
+		(model "${KIPRJMOD}/mech/models3d/HFM_Rosenberger_AMS24D_Quad_RA_D.step"
 			(offset
 				(xyz 0 0 0)
 			)

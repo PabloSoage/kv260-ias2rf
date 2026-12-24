@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T23:57:05.290Z",
-  "copied_images": 29,
+  "generated_at": "2026-12-24T01:12:18.042Z",
+  "copied_images": 38,
   "rf_si": {
     "pairs": [
       {
@@ -2224,19 +2224,19 @@
     "figures": [
       {
         "id": "eyes_1g",
-        "title": "1 Gbps Eye Diagrams (8-Layer Routed)",
+        "title": "Rev08.1: 1 Gbps Eye Diagrams",
         "src": "assets/img/sim_results/eyes_1g.png",
         "source_file": "docs/sim/eyes_1g.png"
       },
       {
         "id": "lvds_skew",
-        "title": "LVDS Intra-Pair & Bus Skew Distribution",
+        "title": "Rev08.1: LVDS Intra-Pair and Bus Skew",
         "src": "assets/img/sim_results/lvds_skew.png",
         "source_file": "docs/sim/lvds_skew.png"
       },
       {
         "id": "eye_openings",
-        "title": "Eye Opening Margin Summary",
+        "title": "Rev08.1: Eye Opening Summary",
         "src": "assets/img/sim_results/eye_openings.png",
         "source_file": "docs/sim/eye_openings.png"
       }

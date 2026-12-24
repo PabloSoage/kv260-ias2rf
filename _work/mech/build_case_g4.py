@@ -30,25 +30,25 @@ sc = bpy.context.scene
 # ---- heights ------------------------------------------------------------------------------------------
 Z_BOT, Z_FLOOR = -11.0, -8.0       # 3 mm floor
 CARRIER_BOT, ADAPTER_BOT, ADAPTER_TOP = -1.59, 0.8, 2.4
-Z_J = 21.5                         # the joint: above every board-edge housing (HFM 20.2, H-MTD 20.5)
+Z_J = 21.5                         # the joint: above every board-edge housing (HFM 20.2, H-MTD 18.7)
 Z_TOP_IN = 32.75                   # 4 mm over the KV260's fan (28.75)
 Z_TOP = 36.25                      # 3.5 mm lid plate
 FIN_H, FIN_T, FIN_P = 10.0, 2.0, 8.0     # outside fins [E] (F5 sizes them)
 WALL = 4.0                         # also the joint face, under the lid's cure-in-place gasket [E]
 
 # ---- the cavity, an orthogonal outline (CCW) --------------------------------------------------------------
-# West: the HFM quads' sealing flanges, 11.6 to 13.0 mm behind the mating face (AMS24D-40MZ5-Y page 1, side
-# view), the mating face at X -125.9 in the assembly -> inner face X -114.3.  East: 1 mm past the KV260 (130).  Front: 1 mm past the
-# KV260's front parts (-11.57).  Nose: the H-MTD J1201, its panel flange (dia 20, Y -33.9 to -35.1) on the
+# West: the HFM quads' sealing flanges, 11.5 to 13.1 mm behind the mating face, which is 21.8 ahead of the front
+# pins (AMS24D-40MZ5-Y page 1): X -126.3 in the assembly -> inner face X -114.8.  East: 1 mm past the KV260 (130).  Front: 1 mm past the
+# KV260's front parts (-11.57).  Nose: the H-MTD J1201, its panel flange (dia 20, Y -31.2 to -33.15) on the
 # inside of the nose wall.  Back: the rear harness space, Y 111.5 (the KV260's rear I/O face) to 140, for right-angle
 # USB 3.0 plugs on the KV260, the sealed USB feed-throughs' inner plugs, a right-angle barrel plug on J12,
 # J1001's MX150 receptacle, J1004's Micro-Fit receptacle and the cable bends [E].  J961, the HFM single on the
 # adapter's back edge, has its flange 9.0 to 10.2 mm behind the mating face (AMS24A-40MZ5-Y page 1), the mating
-# face at Y 127.7 -> flange face Y 118.7: the back wall dips to it in a notch 22 mm wide, open to the outside,
+# face at Y 125.5 -> flange face Y 116.5: the back wall dips to it in a notch 22 mm wide, open to the outside,
 # where its cable plug goes.
-X0, X1, Y0, YB = -114.3, 131.0, -12.5, 140.0
-NX0, NX1, NY0 = -34.0, -4.0, -35.1
-YM, WX1, EX0 = 118.7, -32.5, -1.5          # notch: seal face, west and east inner faces of its side walls
+X0, X1, Y0, YB = -114.8, 131.0, -12.5, 140.0
+NX0, NX1, NY0 = -34.0, -4.0, -33.15
+YM, WX1, EX0 = 116.5, -32.5, -1.5          # notch: seal face, west and east inner faces of its side walls
 P = [(X0, Y0), (NX0, Y0), (NX0, NY0), (NX1, NY0), (NX1, Y0), (X1, Y0), (X1, YB), (EX0, YB), (EX0, YM),
      (WX1, YM), (WX1, YB), (X0, YB)]
 NOTCH_EDGES = (7, 8, 9)
@@ -134,10 +134,10 @@ def join(objs, name):
     return o
 
 
-def boolean(t, tool, op):
+def boolean(t, tool, op, solver="MANIFOLD"):
     md = t.modifiers.new("b", "BOOLEAN")
     md.operation = op
-    md.solver = "MANIFOLD"                 # Blender 4.5+: robust on these coplanar unions (EXACT lost faces)
+    md.solver = solver                     # Blender 4.5+: robust on these coplanar unions (EXACT lost faces)
     md.object = tool
     md.use_self = True
     bpy.context.view_layer.objects.active = t
@@ -159,9 +159,9 @@ def volume(o):
     return v
 
 
-def cut(t, tools):
+def cut(t, tools, solver="MANIFOLD"):
     if tools:
-        boolean(t, join(tools, "cutters") if len(tools) > 1 else tools[0], "DIFFERENCE")
+        boolean(t, join(tools, "cutters") if len(tools) > 1 else tools[0], "DIFFERENCE", solver)
 
 
 def union(t, tools):
@@ -249,12 +249,16 @@ def perimeter_points(d, pitch=60.0, skip=NOTCH_EDGES):
 # they stay clear of the connector panel (the lid's two M3 into the panel's top take its share)
 SCREWS = [p for p in perimeter_points(WALL + 4.0) if not (p[0] < X0 and -20.0 < p[1] < 140.0)]
 SCREWS += [(X0 - WALL - 4.0, 120.0)]
+# the back wall east of the notch: between its feed-throughs, not in front of them
+SCREWS = [p for p in SCREWS if not (p[1] > YB and EX0 < p[0] < X1)] + [(x, YB + WALL + 4.0) for x in (30.0, 70.0, 110.0)]
 # vehicle mounting: four ears on the long sides at the floor, M6 through elastomer isolators [E]
+# 14 mm bosses, except the one over the ADAR receptacle in the back wall: 7 mm, 6 mm of M4 thread [E]
+BOSS = [7.0 if p[1] > YB and -80.0 < p[0] < -60.0 else 14.0 for p in SCREWS]
 EARS = [(-90.0, Y0 - WALL, -1), (110.0, Y0 - WALL, -1), (-90.0, YB + WALL, 1), (110.0, YB + WALL, 1)]
 tray = plan(WALL, Z_BOT, Z_J, "g4_tray")
-union(tray, [cyl(f"boss{i}", p, "z", 5.0, Z_J - 14.0, Z_J) for i, p in enumerate(SCREWS)]
+union(tray, [cyl(f"boss{i}", p, "z", 5.0, Z_J - BOSS[i], Z_J) for i, p in enumerate(SCREWS)]
       + [box(f"ear{i}", x - 12, x + 12, *sorted((y - s, y + s * 22)), Z_BOT, Z_BOT + 6) for i, (x, y, s) in enumerate(EARS)])
-cut(tray, [plan(0.0, Z_FLOOR, Z_J + 1, "cavity")])
+cut(tray, [plan(0.0, Z_FLOOR, Z_J + 1, "cavity")], "EXACT")         # MANIFOLD tilts faces of these two hollows
 # the joint: the lid's cure-in-place silicone gasket (CIPG, about 2.0 x 1.2 mm, 25 to 40 % compression, the
 # screw bosses as compression limiters) [E] lands on the walls' 4 mm top face; no groove, so no wider flange
 
@@ -295,38 +299,68 @@ def panel(name, axis, plane, sign, lo, hi, zlo, windows, lip=6.0):
         OPENINGS.append(box(name + "_op", lo, hi, a0 - 0.01 if sign > 0 else a0 - ext, a1 + ext if sign > 0 else a1 + 0.01, zlo, Z_J + 1))
     if lipb:
         union(plate, [lipb])
-    cut(plate, windows)
+    for w in windows:                             # one by one: overlapping cutters joined in one tool cut nothing
+        v = volume(plate)
+        cut(plate, [w])
+        assert volume(plate) < v - 1e-3, f"{name}: a window cut nothing"
     plate.name = name
     PANELS.append(plate)
     return plate
 
 
-# west: the three HFM quads (head 19.2 wide [E], 17.85 high from 2.9 below the board top)
+# west: the three HFM quads. The window follows the head: the shell 17.7 wide from 1.95 below to 15.65 over the
+# board top, its side ribs to 19.6 wide, the latch guides and ramp to 17.15 and the foot to 3.0 below. The flange
+# (3.0 below to 17.75) then overlaps the panel by 0.3 mm over the ramp and by nothing under the foot: its seal
+# cannot be this face all the way round (docs/ENCLOSURE_G4.md, open items)
 quads = []
 for ref in ("J903", "J902", "J901"):
     b = part(ref)
     quads.append((ref, (b[1] + b[4]) / 2))
-win = [box(f"w_{r}", X0 - WALL - 3, X0 + 1, yc - 9.9, yc + 9.9, ADAPTER_TOP - 3.2, ADAPTER_TOP + 15.25) for r, yc in quads]
+G = 0.3                                                        # clearance round each head [E]
+
+
+def rounded(name, yc, hw, z0, z1, r):
+    """A rounded-rectangle cutter along X through the west panel; z over the board's top face."""
+    pts = [(yc + sy * (hw - r) + r * math.cos(math.radians(a)), (z0 + z1) / 2 + sz * ((z1 - z0) / 2 - r) + r * math.sin(math.radians(a)))
+           for sy, sz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in range(a0, a0 + 91, 10)]
+    bm = bmesh.new()
+    va, vb = ([bm.verts.new((x * MM, y * MM, (ADAPTER_TOP + z) * MM)) for y, z in pts] for x in (X0 - WALL - 3, X0 + 1))
+    bm.faces.new(va)
+    bm.faces.new(list(reversed(vb)))
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((va[j], va[i], vb[i], vb[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    return _obj(name, bm, ALU)
+
+
+win = []
+for r, yc in quads:
+    win.append(rounded(f"w_{r}", yc, 9.35 + G, -1.95 - G, 15.65 + G, 5.0))
+    for k, (y0, y1, z0, z1) in enumerate(((-9.8, 9.8, 4.95, 8.75), (-4.05, 4.05, 10.0, 17.15), (-0.7, 0.7, -3.0, 0.0))):
+        win.append(box(f"w_{r}_{k}", X0 - WALL - 3, X0 + 1, yc + y0 - G, yc + y1 + G, ADAPTER_TOP + z0 - G, ADAPTER_TOP + z1 + G))
 wy0, wy1 = quads[0][1] - 14.42 - 2.0, quads[-1][1] + 14.42 + 2.0      # the flanges' base (28.84) inside it
-panel("g4_panel_west", "x", X0, -1, wy0, wy1, ADAPTER_TOP - 3.2 - 4.0, win)
+panel("g4_panel_west", "x", X0, -1, wy0, wy1, ADAPTER_TOP - 3.3 - 4.0, win)
 LID_PANEL_SCREWS += [(X0 - 3.0, (quads[i][1] + quads[i + 1][1]) / 2) for i in range(2)]
 print("west panel Y", round(wy0, 1), "to", round(wy1, 1), "windows at", [round(yc, 1) for _, yc in quads])
 
-# J961 on the notch's front wall (head 12 wide [E], 13.6 high from 0.5 below the board top). The opening takes
+# J961 on the notch's front wall (head 10.6 wide, 13.7 high from 0.5 below the board top). The opening takes
 # the whole flange (26 at the base); the notch outside (21 wide) leaves no room for a lip, so this panel seals
 # on its edges, a cord in a groove round them pressed into the opening's sides [E], screwed from the lid
 b = part("J961")
 xc961 = (b[0] + b[3]) / 2
-win = [box("w_J961", xc961 - 6.3, xc961 + 6.3, YM - 1, YM + WALL + 3, ADAPTER_TOP - 0.8, ADAPTER_TOP + 13.4)]
+win = [box("w_J961", xc961 - 5.6, xc961 + 5.6, YM - 1, YM + WALL + 3, ADAPTER_TOP - 0.8, ADAPTER_TOP + 13.5)]
 panel("g4_panel_j961", "y", YM, 1, xc961 - 13.5, xc961 + 13.5, ADAPTER_TOP - 2.5 - 3.0, win, lip=0)
 LID_PANEL_SCREWS.append((xc961, YM + 3.0))
 
-# J1201 on the nose: barrel dia 14 on an axis 8.2 over the board, flange dia 20 inside
+# J1201 on the nose: head dia 17 (its rim) on an axis 6.3 over the board, flange dia 20 inside (E6S24A-40MT5-Y page 1:
+# the flange's top 16.3 over the board; 8.2 is the metal body's height)
 b = part("J1201")
 xc1201 = (b[0] + b[3]) / 2
-zax = ADAPTER_TOP + 8.2
-win = [cyl("w_J1201", (xc1201, zax), "y", 7.3, NY0 - WALL - 3, NY0 + 1)]
-panel("g4_panel_nose", "y", NY0, -1, xc1201 - 10.5, xc1201 + 10.5, zax - 7.3 - 4.0, win, lip=3.0)
+zax = ADAPTER_TOP + 6.3
+win = [cyl("w_J1201", (xc1201, zax), "y", 8.8, NY0 - WALL - 3, NY0 + 1)]
+panel("g4_panel_nose", "y", NY0, -1, xc1201 - 10.5, xc1201 + 10.5, zax - 8.8 - 2.5, win, lip=3.0)
 LID_PANEL_SCREWS.append((xc1201, NY0 - 3.0))
 print(f"J961 panel at X {xc961:.1f}, nose panel at X {xc1201:.1f}, axis z {zax:.2f}")
 cut(tray, OPENINGS)
@@ -336,37 +370,46 @@ cut(tray, OPENINGS)
 # jacketed 2 x 1.5 mm2 (16 AWG) pigtail to a sealed 2-way plug; inside, the MX150 receptacle [E]
 b = part("J1001")
 x1001 = (b[0] + b[3]) / 2
-z1001 = ADAPTER_TOP + 4.5
+z1001 = ADAPTER_TOP + 7.5                                        # the blades' axis (SD-75900-002)
 GLAND = (x1001, z1001)
 HOLES = [cyl("gland12v", GLAND, "y", 8.1, YB - 1, YB + WALL + 1)]
-# two sealed USB 3.0 type A feed-throughs (IP68 mated, capped when unmated) in the back wall east of the KV260's
-# USB stacks; inside, right-angle plugs on short USB 3.0 A-A cables from the KV260 [E: 22 mm cut-out]
-USB_BH = [(91.0, 4.5), (117.0, 4.5)]                         # (X, z)
-HOLES += [cyl(f"usb{i}", p, "y", 11.0, YB - 1, YB + WALL + 1) for i, p in enumerate(USB_BH)]
+# two sealed USB 3.0 type A feed-throughs (IP68 mated, capped when unmated), one in the back wall behind the KV260's
+# USB stacks and one round the corner in the east wall; inside, right-angle plugs on short USB 3.0 A-A cables from the KV260 [E: 22 mm cut-out]
+USB_BH = (90.0, 4.5)                                         # (X, z)
+USB_EAST = (126.0, 4.5)                                      # (Y, z)
+HOLES += [cyl("usb0", USB_BH, "y", 11.0, YB - 1, YB + WALL + 1), cyl("usb1", USB_EAST, "x", 11.0, X1 - 1, X1 + WALL + 1)]
 # GPS and vehicle CAN (J1503): a sealed 6-way flange receptacle in the back wall [E: 22 mm cut-out]
-CAN_BH = (40.0, 4.5)
+CAN_BH = (50.0, 4.5)
 HOLES.append(cyl("can6", CAN_BH, "y", 11.0, YB - 1, YB + WALL + 1))
 # DisplayPort to the HMI screen (owner, 4 Dec): an IP67 DisplayPort feed-through behind the KV260's J6, a short
 # internal DP cable with a right-angle plug [E: 22 mm cut-out]
-DP_BH = (15.0, 4.5)
+DP_BH = (10.0, 4.5)
 HOLES.append(cyl("dp", DP_BH, "y", 11.0, YB - 1, YB + WALL + 1))
 # J1103 to the ADAR boards in their own radome (owner, 4 Dec): the gateware drives TR, TX_LOAD and RX_LOAD to
 # all eight ADAR1000 as one, so 14 signals (8 CS, SCLK, SDIO, SDO, TX_LOAD, RX_LOAD, TR) and 3 grounds: an
 # M12 17-pin A-coded panel receptacle (M16 x 1.5 thread) with a shielded cable; the fan-out to the eight
 # boards is in the radome [E]
-ADAR_BH = (-65.0, 6.0)
+ADAR_BH = (-65.0, 3.0)                                      # low, under the short boss at X -73.7
 HOLES.append(cyl("adar", ADAR_BH, "y", 8.1, YB - 1, YB + WALL + 1))
 # membrane vent, M12 x 1.5, sideways in the east wall near the front (no water pools on it)
 VENT = (20.0, 12.0)                                         # (Y, z)
 HOLES.append(cyl("vent", VENT, "x", 6.0, X1 - 1, X1 + WALL + 1))
 cut(tray, HOLES)
+# no screw boss (5 mm) in front of a wall part: its flange or nut, 3 mm round the hole [E], stays free
+for nm, (c, z), r, wall in (("gland", GLAND, 8.1, "back"), ("ADAR", ADAR_BH, 8.1, "back"), ("DP", DP_BH, 11.0, "back"), ("CAN", CAN_BH, 11.0, "back"),
+                            ("USB 1", USB_BH, 11.0, "back"), ("USB 2", USB_EAST, 11.0, "east"), ("vent", VENT, 6.0, "east")):
+    gap = min(max(abs(c - (p[0] if wall == "back" else p[1])) - 5.0, Z_J - h - z) for p, h in zip(SCREWS, BOSS)
+              if (p[1] > YB if wall == "back" else p[0] > X1)) - r
+    print(f"{nm}: {gap:.1f} mm between the hole and the nearest screw boss")
+    if gap < 3.0:
+        print("TOO CLOSE", nm)
 
 # ---- the lid --------------------------------------------------------------------------------------------------------
 lid = plan(WALL, Z_J, Z_TOP, "g4_lid")
-cut(lid, [plan(0.0, Z_J - 1, Z_TOP_IN, "lid_cav")])
+cut(lid, [plan(0.0, Z_J - 1, Z_TOP_IN, "lid_cav")], "EXACT")
 union(lid, [cyl(f"lboss{i}", p, "z", 5.0, Z_J, Z_J + 8.0) for i, p in enumerate(SCREWS)])
 # pedestals onto the adapter's hot parts (A9 heat list), each through a 1.0 mm gap pad [E: F5 confirms]
-HOT = ["U1101", "U501", "U401", "Y401", "U601", "U1006", "U1001", "U1005", "U1002"]
+HOT = ["U1101", "U501", "U401", "Y401", "U601", "U1006", "U1001", "U1005", "U1002", "U1003", "U1201"]
 peds, pads = [], []
 for ref in HOT:
     b = part(ref)
@@ -407,6 +450,14 @@ for o in [tray, lid] + PANELS:
 op = offset(P, WALL)
 print(f"outside: X {min(p[0] for p in op):.1f} to {max(p[0] for p in op):.1f}, "
       f"Y {min(p[1] for p in op):.1f} to {max(p[1] for p in op):.1f}, Z {Z_BOT} to {Z_TOP + FIN_H} (ears and bosses apart)")
+for o in [tray, lid] + PANELS:                    # every large face of this housing is square to the axes
+    tilted = [p for p in o.data.polygons if max(abs(c) for c in p.normal) < 0.9995 and p.area * 1e6 > 60]
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    nm = sum(1 for e in bm.edges if not e.is_manifold)
+    bm.free()
+    print(f"{o.name}: {len(tilted)} tilted faces, {nm} open edges")
+    assert not tilted and not nm, o.name
 vol = {}
 for o in [tray, lid] + PANELS:
     bm = bmesh.new()
@@ -416,9 +467,9 @@ for o in [tray, lid] + PANELS:
 print("volumes cm3", {k: round(v, 1) for k, v in vol.items()},
       "mass at 2.70 g/cm3 kg", round(sum(vol.values()) * 2.70 / 1000, 2))
 import json
-json.dump({"P": P, "WALL": WALL, "Z": [Z_BOT, Z_FLOOR, Z_J, Z_TOP_IN, Z_TOP], "GLAND": GLAND, "DP_BH": DP_BH,
+json.dump({"P": P, "WALL": WALL, "YM": YM, "Z": [Z_BOT, Z_FLOOR, Z_J, Z_TOP_IN, Z_TOP], "GLAND": GLAND, "DP_BH": DP_BH,
            "ADAR_BH": ADAR_BH,
-           "USB_BH": USB_BH, "CAN_BH": CAN_BH, "VENT": VENT, "SCREWS": SCREWS},
+           "USB_BH": USB_BH, "USB_EAST": USB_EAST, "CAN_BH": CAN_BH, "VENT": VENT, "SCREWS": SCREWS},
           open(os.path.join(D, "case_g4.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(D, "case_g4.blend"))
 print("saved", os.path.join(D, "case_g4.blend"))

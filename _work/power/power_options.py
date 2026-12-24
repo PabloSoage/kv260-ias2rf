@@ -4,7 +4,7 @@ docs/img/power_options.png: the two ways to power the adapter and the KV260, dra
 (docs/img/board_top.png, docs/img/psu/psu_top.png). Connector positions come from the PCBs (site/assets/
 components.json and psu.json), mapped onto each render through the board outline found in the image.
 
-  A. Bench: one 12 V / 5 A brick on the adapter's J1001; the short VHR-2N jumper from J1004 to the KV260's J12.
+  A. Bench: one 12 V / 5 A brick on the adapter's J1001; the short Micro-Fit lead from J1004 to the KV260's J12.
   B. Car or bench: the PSU board. Battery (or 6 to 36 V bench supply) on J1; J2 to the adapter's J1001, J3 to the
      KV260's J12. J1004 unused.
 
@@ -29,15 +29,17 @@ def board_px(img):
     """Pixel bbox of the green board in a top render."""
     a = np.asarray(img.convert("RGB")).astype(int)
     m = (a[..., 1] > a[..., 0] + 15) & (a[..., 1] > a[..., 2] + 5)
-    ys, xs = np.nonzero(m)
+    # columns and rows that are mostly board: the green and teal connectors past the edge do not count
+    m &= a[..., 1] < 130
+    xs, ys = np.nonzero(m.sum(0) > 0.22 * img.height)[0], np.nonzero(m.sum(1) > 40)[0]
     return xs.min(), ys.min(), xs.max(), ys.max()
 
 
-def mapper(img, outline, margin=0.07, rotate=False):
+def mapper(img, outline, margin=0.16, rotate=False):
     """Crop the render to the board (plus a margin for overhanging connectors), optionally turn it 180 degrees;
     return the cropped image and a KiCad mm -> image pixel map."""
     x0, y0, x1, y1 = board_px(img)
-    mx, my = int((x1 - x0) * margin), int((y1 - y0) * margin)
+    mx, my = int((x1 - x0) * margin * 1.8), int((y1 - y0) * margin)
     cx0, cy0, cx1, cy1 = max(0, x0 - mx), max(0, y0 - my), min(img.width, x1 + mx), min(img.height, y1 + my)
     crop = img.convert("RGB").crop((cx0, cy0, cx1, cy1))
     kx0, ky0, kx1, ky1 = outline
@@ -90,8 +92,9 @@ def main():
     o = json.load(open(os.path.join(ROOT, "site", "assets", "components.json"), encoding="utf-8"))["board_outline"]
     adp = Image.open(os.path.join(ROOT, "docs", "img", "board_top.png"))
     pimg = Image.open(os.path.join(ROOT, "docs", "img", "psu", "psu_top.png"))
-    adp, m_adp = mapper(adp, (o["xmin"], o["ymin"], o["xmax"], o["ymax"]))
-    pimg, m_psu = mapper(pimg, (100, 100, 210, 170), margin=0.04, rotate=True)
+    # 208: the body's right edge; the Ethernet tab past it is too narrow to be found in the picture
+    adp, m_adp = mapper(adp, (o["xmin"], o["ymin"], 208.0, o["ymax"]))
+    pimg, m_psu = mapper(pimg, (100, 100, 210, 170), margin=0.025, rotate=True)
 
     fig, axes = plt.subplots(1, 2, figsize=(20, 9.6), dpi=150)
     fig.patch.set_facecolor("#e8ecf0")
@@ -117,7 +120,7 @@ def main():
     wire(ax, [(23.8, 19.5), (j1001[0] - 6, 19.5), (j1001[0] - 6, j1001[1]), (j1001[0] - 1.8, j1001[1])], RED,
          "12 V to J1001", 0.2)
     wire(ax, [(j1004[0] - 1.8, j1004[1]), (j1004[0] - 6, j1004[1]), (j1004[0] - 6, 58.5), (23.8, 58.5)], RED,
-         "J1004 -> J12 jumper (VHR-2N, 15 cm)", 0.95)
+         "J1004 -> J12 lead (Micro-Fit, 15 cm)", 0.95)
     tag(ax, j1001, "J1001", dx=0, dy=-4.2)
     tag(ax, j1004, "J1004 (3.0 A eFuse)", dx=4, dy=4.2)
     ax.text(3, 74.5, "U1010 on the adapter protects the KV260's feed (3.0 A, 14.4 V overvoltage, reverse to -60 V).\n"

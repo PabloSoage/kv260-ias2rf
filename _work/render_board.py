@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Renders of the adapter board (KiCad 10 raytracer): iso, top and bottom, from a copy with its zones refilled (the
+Renders of the adapter board (KiCad 10 raytracer): iso, connector side, top and bottom, from a copy with its zones refilled (the
 fills stored in the board file can be older than its copper). The copy sits in the project folder under a temporary
 name, so the ${KIPRJMOD} model paths resolve, and is removed at the end. The white housings of KiCad's own models
 (the fan header, the U.FLs) burn out under the raytracer's light, so the copy uses toned ones.
 
-Writes docs/img/board_{iso,top,bottom}.png and, without --fast, the 4k masters in docs/img/highres/renders/.
+Writes docs/img/board_{iso,connectors,top,bottom}.png and, without --fast, the 4k masters in docs/img/highres/renders/.
 
 Usage:  python _work/render_board.py [--fast] [--out DIR]     (--out: a trial, everything into DIR)
 """
@@ -29,6 +29,7 @@ TONE = 0.62                                                # a housing at 0.75 o
 VIEWS = {
     "iso": (["--side", "top", "--rotate", "-40,0,30", "--perspective", "--zoom", "0.76", "--pan", "0,1.8,0"], 1488, 984),
     "top": (["--side", "top", "--zoom", "0.80"], 1512, 1008),
+    "connectors": (["--side", "top", "--rotate", "-55,0,-25", "--perspective", "--zoom", "0.8", "--pan", "0,1,0"], 1488, 984),
     "bottom": (["--side", "bottom", "--zoom", "0.80"], 1512, 1008),
 }
 
@@ -62,14 +63,15 @@ def main():
         text = open(os.path.join(ROOT, NAME + ".kicad_pcb"), encoding="utf-8").read()
         with open(tmp_pcb, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(toned(text))
-        shutil.copy2(os.path.join(ROOT, NAME + ".kicad_pro"), os.path.join(ROOT, "_tmp_render.kicad_pro"))
+        for ext in (".kicad_pro", ".kicad_dru"):               # the zones are filled by the project's own rules
+            shutil.copy2(os.path.join(ROOT, NAME + ext), os.path.join(ROOT, "_tmp_render" + ext))
         subprocess.run([KICAD_CLI, "pcb", "drc", "--refill-zones", "--save-board", "-o", os.path.join(TMP, "drc.rpt"),
                         tmp_pcb], check=True, capture_output=True)
         jobs = []
         for name, (args, w, h) in VIEWS.items():
             jobs.append((args, w, h, os.path.join(trial or IMG, f"board_{name}.png")))
             if "--fast" not in sys.argv:
-                jobs.append((args, 3808, 2128 if name != "iso" else 2518,
+                jobs.append((args, 3808, 2518 if h == 984 else 2128,
                              os.path.join(trial or os.path.join(IMG, "highres", "renders"), f"board_{name}_4k.png")))
 
         def render(job):
@@ -83,7 +85,7 @@ def main():
                 print("rendered", os.path.relpath(out, ROOT) if not trial else out)
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
-        for ext in (".kicad_pcb", ".kicad_pro", ".kicad_prl"):
+        for ext in (".kicad_pcb", ".kicad_pro", ".kicad_dru", ".kicad_prl"):
             if os.path.exists(os.path.join(ROOT, "_tmp_render" + ext)):
                 os.remove(os.path.join(ROOT, "_tmp_render" + ext))
 

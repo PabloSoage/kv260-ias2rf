@@ -68,6 +68,10 @@ flowchart LR
   RF <--> AERIS
 ```
 
+The connector side: the three four-port HFM jacks `J901` to `J903`, each with its own coding colour, and the Ethernet jack `J1201` at the front.
+
+![The connector side, 3D render](docs/img/board_connectors.png)
+
 | Top | Bottom |
 |---|---|
 | ![Top](docs/img/board_top.png) | ![Bottom](docs/img/board_bottom.png) |
@@ -343,59 +347,49 @@ The touchscreen application ([docs/HMI.md](docs/HMI.md)) is written in Rust and 
 | ![Home screen](docs/img/hmi/hmi_home.png) | ![Spectrum screen](docs/img/hmi/hmi_spectrum.png) |
 | ![Radar screen](docs/img/hmi/hmi_radar.png) | ![ADS-B screen](docs/img/hmi/hmi_adsb.png) |
 
-## Simulation results (8-layer JLC08161H-2116C)
+## Simulation results
 
-The tables and figures of this section are of the Rev08.1 board, except the DRC. Between Rev08.1 and Rev09, the IAS1 pairs and the converters' LVDS pairs keep the same copper except one leg, `ADCR_D4_P`; the SGMII pairs and the FPGA's clock pair were rerouted. The Rev09 results are in [SIGNAL_INTEGRITY §9.11 to §9.15](docs/SIGNAL_INTEGRITY.md).
+Simulated on the routed Rev09 board: full-wave extraction of the copper, the makers' models of the parts on it where they exist, and estimated models `[E]` where they do not. No hardware has been measured. The tables behind these figures are in [`docs/sim/rev09/`](docs/sim/rev09/); the method and the limits of each result are in [SIGNAL_INTEGRITY §9.11 to §9.16](docs/SIGNAL_INTEGRITY.md).
 
-All electromagnetic, transient SPICE, thermal, and power integrity checks are run on the routed **8-layer `JLC08161H-2116C`** board ([docs/SIGNAL_INTEGRITY.md](docs/SIGNAL_INTEGRITY.md); vector plots in [`docs/img/highres/sim/`](docs/img/highres/README.md#5-signal--power-integrity-vector-plots-sim); historical comparisons archived in [`docs/history/`](docs/history/README.md)).
-
-| Check | 8-Layer `JLC08161H-2116C` Result |
+| Check | Result on Rev09 |
 |---|---|
-| DRC / schematic parity | `0` violations, `0` unrouted connections, `0` parity mismatches |
-| Differential coupling (`L1` / `L3` / `L6`) | `9` of `19` data/link pairs + `CLK_ADCS` & `CLK_FPGA` coupled `100 Ω` end-to-end |
-| Worst intra-pair `\|P−N\|` skew (with package delay) | **`9 ps`** |
-| Eye lost to routing vs. ideal (`20` pairs, `1 Gb/s` PRBS7) | mean **`-8 mV`**, worst **`-52 mV`** |
-| Zero-crossing spread added by routing | mean **`1 ps`**, worst **`10 ps`** |
-| Layer changes without a GND via within `3 mm` | **`0 of 89`** |
-| Parallel adjacent-pair legs within `0.25 mm` | `65.8 mm` (`3D NEXT <= 1.9%`) |
-| `ADCR` data minus `DCO` skew | `-90 ... +5 ps` (absorbed by per-bit `IDELAYE2`) |
-| `VCCINT` PDN impedance (`target 120 mΩ`) | `41 mΩ` in-band max, `63 mΩ` at `100 MHz` |
-| DC drop on `+2V5` at `601 mA` | `122–129 mV` |
-| Edge SMA launch `S11` (openEMS, with ESD diode) | **`-30.9 dB` at `1 GHz`**, **`-13.7 dB` at `3 GHz`** |
+| DRC / schematic parity | `0` errors, `0` unrouted connections, `0` parity mismatches |
+| LVDS and SGMII eyes, three corners | All open. Narrowest: `ETH_SGRX`, 277 ps of the 800 ps bit and 280 mV, at the typical corner |
+| Crosstalk between LVDS pairs | 1.26 % of the aggressor's swing at worst |
+| Supply impedance, 0.1 to 10 MHz | Every FPGA rail under its target; `+1V0` 25 mΩ against 120 mΩ. `+1V8_D` goes over its target above 22 MHz |
+| VHF/UHF antenna port `J961` | S11 −14 dB or better to 2.02 GHz, −8.8 dB at 3 GHz |
+| HF receive to HF transmit on `J902` | −92.5 dB at 100 MHz |
+| Radiated emissions, CISPR 25 class 5 `[E]` | CAN at 500 kbit/s passes by 2.9 dB at worst (90.7 MHz). **CAN at 1 Mbit/s is 3.1 dB over the limit there** |
+| Conducted emissions, CISPR 25 class 5 `[E]` | Peak limits met. The average limits are not assured |
+| Bulk current injection on the CAN port `[E]` | 111 to 123 mA against a 100 mA target; 200 mA is not reached |
+| Temperature in the sealed housing `[E]` | K26 at 84.5 °C with 56 °C outside, against its 85 °C limit; published limit 54 °C outside |
+| Shock, 50 g `[E]` | The PSU board needs the housing's isolators; the main board passes without them |
 
-**LVDS & SGMII eyes** (`ngspice`, PRBS7 at `1.0–1.25 Gb/s`, real routed copper sections vs. ideal `100 Ω` line):
+![Eye width and height of every lane over three corners](docs/sim/rev09/eyes.png)
 
-| Pair | Ideal line | 8-layer routed (`eye / jitter`) |
-|---|---|---|
-| `LINK_RX_D1` | `385 mV, 41 ps` | **`372 mV, 51 ps`** |
-| `LINK_RX_D0` | `509 mV, 25 ps` | **`457 mV, 31 ps`** |
-| `LINK_RX_CLK` | `395 mV, 10 ps` | **`392 mV, 10 ps`** |
-| `ADCS_FCO` | `628 mV, 17 ps` | **`617 mV, 17 ps`** |
-| `ADCR_DCO` | `609 mV, 17 ps` | **`610 mV, 18 ps`** |
-| `ETH_SGTX` (`1.25 Gb/s`) | n/a | **`> 350 mV` open** ([`eye_ETH_SGTX_1P25G.png`](docs/sim/eye_ETH_SGTX_1P25G.png)) |
-| `ETH_SGRX` (`1.25 Gb/s`) | n/a | **`> 600 mV` open** ([`eye_ETH_SGRX_1P25G.png`](docs/sim/eye_ETH_SGRX_1P25G.png)) |
+![Supply impedance at the FPGA and at the converters](docs/sim/rev09/pdn_impedance.png)
 
-![Folded 8-layer LVDS eyes](docs/sim/eyes_1g.png)
+![Reflection of the HFM connectors and their board legs](docs/sim/rev09/connector_launch.png)
 
-![Eye openings and spread across all pairs](docs/sim/eye_openings.png)
+![Crosstalk between LVDS pairs](docs/sim/rev09/crosstalk_lvds.png)
 
-![Intra-pair skew](docs/sim/lvds_skew.png)
+![Radiated field of the harness against CISPR 25 class 5](docs/sim/rev09/emissions_can.png)
 
-![PDN impedance](docs/sim/pdn_impedance.png)
+![Conducted noise on the 12 V input against CISPR 25 class 5](docs/sim/rev09/emissions_conducted.png)
 
-![Edge SMA launch S11](docs/sim/sma_launch.png)
+![Current injection that the CAN port tolerates](docs/sim/rev09/bci_can.png)
 
-![DAC reconstruction filters](docs/sim/dac_filters.png)
+![Shielding of the empty housing](docs/sim/rev09/housing_shielding.png)
 
-![Clock ferrite filter FB401](docs/sim/fb401_filter.png)
+![Temperatures in the sealed housing](docs/sim/rev09/thermal_g4.png)
 
-![2-D PCB thermal map (8.2 W in still air)](docs/sim/board_thermal.png)
+The parts of these two filters are the same as on Rev08.1, the board they were simulated on:
 
-![Five cooling configurations compared](docs/sim/board_cooling.png)
+| DAC reconstruction filters | Clock supply filter `FB401` |
+|---|---|
+| ![DAC reconstruction filters](docs/sim/dac_filters.png) | ![Clock ferrite filter FB401](docs/sim/fb401_filter.png) |
 
-![3-D LVDS via transition](docs/sim/via_layer_change.png)
-
-![3-D openEMS full-wave sub-models](docs/sim/em_3d_submodels.png)
+The Rev08.1 results, with its SMA connectors and gigabit jack, are in [SIGNAL_INTEGRITY §1 to §9](docs/SIGNAL_INTEGRITY.md) and as [vector plots](docs/img/highres/README.md#5-signal--power-integrity-vector-plots-sim).
 
 ---
 
@@ -443,7 +437,26 @@ to the KV260's `J12`, or the PSU board with its own cable to each ([BOARD_MANUAL
 
 ---
 
-## Mounted on the KV260
+## The Rev09 housing
+
+The vehicle version goes into a sealed aluminium housing with the KV260: a tray, a finned lid that takes the heat of the hottest parts and of the K26, and three panels that slide over the board's connectors. It is a concept, checked for interference on the model; the panels' seals are still open ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)). The round holes take cable glands and sealed feed-throughs, which are not drawn.
+
+![The Rev09 housing, closed](docs/img/case_g4_closed.jpg)
+
+| Lid off: the KV260 and the adapter in the tray | From the back |
+|---|---|
+| ![Housing without its lid](docs/img/case_g4_open.jpg) | ![Housing from the back](docs/img/case_g4_back.jpg) |
+
+---
+
+## Printed parts of Rev08.1
+
+The printed base and the printed bench enclosure were made for the Rev08.1 board. They do not fit Rev09's connectors.
+
+<details>
+<summary>The printed base, the bench enclosure and its heatsinks</summary>
+
+### The printed base
 
 The printed base and its renders are for the Rev08.1 board, with SMAs and an RJ45. Rev09 mounts on the same holes, but the base's SMA wall and RJ45 strap do not match its connectors.
 
@@ -460,9 +473,7 @@ carry the Ethernet tab ([MECHANICAL](docs/MECHANICAL.md); STLs in `mech/`). Rend
 
 ![From the other side](docs/img/mount_iso_back.jpg)
 
----
-
-## Heatsink Placement, Mechanical Envelope & Thermal Cooling (`Enclosure v2`)
+### The printed enclosure and its heatsinks
 
 This printed enclosure, its renders and its thermal ratings are for the Rev08.1 board on the bench. Rev09's vehicle housing is sealed aluminium, a concept model checked for interference and rated for 54 °C outside `[E]` ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)).
 
@@ -480,7 +491,7 @@ The closed field enclosure (**Enclosure v2**, PETG-CF / ASA / PAHT-CF with optio
 
 ![Mechanical heatsink keep-out & clearance drawing](docs/img/heatsink_mechanical_map.png)
 
-### Enclosure v2: Filtered Active Cooling & 3-D FEA
+#### Enclosure v2: Filtered Active Cooling & 3-D FEA
 
 With `HS1`–`HS4` plus the `50 × 50 × 15 mm` lid fan (`J1002`) pressurising the housing (`7.5 CFM`, `+5.2 Pa`) and exhausting through 17 right-wall and 9 back-wall slots, the fine-mesh 3-D CFD of the enclosure with the Rev08 board, Vivado FPGA power (`1.25 / 1.60 W` upper bound) and audited regulator losses rates it for **`56.1 °C` ambient with the stock KV260** (whose commercial K26 reaches its `85 °C` junction limit there; UG1090), **`63.3 °C` by the adapter's own `TA = 85 °C` parts** (`U401` board temperature), and **`70.9 °C` with an industrial K26I SOM when `HS4` is fitted** (`68.0 °C` without `HS4`, because `XC7A50T` reaches `102.08 °C` of `100 °C` at `70 °C` vs. **`93.38 °C` clean / `94.24 °C` clogged with `HS4`**; `K26I` itself stays `99.21 °C`). At `70 °C` with `HS4` fitted the adapter's hottest junctions are the `LMR33630` at `117.71 °C` (of `125 °C`), `U1006` (`+1V8_D` LDO) at `111.09 °C` (of `125 °C`), the `ADCLK948` at `98.13 °C` (`Tb = 91.87 °C`), the `XC7A50T` at `93.38 °C` (of `100 °C`), and the `RFFC5072` at `91.37 °C` ([ENCLOSURE §6](docs/ENCLOSURE.md), [ENCLOSURE_V2_THERMAL.md §8](docs/ENCLOSURE_V2_THERMAL.md)). A 197k-tetrahedra 3-D CalculiX FEA under a `50 g` shock keeps peak case stress at `9.6 MPa` (`1.8×` margin at `70 °C`) and BGA strain `<= 96 µε` (vs. `500 µε` limit; [ENCLOSURE §5.3](docs/ENCLOSURE.md)).
 
@@ -495,6 +506,8 @@ With `HS1`–`HS4` plus the `50 × 50 × 15 mm` lid fan (`J1002`) pressurising t
 *(4K `3840 × 2160` Cycles renders `board_iso_4k.png`, `board_heatsinks_closeup_4k.jpg`, `case_v2_closed_4k.jpg`, `case_v2_open_4k.jpg`, and `case_v2_section_4k.jpg` are in [`docs/img/highres/renders/`](docs/img/highres/README.md#4-hardware-heatsink--enclosure-4k-renders-renders).)*
 
 ![FEA by material](docs/sim/case_materials.png)
+
+</details>
 
 ---
 

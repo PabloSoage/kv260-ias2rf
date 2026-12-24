@@ -77,7 +77,7 @@ Generated directly from post-route Vivado 2026.1 checkpoints ([`docs/FPGA_GATEWA
 ## 4. Hardware, Heatsink & Enclosure 4K Renders (`renders/`)
 
 - **Bare Adapter PCB (`3840 × 2160` KiCad raytrace):**
-  - [`board_iso_4k.png`](renders/board_iso_4k.png) · [`board_top_4k.png`](renders/board_top_4k.png) · [`board_bottom_4k.png`](renders/board_bottom_4k.png)
+  - [`board_iso_4k.png`](renders/board_iso_4k.png) · [`board_connectors_4k.png`](renders/board_connectors_4k.png) · [`board_top_4k.png`](renders/board_top_4k.png) · [`board_bottom_4k.png`](renders/board_bottom_4k.png)
 - **Heatsink Placement, Envelope & Sizing (Rev08.1 board, `3840 × 2160` Cycles + Vector Map):**
   - [`board_heatsinks_4k.jpg`](renders/board_heatsinks_4k.jpg) (annotated 4K overview with ghosted `50 × 50 × 15 mm` overhead fan)
   - [`board_heatsinks_clean_4k.jpg`](renders/board_heatsinks_clean_4k.jpg) (clean 4K render without overlays)

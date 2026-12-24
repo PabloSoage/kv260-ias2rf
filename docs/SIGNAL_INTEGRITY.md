@@ -1308,6 +1308,9 @@ board only around `J961`: the new pour, and the antipads of the nine vias on L4.
 
 ### 9.11 Rev09: HF receive and transmit on `J902` (9 December 2026)
 
+The tables behind the figures of §9.11 to §9.16 are in [`docs/sim/rev09/`](sim/rev09/), one CSV file per figure;
+`_work/rev09_figures.py` draws them.
+
 `J902` carries the HF receive (port 1, `SDR_RX_C`) and the HF transmit (port 2, `SDR_TX_C`) side by side.
 Full-wave on the routed board, each port from the HFM pin to the far end of its leg, the four ports at once `[V]`:
 
@@ -1338,6 +1341,8 @@ from the HFM pin through the 3.0 mm void on In1 to In6, the B.Cu leg, the F-B vi
 S11 is −14 dB or better up to 2.02 GHz; this is the accepted band-edge figure for `J961`, with −8.8 dB worst
 at 3 GHz. S21 at 3 GHz is −1.63 dB. With the port on the F-B via instead of the far end, S11 at 3 GHz is
 −13.7 dB: what limits the top of the band is the F-B via and the F.Cu section to `U1302`, not the pin.
+
+![Reflection of the HFM connectors and their board legs](sim/rev09/connector_launch.png)
 
 Note: the next lever, if a later revision needs −14 dB to 3 GHz, is the bias tee (`D1301`, `C1301`, `L1301`)
 back on the top side with the leg on L1, so the path has no F-B via.
@@ -1413,6 +1418,10 @@ joined. Eyes with the XC7A50T and K26 IBIS models, 1 Gb/s, height / width at ±5
 Mode conversion (Scd21) is −14.0 dB on RX_D0 and −22.5 dB on RX_D1, from the P/N skew of §3.4; it does not
 show in the eyes. The TX width at the fast corner is the K26 driver's edge, the same as §3.3.
 
+![Eye width and height of the LVDS and SGMII lanes over the three corners](sim/rev09/eyes.png)
+
+The figure takes the ADC lanes at their own rates, the link at 1 Gb/s and the SGMII at 1.25 Gb/s.
+
 **FPGA clock (`U401` ADCLK948 to `U1101` balls N11/N12).** The leg extracted with `R1136` on it, the ADCLK948
 and XC7A50T IBIS at min / typ / max, 400 and 500 MHz, read at the balls after 40 cycles. The driver's edge is
 clean (about 0.1 ns); the trouble is the reflection off the open end at the balls (bank 14 at 3.3 V: no
@@ -1449,6 +1458,8 @@ each: 12.95 mm and 3.770 pF of copper on `CANH`, 13.17 mm and 3.750 pF on `CANL`
 (2.2 kΩ, 1206) and `C1553` (4.7 nF) are footprints only; fitted, they raise 118 mA to 135 mA. The new diode takes
 1.5 A of 8/20 µs surge against 7 A for the old one. The script is `_work/rev09_can_bci.py`.
 
+![Injected current the CAN port tolerates, by clamp position and protection](sim/rev09/bci_can.png)
+
 ### 9.15 Rev09: what the bench must confirm (15 December 2026)
 
 These pass in simulation with little margin, or rest on an estimated model. They change no copper; the
@@ -1459,12 +1470,24 @@ first board measures them.
 | `FPGA_CLK` at 500 MHz, max corner (§9.14) | 388 ps within ±50 mV of zero, no extra crossing `[V]` | `N11`/`N12` differential with an active probe, and MMCM lock and the IDELAY eye at 500 MHz | Retune `R1115`/`R1116` |
 | `AD9484` `AVDD` (`+1V8_A`), DC drop | 113 mV worst from the regulator to the pins: 1.737 V, 1.718 V with the LDO's 1 % against the ADC's 1.70 V minimum `[E]` | `+1V8_A` at `U501`'s decoupling at full load, against `TP6` | Thicker `+1V8_A` copper or more vias on its feed in the next revision |
 | `+1V8_D` impedance above 22 MHz | Crosses the 0.7 Ω target at 22 MHz, 3.1 Ω at 100 MHz, a plane resonance at 750 MHz `[E]` | Ripple on `+1V8_D` at Bank 35's decoupling with the ADAR SPI and the DAC buses busy | Add one or two 100 nF 0402 near `U1101` Bank 35 (helps 22 to 100 MHz; does nothing for the 750 MHz resonance) |
-| `SGRX` eye and `AD9253` at 1 Gb/s | `SGRX` 250 to 290 ps open of an 800 ps UI at typ and min, the narrowest eye that passes; `AD9253` passes at 875 Mb/s (43 to 69 % of the UI) `[E]` | The IDELAY eye scan in the gateware on both | Retune the IDELAY taps from the scan |
+| `SGRX` eye and `AD9253` at 1 Gb/s | `SGRX` 277 ps open of an 800 ps UI at the typical corner, the narrowest eye that passes; `AD9253` passes at 875 Mb/s (43 to 69 % of the UI) `[E]` | The IDELAY eye scan in the gateware on both | Retune the IDELAY taps from the scan |
 | Radiated emissions of the harness, CISPR 25 Class 5 | CAN at 500 kbit/s passes by 2.9 dB at worst, at 90.7 MHz with the local ground; CAN at 1 Mbit/s is 3.1 dB over there. Clocks through the board's copper stay 30 dB or more under the limit. Noise between the board's ground and the enclosure, and from the ICs, is not modelled `[E]` | Common-mode noise on `J1503` and `J1001`, 30 MHz to 1 GHz, first in the FM band | A common-mode choke at `J1503`, after checking bulk current injection again; a shorter or wider bond to the chassis |
 | Undervoltage lockout of the eFuses (`U1010`; `U3`, `U4` on the PSU board) | 7.48 V falling and 8.00 V rising by hand; the maker's model ignores the external divider, so no simulation confirms them `[E]` | Slow supply ramp down and up at each eFuse input | Change the divider |
 | `+5V0`, `+3V3_D`, `+2V5`, `+1V0` and `ETH_1V0`, load steps | Not simulated with the converters' own models `[E]` | The 0.5 to 2.5 A step on `+5V0` at `TP1`, and a step on each of the others | More output capacitance |
 | Switching nodes of the bucks | Positive peak under the absolute maximum even undamped; the negative ring is not bounded `[E]` | Each switching node with a short-ground probe, the negative side first | A snubber, or a slower edge where the part allows it |
 | `Y1201`, the Ethernet PHY's 25 MHz | Load capacitors chosen from an estimated 2 pF of track `[E]` | Frequency offset, within ±30 ppm | Change `C1201` and `C1202` |
+
+![Radiated field of the harness against the CISPR 25 class 5 limits](sim/rev09/emissions_can.png)
+
+![Conducted noise on the 12 V input against the CISPR 25 class 5 peak limits](sim/rev09/emissions_conducted.png)
+
+The conducted noise is for the PSU board and the main board together. The average limits, 20 dB below the peak ones,
+are not assured ([PSU_SPEC](PSU_SPEC.md) §6).
+
+![Impedance of the supply rails at the FPGA and at the converters](sim/rev09/pdn_impedance.png)
+
+The board answers for the shaded band (UG483); above it the capacitance inside the parts, which the model does not include,
+takes over. The figure leaves out three rails: the clock's, the DAC's and the mixer's, all in the CSV file.
 
 ### 9.16 Rev09: crosstalk, tolerances, vias, shielding, ESD and vibration (24 December 2026)
 
@@ -1478,6 +1501,8 @@ The crosstalk, tolerance and via runs used the board as it was on 3 December, be
 | **Current in single vias** | 0.82 A at worst (`+5V0` near `C1020`), then 0.76 A (`+3V3_D` near `C1013`) and 0.63 A (`+5V0` near `R1002`), against a guide of about 1 A for 10 °C of rise with 20 µm of plating `[E]` |
 | **eFuses, start and overload** | Start ramp and current limit within about 1 % of the hand figures; a hard short trips in 30 µs `[V]`. The lockout thresholds are not confirmed (§9.15) |
 
+![Near-end crosstalk between LVDS pairs](sim/rev09/crosstalk_lvds.png)
+
 **Shielding of the housing `[E]`.** Field inside an empty box against the field with no box, 30 MHz to 6 GHz, lowest and
 highest of three points:
 
@@ -1486,6 +1511,8 @@ highest of three points:
 | Aluminium, seams bonded at 57 mm or less | 45.5 to 66.9 dB | 4.8 to 44.4 dB | −6.8 to 30.5 dB |
 | Aluminium, seams on the gasket only | 6.3 to 15.8 dB | 0.0 to 19.7 dB | 5.7 to 24.6 dB (to 4.1 GHz) |
 | Printed, uncoated | −0.1 dB | −0.3 to −0.1 dB | −2.2 to −0.3 dB (to 4.1 GHz) |
+
+![Shielding of the empty housing against frequency](sim/rev09/housing_shielding.png)
 
 - **The bonding does the shielding below 200 MHz:** 31 to 51 dB more than the gasket alone.
 - **Around 0.9 to 1.3 GHz the box hardly shields:** 4.8 dB at 904 MHz and −6.8 dB at 1320 MHz. The empty box's first

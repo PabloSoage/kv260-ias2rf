@@ -92,6 +92,13 @@ function copySimImages() {
       console.warn("WARN missing docs/sim/" + name);
     }
   }
+  // the Rev09 result figures of the gallery (docs/sim/rev09, drawn by _work/rev09_figures.py)
+  const rev09 = path.join(ROOT_DIR, "docs", "sim", "rev09");
+  fs.mkdirSync(path.join(SIM_IMG_OUT, "rev09"), { recursive: true });
+  for (const name of fs.readdirSync(rev09).filter((f) => f.endsWith(".png"))) {
+    fs.copyFileSync(path.join(rev09, name), path.join(SIM_IMG_OUT, "rev09", name));
+    copied++;
+  }
   for (const name of fromDocsImg) {
     const src = path.join(ROOT_DIR, "docs", "img", name);
     if (fs.existsSync(src)) {
@@ -1136,9 +1143,9 @@ function buildFea3dBinary() {
       sparam_models,
       crosstalk,
       figures: [
-        { id: "eyes_1g", title: "1 Gbps Eye Diagrams (8-Layer Routed)", src: "assets/img/sim_results/eyes_1g.png", source_file: "docs/sim/eyes_1g.png" },
-        { id: "lvds_skew", title: "LVDS Intra-Pair & Bus Skew Distribution", src: "assets/img/sim_results/lvds_skew.png", source_file: "docs/sim/lvds_skew.png" },
-        { id: "eye_openings", title: "Eye Opening Margin Summary", src: "assets/img/sim_results/eye_openings.png", source_file: "docs/sim/eye_openings.png" },
+        { id: "eyes_1g", title: "Rev08.1: 1 Gbps Eye Diagrams", src: "assets/img/sim_results/eyes_1g.png", source_file: "docs/sim/eyes_1g.png" },
+        { id: "lvds_skew", title: "Rev08.1: LVDS Intra-Pair and Bus Skew", src: "assets/img/sim_results/lvds_skew.png", source_file: "docs/sim/lvds_skew.png" },
+        { id: "eye_openings", title: "Rev08.1: Eye Opening Summary", src: "assets/img/sim_results/eye_openings.png", source_file: "docs/sim/eye_openings.png" },
       ],
       source_files: ["_work/sim/lvds_skew_8layer.json", "_work/sim/lvds_eye_8layer.csv", "_work/sim/eye_summary_8layer.json", "docs/sim/sma_tvsn08_14.csv", "docs/sim/j961_fixed.csv", "docs/sim/aaf_lpf.csv", "docs/SIGNAL_INTEGRITY.md"],
     },

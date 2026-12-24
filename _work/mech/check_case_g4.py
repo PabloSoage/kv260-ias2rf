@@ -16,6 +16,7 @@ import os
 import bmesh
 import bpy
 from mathutils import Vector
+from mathutils.geometry import intersect_ray_tri
 from mathutils.bvhtree import BVHTree
 
 MM = 0.001
@@ -94,6 +95,32 @@ SEAL = {"J1201": "the H-MTD flange on the nose panel's inside face (the seal)",
         "J903": "the quad's flange on the west panel's inside face (the seal)"}
 POSTS = [((-5, -5), -1.59), ((-5, 104), -1.59), ((125, -5), -1.59), ((125, 104), -1.59),
          (k2m(93.0, 209.75), 0.8), (k2m(148.5, 192.5), 0.8), (k2m(204.0, 209.75), 0.8)]
+WALLS = {"J1201": (1, min(p[1] for p in G["P"])), "J961": (1, G["YM"]), "J901": (0, min(p[0] for p in G["P"])),
+         "J902": (0, min(p[0] for p in G["P"])), "J903": (0, min(p[0] for p in G["P"]))}      # (axis, inside face)
+
+
+def crossings(a, b, pairs):
+    """The points (mm) where the edges of two meshes' overlapping polygons cross each other."""
+    out = []
+    for (ta, va, pa), (tb, vb, pb), k in ((a, b, 0), (b, a, 1)):
+        for pr in pairs:
+            s, t = [va[i] for i in pa[pr[k]]], [vb[i] for i in pb[pr[1 - k]]]
+            for i in range(len(s)):
+                d = s[(i + 1) % len(s)] - s[i]
+                if d.length < 1e-9:
+                    continue
+                for j in range(1, len(t) - 1):
+                    h = intersect_ray_tri(t[0], t[j], t[j + 1], d, s[i], True)
+                    if h and (h - s[i]).dot(d) >= 0 and (h - s[i]).length <= d.length:
+                        out.append(h / MM)
+    return out
+
+
+def polys(o):
+    return [tuple(p.vertices) for p in o.evaluated_get(dg).data.polygons]
+
+
+case_polys = {n: polys(bpy.data.objects[n]) for n in case}
 hits = []
 btrees = {}
 for o in board_meshes:
@@ -107,9 +134,12 @@ for o in board_meshes:
             g = top_group(o)
             kind, why = "CHECK", ""
             gr = g.split(".")[0]
-            if gr in SEAL:
-                kind, why = "seal", SEAL[gr]
-            elif any(abs(c.z - zt) < 0.3 and (Vector(c.xy) - Vector(q)).length < 8.0 for q, zt in POSTS):
+            x = crossings((ct, cvs, case_polys[n]), (t, vs, polys(o)), pairs)
+            if gr in SEAL:                                         # a seal only touches: nothing goes into the wall
+                ax, face = WALLS[gr]
+                deep = max((abs(p[ax] - face) for p in x), default=0.0)
+                kind, why = ("seal", SEAL[gr]) if deep < 0.1 else ("CHECK", f"goes {deep:.2f} mm into the panel")
+            elif x and all(any(abs(p.z - zt) < 0.3 and (Vector(p.xy) - Vector(q)).length < 5.0 for q, zt in POSTS) for p in x):
                 kind, why = "post", "a post under a board's mounting hole"
             hits.append((kind, n, g, o.name, len(pairs), c, why))
 for kind, n, g, name, np_, c, why in sorted(hits, key=lambda h: (h[0], h[1], h[2])):
@@ -132,8 +162,8 @@ jx, jy = k2m(194.75, 112.985)                      # J1503, the Gecko
 yb = max(p[1] for p in G["P"])
 ENV = [
     # J1004, Micro-Fit 3.0 43650-0200 (SD-43650-001), mating off the back edge (KiCad pins x 102.8, y 190.6 and
-    # 193.6, 90 degrees): 9.65 x 9.90, height [E] 6.2 (no 3-D model in KiCad 10's set)
-    ("J1004 header (no model)", (-89.18, -79.53, 94.22, 104.12, ADAPTER_TOP, ADAPTER_TOP + 6.2), ("J1004",)),
+    # 193.6, 90 degrees): 9.65 x 9.90, 5.57 over the latch ramp
+    ("J1004 header", (-89.18, -79.53, 94.22, 104.12, ADAPTER_TOP, ADAPTER_TOP + 5.57), ("J1004",)),
     # mated 43645-0200 (436450000-SD): 8.28 wide, 17.56 from the header's rear, about 5.3 thick [E]
     ("J1004 receptacle, mated", (-88.99, -80.71, 104.12, 111.78, ADAPTER_TOP + 1.7, ADAPTER_TOP + 7.0), ("J1004",)),
     # the lead to the KV260's J12: up behind the receptacle, over J961 under the lid, down to the J12 plug [E]
@@ -141,7 +171,7 @@ ENV = [
     ("J1004 lead, over J961", (-86.9, 3.0, 111.8, 116.0, 20.0, 24.0), ()),
     ("J1004 lead, down to J12", (3.0, 9.0, 112.0, 121.0, 12.0, 24.0), ()),
     # J1001 MX150: sealed 2-way receptacle over the blades and its wire seals [E: 12 x 10 x 23]
-    ("J1001 MX150 receptacle [E]", (x1001 - 6.0, x1001 + 6.0, 97.0, 120.0, ADAPTER_TOP + 0.8, ADAPTER_TOP + 10.0), ("J1001",)),
+    ("J1001 MX150 receptacle [E]", (x1001 - 6.0, x1001 + 6.0, 97.0, 120.0, ADAPTER_TOP + 2.5, ADAPTER_TOP + 12.5), ("J1001",)),
     ("J1001 lead to the gland", (gx - 3.5, gx + 3.5, 120.0, yb - 0.5, gz - 3.5, gz + 3.5), ("J1001",)),
     # J1503, Harwin Gecko latched female G125-2040696L0 mated (8.05 max mated height) [E: 8.0 x 6.6 plan]
     ("J1503 Gecko female, mated", (jx - 4.0, jx + 4.0, jy - 3.3, jy + 3.3, ADAPTER_TOP + 4.9, ADAPTER_TOP + 8.05), ("J1503",)),
@@ -154,9 +184,12 @@ ENV = [
     ("KV260 U46 right-angle USB plug [E]", (58.3, 74.2, 110.9, 124.9, 6.0, 15.5), ("U46",)),
     ("KV260 U44 right-angle USB plug [E]", (77.6, 93.5, 110.9, 124.9, 6.0, 15.5), ("U44",)),
 ]
-for i, (x, z) in enumerate(G["USB_BH"]):
-    # sealed feed-through's rear socket with a right-angle plug in it [E: 22 wide, 16 deep from the wall]
-    ENV.append((f"USB feed-through {i + 1}, inside [E]", (x - 10.0, x + 10.0, yb - 16.0, yb - 0.5, z - 9.0, z + 9.0), ()))
+# sealed feed-throughs' rear sockets with a right-angle plug in them [E: 22 wide, 16 deep from the wall]
+x, z = G["USB_BH"]
+ENV.append(("USB feed-through 1, inside [E]", (x - 10.0, x + 10.0, yb - 16.0, yb - 0.5, z - 9.0, z + 9.0), ()))
+y, z = G["USB_EAST"]
+xe = max(p[0] for p in G["P"])
+ENV.append(("USB feed-through 2, inside [E]", (xe - 16.0, xe - 0.5, y - 10.0, y + 10.0, z - 9.0, z + 9.0), ()))
 dx, dz = G["DP_BH"]
 ENV.append(("KV260 J6 right-angle DP plug [E]", (15.3, 33.1, 109.9, 124.0, 0.5, 9.5), ("J6",)))
 ENV.append(("DP feed-through, inside [E]", (dx - 10.0, dx + 10.0, yb - 16.0, yb - 0.5, dz - 9.0, dz + 9.0), ()))
