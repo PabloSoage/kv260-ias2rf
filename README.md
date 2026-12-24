@@ -179,7 +179,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 | Rev08.1 power and the PSU board (19 Nov) | One supply and one ground for both boards (sheet `KVPWR`, [POWER_SPEC §1.4](docs/POWER_SPEC.md), [AUDIT_Rev08 §6](docs/AUDIT_Rev08.md)); the [PSU board](docs/PSU_SPEC.md) feeds both from the battery through ISO 16750-2 Load Dump A/B, jump start and cranking Levels I, II and IV; its audit, ERC 0 and DRC 0 / 0 ([PSU_SPEC §10](docs/PSU_SPEC.md)) |
 | Rev09 vehicle version (Dec 2026) | Simulated on the routed copper; `[E]` marks what rests on an estimated model. **RF and links** ([SIGNAL_INTEGRITY §9.11 to §9.14](docs/SIGNAL_INTEGRITY.md)): HF transmit to receive at `J902` −92.5 dB at 100 MHz; `J961` S11 −14 dB or better to 2.02 GHz and −8.8 dB at 3 GHz, accepted as the band edge; IAS1, SGMII, the DAC buses and CAN pass at every corner simulated, the narrow cases listed for the bench. **Solder fatigue**, 15-year collective: no part of either board falls under 15 years at 1 % failure; the parts changed for it reach 40 years or more ([POWER_SPEC](docs/POWER_SPEC.md), [PSU_SPEC](docs/PSU_SPEC.md)). **Temperature** in the sealed housing: 54 °C outside ambient `[E]`, set by the KV260's commercial K26 ([ENCLOSURE_G4 §1](docs/ENCLOSURE_G4.md)). **Cold**: the FPGA holds transmit and the RF paths off below −20 °C ([BOARD_MANUAL §7](docs/BOARD_MANUAL.md)) |
 | EMC (CISPR 25, Rev09) | **Partial.** Conducted emissions: Class 5 met with 7.1 dB at worst `[E]` ([PSU_SPEC](docs/PSU_SPEC.md)). Radiated emissions, points from 30 to 950 MHz (above 200 MHz with the remote ground only): CAN at 500 kbit/s and the supply noise each stay under Class 5 at every solved point, by 2.9 dB at worst (90.7 MHz) `[E]`; CAN at 1 Mbit/s would be 3.1 dB over it there. Clocks and fast lanes that couple to the cables through the board's copper stay 30 dB or more under it `[E]`; the noise between the board's ground and the enclosure, and that of the ICs, is not known, so the first board measures it. **Bulk current injection**, 100 mA target (ISO 11452-4, level II): the CAN port tolerates about 117 mA, a margin of 1.3 dB, and needs a twisted pair `[E]`; it does not reach the 200 mA of level IV ([SIGNAL_INTEGRITY §9.14](docs/SIGNAL_INTEGRITY.md)) |
-| Shielding, ESD, vibration (Rev09) | The sealed box shields 45 dB or more from 30 to 200 MHz only with its seams bonded at 57 mm or less, and little around 0.9 to 1.3 GHz `[E]`; the PSU board needs the isolators under a 50 g shock `[E]` ([SIGNAL_INTEGRITY §9.16](docs/SIGNAL_INTEGRITY.md)) |
+| Shielding, ESD, vibration (Rev09) | Shielding: only a simplified box was simulated, and there the bonding of the seams does most of the work below 200 MHz `[E]`; **the simulation of the real housing is pending**; the PSU board needs the isolators under a 50 g shock `[E]` ([SIGNAL_INTEGRITY §9.16](docs/SIGNAL_INTEGRITY.md)) |
 | Open before ordering | No simulation is pending. What is left can only be settled on a first board ([SIGNAL_INTEGRITY §9.15](docs/SIGNAL_INTEGRITY.md)) |
 | Mechanical fit | Registered on AMD's 3D model of the KV260: mounting holes land within `5 µm` ([INTERFACE_SPEC §5.3](docs/INTERFACE_SPEC.md)) |
 
@@ -365,7 +365,7 @@ Simulated on the routed Rev09 board: full-wave extraction of the copper, the mak
 | Temperature in the sealed housing `[E]` | K26 at 84.5 °C with 56 °C outside, against its 85 °C limit; published limit 54 °C outside |
 | Shock, 50 g `[E]` | The PSU board needs the housing's isolators; the main board passes without them |
 
-**Still to repeat:** the housing's shielding, the current injection and the temperatures were simulated on the housing as it was before its last changes, small in size ([ENCLOSURE_G4 §6](docs/ENCLOSURE_G4.md)).
+**Still to repeat:** the current injection and the temperatures were simulated on the housing as it was before its last changes, small in size, and the shielding on a simplified box that does not match it. The three simulations are pending ([ENCLOSURE_G4 §6](docs/ENCLOSURE_G4.md)).
 
 ![Eye width and height of every lane over three corners](docs/sim/rev09/eyes.png)
 
@@ -381,7 +381,7 @@ Simulated on the routed Rev09 board: full-wave extraction of the copper, the mak
 
 ![Current injection that the CAN port tolerates](docs/sim/rev09/bci_can.png)
 
-![Shielding of the empty housing](docs/sim/rev09/housing_shielding.png)
+![Shielding of a simplified empty box; the real housing is pending](docs/sim/rev09/housing_shielding.png)
 
 ![Temperatures in the sealed housing](docs/sim/rev09/thermal_g4.png)
 

@@ -238,12 +238,12 @@ overlaps a board:
 ## 6. Open items
 
 - **Simulations to repeat on this housing.** These used the housing as it was before 24 December, and the changes since then are not in them:
-  - **shielding** (SIGNAL_INTEGRITY §9.16): the west panel's seams, its four through screws and the joint 3.5 mm higher;
+  - **shielding** (SIGNAL_INTEGRITY §9.16): the published figures are those of a simplified box that did not match the earlier housing either (joint 11 mm too low, no west panel, rectangular plan). The simulation with the real geometry is **pending**;
   - **current injection on the CAN port** (SIGNAL_INTEGRITY §9.14): the housing is its ground return;
   - **temperatures** (F5, section 1): the west wall, the `J1201` and `J961` faces, and the K26 block with the 6 W/(m K) pad.
 
-  The faces moved by 0.5 to 3.5 mm and the aluminium still weighs about 1.6 kg, so no large change is expected `[E]`. Until they are repeated, the published
-  figures stand for the earlier housing.
+  The faces moved by 0.5 to 3.5 mm and the aluminium still weighs about 1.6 kg, so no large change is expected in the current injection and the temperatures `[E]`. Until they are repeated, those
+  figures stand for the earlier housing. The shielding figures stand for neither housing.
 - **Spray test (IP5K4) of the first housing,** before it goes into the vehicle: the seals are closed on the model, not proved.
 - **`J961`'s coding E is made on request** (its data sheet lists only Z as standard `[V]`): allow lead time.
 - **Rosenberger's housing recommendation** for its waterproof HFM and H-MTD parts: the cut-out, the seal and the panel thickness. Not public.

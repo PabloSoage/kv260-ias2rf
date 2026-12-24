@@ -1504,8 +1504,17 @@ The crosstalk, tolerance and via runs used the board as it was on 3 December, be
 
 ![Near-end crosstalk between LVDS pairs](sim/rev09/crosstalk_lvds.png)
 
-**Shielding of the housing `[E]`.** Field inside an empty box against the field with no box, 30 MHz to 6 GHz, lowest and
-highest of three points:
+**Shielding of the housing `[E]`: figures of a simplified box; the simulation of the real housing is pending.** The model does not match
+the housing, not even the one before 24 December:
+
+- the lid's joint is 11 mm too low;
+- the opening for the three HFM quads (105.8 × 20.75 mm) is left empty, without the panel that closes it;
+- the plan is a plain rectangle, without the nose of `J1201` and the notch of `J961`.
+
+Do not take the figures as the housing's shielding. The comparison between bonded and unbonded seams stands, since both have the same faults. A model with
+the real geometry is ready and has not been solved.
+
+Field inside the empty box against the field with no box, 30 MHz to 6 GHz, lowest and highest of three points:
 
 | Housing | 30 to 200 MHz | 200 MHz to 1 GHz | 1 to 6 GHz |
 |---|---|---|---|
@@ -1519,8 +1528,7 @@ highest of three points:
 - **Around 0.9 to 1.3 GHz the box hardly shields:** 4.8 dB at 904 MHz and −6.8 dB at 1320 MHz. The empty box's first
   resonance, near 1.05 GHz, was not solved and may be worse; the boards inside add loss that is not modelled.
 - The printed enclosure does not shield at all.
-- **To repeat:** this box is the housing before 24 December. Its west panel, seams and screws have changed since
-  ([ENCLOSURE_G4](ENCLOSURE_G4.md) §6).
+- **Pending:** the simulation of the housing as drawn ([ENCLOSURE_G4](ENCLOSURE_G4.md) §6).
 - These figures do not reduce the harness emissions of §9.15: the harness radiates outside the box.
 
 **ESD, IEC 61000-4-2 contact discharge, 8 kV, on the nine external connectors `[E]`.** The pass depends on each connector's shell

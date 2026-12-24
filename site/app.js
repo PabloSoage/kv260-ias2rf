@@ -98,7 +98,7 @@ const GALLERY_SECTIONS = [
       { src: "assets/img/sim_results/rev09/emissions_can.png", title: "Radiated Emissions [E]", cap: "CAN at 500 kbit/s passes CISPR 25 class 5 by 2.9 dB at worst; 1 Mbit/s is 3.1 dB over at 90.7 MHz." },
       { src: "assets/img/sim_results/rev09/emissions_conducted.png", title: "Conducted Emissions [E]", cap: "Class 5 peak limits met; the average limits are not assured." },
       { src: "assets/img/sim_results/rev09/bci_can.png", title: "Current Injection on the CAN Port [E]", cap: "What the port tolerates against the 100 mA target, before and after the change of diode." },
-      { src: "assets/img/sim_results/rev09/housing_shielding.png", title: "Housing Shielding [E]", cap: "Empty housing: the seam bonds do the work below 200 MHz." },
+      { src: "assets/img/sim_results/rev09/housing_shielding.png", title: "Shielding of a Simplified Box [E]", cap: "Not the real housing, whose simulation is pending. The seam bonds do the work below 200 MHz." },
       { src: "assets/img/sim_results/rev09/thermal_g4.png", title: "Sealed Housing Temperatures [E]", cap: "56 °C outside, no fan, K26 tied to the lid." },
     ],
   },
