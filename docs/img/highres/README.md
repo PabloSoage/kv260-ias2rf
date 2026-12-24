@@ -1,6 +1,6 @@
 # High-Resolution (4K) & Vector Assets Gallery
 
-> These files are not in the repository. They come as [`KV260-IAS2RF_highres.zip`](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip) on the `rev09` release (each older tag's release has its own); unzip it into `docs/img/highres/` and the links below resolve. The scripts that make them (`_work/export_schematics_and_layout.py`, the render and plot scripts) write them here.
+> These files are not in the repository. They come as [`KV260-IAS2RF_highres.zip`](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip) on the `rev09.1` release (each older tag's release has its own); unzip it into `docs/img/highres/` and the links below resolve. The scripts that make them (`_work/export_schematics_and_layout.py`, the render and plot scripts) write them here.
 
 The archive provides **4K raster renders (`3840 × 2160` PNG)** and **lossless vector drawings (SVG / PDF)** for detailed inspection of the final **8-layer (`JLC08161H-2116C`) KV260-IAS2RF** hardware, thermal/heatsink mechanical integration, Vivado 2026.1 FPGA silicon floorplans & gateware schematics, Enclosure v2 CAD/CFD/FEA, and 8-layer signal/power integrity simulations.
 
@@ -26,13 +26,13 @@ The archive provides **4K raster renders (`3840 × 2160` PNG)** and **lossless v
   - `RX_VU`: [`KV260-IAS2RF-RX_VU.svg`](sch/KV260-IAS2RF-RX_VU.svg) · [`RX_VU_4k.png`](sch/RX_VU_4k.png)
   - `STATUS`: [`KV260-IAS2RF-STATUS.svg`](sch/KV260-IAS2RF-STATUS.svg) · [`STATUS_4k.png`](sch/STATUS_4k.png)
 
-*(Full 14-page multi-sheet vector PDF: the root, the composite and the 12 sheets: [`KV260-IAS2RF_schematic.pdf`](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_schematic.pdf).)*
+*(Full 14-page multi-sheet vector PDF: the root, the composite and the 12 sheets: [`KV260-IAS2RF_schematic.pdf`](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_schematic.pdf).)*
 
 ---
 
 ## 2. 8-Layer PCB Layout (`layout/`)
 
-Every copper layer of the **JLC08161H-2116C** 8-layer stackup, plus composite views matching the 10-page vector layout PDF ([`docs/KV260-IAS2RF_layout.pdf`](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_layout.pdf)):
+Every copper layer of the **JLC08161H-2116C** 8-layer stackup, plus composite views matching the 10-page vector layout PDF ([`docs/KV260-IAS2RF_layout.pdf`](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_layout.pdf)):
 
 - **L1 (`F.Cu`):** [`layer_01_L1_F_Cu.svg`](layout/layer_01_L1_F_Cu.svg) · [`layer_01_L1_F_Cu_4k.png`](layout/layer_01_L1_F_Cu_4k.png)
 - **L2 (`In1.Cu` GND):** [`layer_02_L2_In1_GND.svg`](layout/layer_02_L2_In1_GND.svg) · [`layer_02_L2_In1_GND_4k.png`](layout/layer_02_L2_In1_GND_4k.png)

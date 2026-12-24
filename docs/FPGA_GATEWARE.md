@@ -21,7 +21,7 @@ Complete RTL, post-route Vivado 2026.1 implementation, and full-system XSim co-s
 +---------------------------------------------------+     Failsafe Pmod J1102 <-> Carrier J2 (EMIO SPI0)   +----------------------------------------------------+
 ```
 
-High-resolution vector schematics & silicon die renders (`SVG` / `PDF` / `4K PNG`) are in `fpga/` of the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip), a release asset.
+High-resolution vector schematics & silicon die renders (`SVG` / `PDF` / `4K PNG`) are in `fpga/` of the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip), a release asset.
 
 ---
 
@@ -35,13 +35,13 @@ The post-route floorplan below is plotted directly from Vivado 2026.1 placed lea
 
 ![Artix-7 XC7A50T-FTG256-2 Silicon Die Floorplan](img/fpga/artix7_silicon_floorplan.png)
 
-- **Vector / 4K Downloads:** `fpga/artix7_silicon_floorplan_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)
+- **Vector / 4K Downloads:** `fpga/artix7_silicon_floorplan_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip)
 
 ### 2.2 Hierarchical Circuit Schematic
 
 ![Artix-7 XC7A50T-FTG256-2 Vivado Hierarchical Circuit Schematic](img/fpga/artix7_vivado_schematic.png)
 
-- **Vector / 4K Downloads:** `fpga/artix7_vivado_schematic_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)
+- **Vector / 4K Downloads:** `fpga/artix7_vivado_schematic_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip)
 
 ### 2.3 Complete Module Inventory (`fpga/artix/` & `fpga/link/`)
 
@@ -128,13 +128,13 @@ Sources: [`fpga/kria/top.v`](../fpga/kria/top.v), [`fpga/kria/kria_pl_link.v`](.
 
 ![Kria K26 XCK26-SFVC784-2LV-c Silicon Die Floorplan](img/fpga/kria_k26_silicon_floorplan.png)
 
-- **Vector / 4K Downloads:** `fpga/kria_k26_silicon_floorplan_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)
+- **Vector / 4K Downloads:** `fpga/kria_k26_silicon_floorplan_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip)
 
 ### 3.2 Vivado IPI Block Design (`ias2rf_k26_bd`) & PL Link Circuit
 
 ![Kria K26 Vivado IPI Block Design Circuit Schematic](img/fpga/kria_k26_vivado_bd_schematic.png)
 
-- **Vector / 4K Downloads (combined PS + PL `ias2rf_k26_bd` & `kria_pl_link` schematic):** `fpga/kria_k26_vivado_bd_schematic_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)
+- **Vector / 4K Downloads (combined PS + PL `ias2rf_k26_bd` & `kria_pl_link` schematic):** `fpga/kria_k26_vivado_bd_schematic_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip)
 
 ### 3.3 K26 Block Design & Post-Route Resources (`fpga/kria/reports/`)
 
@@ -163,7 +163,7 @@ Sources: [`fpga/kria/top.v`](../fpga/kria/top.v), [`fpga/kria/kria_pl_link.v`](.
 
 ![DSP Wideband SDR & 10.5 GHz Radar Pipelines](img/fpga/dsp_radar_sdr_pipeline_schematic.png)
 
-- **Vector / 4K Downloads:** `fpga/dsp_radar_sdr_pipeline_schematic_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)
+- **Vector / 4K Downloads:** `fpga/dsp_radar_sdr_pipeline_schematic_4k.png`, `.svg` and `.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip)
 
 ### 4.1 Wideband SDR Architecture (`AD9253` + `AD9767` + `sdr_ddc.v`)
 

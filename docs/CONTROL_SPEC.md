@@ -365,7 +365,7 @@ SGMII core stays.
 | Part | What | Source |
 |---|---|---|
 | **U1201** DP83TG720S-Q1 | 1000BASE-T1 PHY, SGMII to the FPGA, AEC-Q100 grade 1 | TI SNLS604G |
-| **J1201** H-MTD E6S24A-40MT5 | Rosenberger H-MTD right-angle waterproof jack, two contacts and the shield, on the tab off the east edge | Rosenberger drawing |
+| **J1201** H-MTD E6S24A-40MT5-Z (neutral coding, water blue) | Rosenberger H-MTD right-angle waterproof jack, two contacts and the shield, on the tab off the east edge | Rosenberger drawing |
 | L1201 DLW32MH101XT2L | Common-mode choke on the MDI pair (Murata, automotive) | SNLS604G Figure 8-1, Table 8-1 |
 | C1226, C1227 | 100 nF DC blocking on the MDI pair | Table 8-1 |
 | R1203, R1204, C1228, R1205 | 1 kΩ 1 % (1206) from each line to the common-mode node; 4.7 nF and 100 kΩ from it to ground | Table 8-1, TI's simplified schematic |

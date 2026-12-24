@@ -10,7 +10,7 @@ case stays for the bench. The model and the check are concept level: every dimen
 estimate to confirm against the maker's drawing (or a part in hand) before machining, and `[V]` marks what
 was checked against a drawing or data sheet.
 
-**Corrected on 24 December.** The connector models were redrawn from the makers' drawings and checked against Rosenberger's
+**Corrected on 24 December.** The west panel, over the three HFM quads, was redesigned so that its seal closes (section 3). The connector models were redrawn from the makers' drawings and checked against Rosenberger's
 own 3-D files, and the housing followed: three seal faces moved by 0.5 to 2.2 mm, and the windows now follow the heads' real outline.
 Two screw bosses that stood in front of the USB and the CAN/GPS feed-throughs moved, and one USB feed-through went
 to the east wall. The earlier STL files also had some tilted faces on the lid and the
@@ -18,18 +18,16 @@ tray; the script now stops if there is one. The renders leave out the gland and 
 
 ![The housing, closed](img/case_g4_closed.jpg)
 
-![West wall seen from outside](img/g4_seal_path.svg)
+![The west panel, lifted off its sill](img/case_g4_seal.jpg)
 
-*The sketch shows the U-slot first tried at the HFM quads. It fails: above mid-height the slot's sides fall
-outside the HFM flange's seal (blue), because the flange narrows there. So the housing uses closed windows in
-connector panels instead (section 3).*
+*The lid off and the west panel lifted: it comes down over the three quads, whose flanges go into its slots (section 3).*
 
 ## 1. Targets and operating limit
 
 | Item | Target | Status |
 |---|---|---|
 | Mounting place | In the cabin, sheltered: not in direct sun, not near heater outlets | owner, 4 Dec |
-| Ingress | **IP5K4** (ISO 20653): dust protected, splashing water | stands for that place; **not met yet at `J901` to `J903`** (section 6) |
+| Ingress | **IP5K4** (ISO 20653): dust protected, splashing water | stands for that place; every connector's seal closes on the model `[E]` (section 5), to prove with a spray test on the first housing |
 | Impact | IK08 (4 mm aluminium walls) | `[E]` |
 | **Operating limit (outside ambient)** | **54 °C**, published until the bench measures it. At 56 °C outside, F5 puts the K26 at 84.5 °C worst case with its fan-sink base tied to the lid (section 2, K26 block), 0.5 K under its 85 °C: too thin to publish. The 2 K step and the 6 W/(m K) pad give it margin | F5 on this housing `[E]`; re-run with the 6 W/(m K) pad pending; bench |
 | Why there is a limit | Cabin air reaches **85 °C** in a parked car (ISO 16750-4). The KV260 stays as it is, commercial K26 on its own carrier: the owner's justified exception (G2), since the whole board is built on that carrier. So the unit is specified to 54 °C ambient (section 1 above), and above that it must stay off or throttle | owner, 4 Dec |
@@ -48,7 +46,7 @@ Nothing rigid bypasses the isolation:
   - Walls are 4 mm thick and the floor is 3 mm.
   - Outside dimensions: 253.8 x 181.2 mm in plan (with the nose), 47.3 mm high, 57.3 mm over the fins.
   - About 1.6 kg of aluminium.
-- **Joint** at Z 21.5 mm (on the frame of `build_mount.py`, Z = 0 on the KV260 carrier's top face). This is above every board-edge housing.
+- **Joint** at Z 25.0 mm (on the frame of `build_mount.py`, Z = 0 on the KV260 carrier's top face). This is above every board-edge housing and the west panel's slots.
 - **Lid gasket.** A cure-in-place gasket (CIPG) of silicone (VMQ), dispensed on the lid's 4 mm rim and cured before assembly, so it can be reopened and reused (bench, JTAG, `J1501` console).
   - Bead about 2.0 mm wide and 1.2 mm high, compressed by 25 to 40 % (target 30 %, about 0.8 mm installed height) `[E]`.
   - The screw bosses are the compression limiters: lid and tray meet metal to metal there.
@@ -56,10 +54,10 @@ Nothing rigid bypasses the isolation:
   - A die-cut gasket is the fallback.
 - **Screws.**
   - 18 M4 stainless in bosses outside the wall, at 60 mm or less, none in front of a feed-through. The boss over the ADAR receptacle is 7 mm deep instead of 14.
-  - The west wall carries the connector panel, so the lid's own screws there are 140 mm apart. Two M3 from the lid into the panel's top, between the windows, take that span, and a 14 mm stiffening rib on the lid runs along the wall. Check the bead's compression there in the mock-up.
+  - Four M3 on the west wall, 31 to 38 mm apart, go through the lid and the connector panel into the tray. They stand outside the seal and short of the mating faces, clear of the cable plugs. A 14 mm stiffening rib on the lid runs along the wall.
 - **Boards.**
   - The KV260's four corners and the adapter's `H3`, `H4` and `H5` are screwed to posts on the tray floor (M3). `H1` and `H2` are screwed through to the KV260's corners as before.
-  - Assembly: the two boards drop in mated; then the panels go on from outside (section 3); then the lid.
+  - Assembly: the two boards drop in mated; then the west panel from above and the other two from outside (section 3); then the lid.
 - **Lid pedestals.** Eleven pedestals onto the adapter's hottest parts (A9 heat list), each through a 1.0 mm gap pad:
   - `U1101` (XC7A50T);
   - `U501`, `U601` (ADCs);
@@ -79,28 +77,43 @@ Nothing rigid bypasses the isolation:
 
 ### The connector panels (board-edge connectors)
 
-The HFM quads, the HFM single and the H-MTD are soldered to the board's edges, and each seals with its own
-flange on a flat face round a closed cut-out. The boards are lowered in, so the tray has an opening open to the
-joint at each place. A panel then slides on from outside over the heads until its inside face meets the
-flanges:
+The HFM quads, the HFM single and the H-MTD are soldered to the board's edges, and each seals by its own
+flange. The boards are lowered in, so the tray has an opening open to the joint at each place, closed by a panel.
+
+**West panel, the three quads.** The quads' flange is a trapezoid, wider at its base. From the front it cannot be sealed: it stands
+0.3 mm proud of the head over the latch ramp and not at all at the foot. From behind it has about 2 mm all round. So this panel comes down from
+above, and the flanges sit in sealant:
+
+- The tray has a sill under the flanges, with a ledge behind them. The boards go in from above and the flanges stand in front of the ledge.
+- The panel, 8.8 mm deep, has a tapered slot for each flange: 0.7 mm of sealant at the front, behind, at the base and round the edge `[E]`. A lip behind the
+  flange follows it all the way round.
+- The slots, the sill and the panel's two ends make one closed groove. The ends are wedges of 5°, so the panel does not scrape the sealant on its way down.
+  At the top the groove widens under the lid's gasket.
+- The sealant is a neutral-cure silicone (RTV) `[E]`, dispensed on the sill before the boards go in and on the flanges and the panel's ends before the panel comes down.
+- `J901` and `J902` stand 0.6 mm apart at the base of their flanges: the sealant joins them there, with no metal between.
+- Opening the lid does not disturb this seal. Taking the boards out does: the silicone has to be cut and dispensed again.
+- The lip in front of the flanges is only 1.4 mm thick, to leave room for the cable plug's latch `[E]`.
+
+**`J961` and `J1201`.** Their panels slide on from outside over the heads until the inside face meets the flange:
 
 - Each panel fills its opening, wall-thick.
-- A 2 mm lip outside lies on a die-cut gasket against the tray's outer face, screwed through with M3 `[E]`.
+- On the nose, a 2 mm lip outside lies on a die-cut gasket against the tray's outer face `[E]`.
+- One M3 from the lid holds each panel, in a short boss outside the wall and the gasket, over the cable plug.
 - The panel's top is in the joint plane, under the lid gasket.
-- The windows are the head's outline plus 0.3 mm of play `[E]`; the outline comes from the makers' drawings.
-- Each opening takes the whole flange, so a flange's seal never crosses the joint between panel and tray. The check below confirms the flanges touch only the panels.
+- The windows follow the head's outline with 0.3 mm of play `[E]`; the outline comes from the makers' drawings.
+- Each opening takes the whole flange, so a flange's seal never crosses the joint between panel and tray.
 - The two corners where the panel gasket meets the lid gasket get a silicone fillet at assembly, or a one-piece moulded gasket `[E]`.
 
 **Seal faces:**
 
-- The quads' and the single's flanges press on the inside face of their panel.
+- The single's flange presses on the inside face of its panel.
 - The H-MTD's panel flange presses on the nose panel.
 - That face must be flat and continuous round each window, with nothing crossing it.
-- Rosenberger states IPX7 and IPX9K for the HFM PCB part `[V]` (data sheet page 2). The flange seal's own dimensions, the cut-out and the panel thickness come from Rosenberger's HFM waterproof PCB connector documentation, which still has to be read `[E]`.
+- Rosenberger states IPX7 and IPX9K for the HFM PCB part `[V]` (data sheet page 2). Its public documents give no cut-out or seal dimensions: `MB_885` and `MB_827` are only the board's hole patterns `[V]`. Ask Rosenberger for the housing recommendation before machining.
 
 | Panel | Connectors | Opening | Notes |
 |---|---|---|---|
-| West (inside face X −114.8) | `J901`, `J902`, `J903`: HFM quads AMS24D-40MZ5 | Y −5.8 to 100.0 | Flange 28.84 x 20.75, 11.5 to 13.1 mm behind the mating face, its base 3.0 mm below the board's top `[V]` (drawing, page 1). Heads 17.7 wide, 19.6 over the side ribs. **The seal does not close: section 6** |
+| West (flange face X −114.8) | `J901`, `J902`, `J903`: HFM quads AMS24D-40MZ5 | Y −8.0 to 102.2 at the sill | Flange 28.84 x 20.75, 11.5 to 13.1 mm behind the mating face, its base 3.0 mm below the board's top `[V]` (drawing, page 1). Heads 17.7 wide, 19.6 over the side ribs |
 | `J961` (notch in the back wall, inside face Y 116.5) | `J961`: HFM single AMS24A | 27 mm wide | Flange 26 x 17.55, 9.0 to 10.2 mm behind the mating face `[V]`. The notch outside is 21 mm wide, too narrow for a lip, so this panel seals on its edges: a cord in a groove round them, pressed into the opening's sides `[E]`. The notch's walls keep 1 mm (east, next to the `J12` plug) and 3 mm (west) beside the opening. Screwed from the lid |
 | Nose (inside face Y −33.15) | `J1201`: H-MTD E6S24A | 21 mm wide | Axis 6.3 mm above the board `[V]`. Flange dia 20 inside, head dia 17 through a round window of 17.6, which leaves 1.2 mm of flange to seal |
 
@@ -190,10 +203,20 @@ The tray, the lid and the three panels are checked against all 6,343 board meshe
 | Contact | Count | Meaning |
 |---|---|---|
 | Unexpected | **0** | |
-| Seal faces | 4 | the three quads' flanges on the west panel, and the HFM single's flange on its panel, none of them more than 0.1 mm into the panel. The H-MTD flange sits on the nose panel's face without overlap |
+| Seal faces | 1 | the HFM single's flange on its panel, not more than 0.1 mm into it. The H-MTD flange sits on the nose panel's face without overlap, and the quads' flanges touch nothing: they stand in sealant |
 | Posts | 4 meshes | the post under `H3` (the adapter's layers) |
 
 The pedestals clear every neighbour of the parts they cool.
+
+**The seals.** The check follows each flange's outline, 0.8 mm inside its edge (0.6 mm for `J1201`), and looks for the housing in front of every point:
+
+| Connector | Housing facing the flange | Sealant |
+|---|---|---|
+| `J901`, `J902`, `J903` | behind it, at all 167 points of each | 0.7 mm behind, 0.7 to 1.1 mm round the edge |
+| `J961` | in front, at all 146 points | gasket |
+| `J1201` | in front, at all 108 points | gasket |
+
+**Assembly.** The connectors go down into the tray and the west panel comes down over them, 40 mm in steps of 1 mm, without touching.
 
 Envelopes of what the boards do not model, with clearance to the tray, the lid and the panels (mm); none
 overlaps a board:
@@ -208,24 +231,28 @@ overlaps a board:
 | Inner bodies of the USB and DP feed-throughs, the M12 and the 6-way receptacle `[E]` | on the wall |
 | `J1103` ribbon plug and ribbon to the M12 `[E]` | 7.6 |
 | Vent nut `[E]` | on the wall |
-| HFM quad cable plugs outside `[E]` | 6.0 |
+| HFM quad cable plugs outside `[E]`, to the west panel's screw bosses | 2.2 |
 | `J961` cable plug in the notch `[E]` | 3.45 |
-| `J1201` H-MTD cable plug outside `[E]` | 4.45 |
+| `J1201` H-MTD cable plug outside `[E]`, to the boss of the panel's screw | 1.6 |
 
 ## 6. Open items
 
-- **The quads' seal, before anything is machined.** The panel slides on from outside, so it seals on the flange's front face. There the
-  flange stands only 0.3 mm proud of the window over the latch ramp, and not at all under the foot: a gasket cannot go all the way
-  round. The flange's rear face has about 2.1 mm all round, which suggests that the wall belongs behind the flange, with
-  another way of assembling it. The housing does not reach IP5K4 at `J901` to `J903` until this is redesigned.
-- **`J1201`'s coding.** The part number `E6S24A-40MT5` needs a coding suffix to be ordered. The model shows Z (water blue).
-- **Rosenberger's HFM waterproof PCB documentation:** the panel cut-out, the flange seal and the panel thickness.
+- **Simulations to repeat on this housing.** These used the housing as it was before 24 December, and the changes since then are not in them:
+  - **shielding** (SIGNAL_INTEGRITY §9.16): the west panel's seams, its four through screws and the joint 3.5 mm higher;
+  - **current injection on the CAN port** (SIGNAL_INTEGRITY §9.14): the housing is its ground return;
+  - **temperatures** (F5, section 1): the west wall, the `J1201` and `J961` faces, and the K26 block with the 6 W/(m K) pad.
+
+  The faces moved by 0.5 to 3.5 mm and the aluminium still weighs about 1.6 kg, so no large change is expected `[E]`. Until they are repeated, the published
+  figures stand for the earlier housing.
+- **Spray test (IP5K4) of the first housing,** before it goes into the vehicle: the seals are closed on the model, not proved.
+- **`J961`'s coding E is made on request** (its data sheet lists only Z as standard `[V]`): allow lead time.
+- **Rosenberger's housing recommendation** for its waterproof HFM and H-MTD parts: the cut-out, the seal and the panel thickness. Not public.
 - **F5:**
   - the internal air temperature and the operating limit (section 1);
   - the fins;
   - the KV260 cooling options (section 4).
-- **Seam bonding:** the shielding depends on metal-to-metal contact at 57 mm or less along the seams (SIGNAL_INTEGRITY §9.16);
-  the west wall's 140 mm span has to reach it through the connector panel's screws. Check it with the first box.
+- **Seam bonding:** the shielding depends on metal-to-metal contact at 57 mm or less along the seams (SIGNAL_INTEGRITY §9.16).
+  The west wall's screws are now 31 to 38 mm apart. Keep the sealant off the panel's front land, which is the contact. Check it with the first box.
 - **F13/F14:** the isolators against the vehicle profile (the simulation assumes 25 Hz and 10 % damping, and the PSU board
   needs them, SIGNAL_INTEGRITY §9.16); the stack's modes, the BM20 joint and the SOM connector.
 - **Drawings to read before machining:**

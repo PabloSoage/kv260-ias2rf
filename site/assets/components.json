@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:06:09.598Z",
+  "generated_at": "2026-12-24T01:52:33.841Z",
   "pcb_file": "KV260-IAS2RF.kicad_pcb",
   "registration": {
     "note": "k2m(x, y) = (107.247 - y, 198.004 - x); board underside at Z = 0.8 mm, top at Z = 2.4 mm",
@@ -43782,7 +43782,7 @@
     {
       "id": "J1201",
       "ref": "J1201",
-      "value": "H-MTD E6S24A-40MT5",
+      "value": "H-MTD E6S24A-40MT5-Z",
       "footprint": "HMTD_Rosenberger_E6S24A_RA",
       "side": "top",
       "x_mm": 227.2,

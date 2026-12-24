@@ -155,7 +155,7 @@ RULES = {
     ("U.FL", "U.FL_Hirose_U.FL-R-SMT-1_Vertical"): ("P", "U.FL-R-SMT-1", r"^U\.FL-R-SMT-1"),
     ("HFM AMS24D-40MZ5", "HFM_Rosenberger_AMS24D_Quad_RA"): ("P", "AMS24D-40MZ5", r"^AMS24D-40MZ5"),
     ("HFM AMS24A-40MZ5", "HFM_Rosenberger_AMS24A_Single_RA"): ("P", "AMS24A-40MZ5", r"^AMS24A-40MZ5"),
-    ("H-MTD E6S24A-40MT5", "HMTD_Rosenberger_E6S24A_RA"): ("P", "E6S24A-40MT5", r"^E6S24A-40MT5"),
+    ("H-MTD E6S24A-40MT5-Z", "HMTD_Rosenberger_E6S24A_RA"): ("P", "E6S24A-40MT5", r"^E6S24A-40MT5"),
     ("75900-0421", "Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal"): ("P", "759000421", r"^0?75900-?0421"),
     ("Micro-Fit 43650-0200", "Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal"): ("P", "436500200", r"^0?43650-?0200"),
     ("G125-MS10605L3P", "Harwin_Gecko_G125-MS10605L3P_2x03_P1.25mm_Vertical"): ("P", "G125-MS10605L3P", r"^G125-MS10605L3"),

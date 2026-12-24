@@ -17,7 +17,7 @@ STEP +y), Z up from the board's top face.
                                      the board top. Coding E, green
   HMTD_Rosenberger_E6S24A_RA         E6S24A-40MT5-Y: 23.5 long, mating face 13.9 ahead of the front pins; flange
                                      dia 20 centred 6.3 above the board, contacts 4.9 above it, metal body 8.2
-                                     high. Drawn in water blue, coding Z: the coding is still to be chosen
+                                     high. Drawn in water blue, coding Z (neutral), the one ordered
   Molex_MX150_75900-0421_1x02_P3.50mm_Horizontal
                                      SD-75900-002: wafer 7.0 x 3.6 x 4.5, blades 1.5 x 0.75 on an axis 7.5 above
                                      the board, 13.95 ahead of the tails. The part has no shroud

@@ -105,7 +105,7 @@ Every connector, LED, switch and chip, numbered as in the drawing; the bottom si
 | 13 | `J1101` | top | JTAG 2x7 2mm | Xilinx JTAG for the XC7A50T and its flash (Platform Cable or any 2 mm 14-pin JTAG adapter) |
 | 14 | `J1102` | top | Pmod | Pmod from the KV260's `J2` (cable): SPI to the FPGA's register file, beam strobe, PPS and the debug UART. Pin by pin below |
 | 15 | `J1103` | top | AERIS ADAR | AERIS-10 beam-steering ribbon (2x20 IDC): the ADAR1000 SPI and its control lines |
-| 16 | `J1201` | top | H-MTD E6S24A-40MT5 | Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF |
+| 16 | `J1201` | top | H-MTD E6S24A-40MT5-Z | Automotive Ethernet, 1000BASE-T1 on one twisted pair: Rosenberger H-MTD right-angle waterproof jack, from the DP83TG720S-Q1 over SGMII to the FPGA, the board standalone. The PHY is the link's slave as built (`R1202` makes it the master). A PC needs a 1000BASE-T1 media converter. The shield goes to ground through `R1218` 1 Mohm and `C1223` 1 nF |
 | 17 | `J1501` | top | TYPE-C-31-E-17 | Debug USB-C (vertical, on the tongue): the FPGA's console through a CH340X, 115,200 baud 8N1, powered from the cable. Lid off, bench only: in the vehicle build the bridge `U1502` is not fitted |
 | 18 | `J1502` | top | FPC-1.0FX-15PWCR-H20 | GPS PPS and the vehicle CAN to the KV260's `J9` (Raspberry Pi camera connector) by a 100 mm 15-way 1 mm FFC, either cable type: the pulse reaches `J9` pin 12, a PL pin (`kria_pps`); CAN TX leaves on `J9` pin 6 and RX comes back on pin 8 (PS `CAN1`, R5F core 1) |
 | 19 | `J1503` | top | G125-MS10605L3P | GPS receiver and vehicle CAN, Harwin Gecko 2 x 3 1.25 mm vertical, latched, gold, -65 to +150 C (the cable takes the latched female housing G125-2040696L0 with G125-0010005 crimps, tied down within 20 mm of the header), the plug from above; facing pairs 1/4, 2/5, 3/6: 1 CANH, 4 CANL (twisted pair), 2 GND, 5 GND, 3 PPS in (3.3 V), 6 +3.3 V out (0.2 A PTC) (no termination: it taps the car's bus) |
@@ -133,11 +133,11 @@ Every connector, LED, switch and chip, numbered as in the drawing; the bottom si
 
 ## Schematics and layout
 
-The PDFs and the high-resolution files are not in the repository: the links below open the last release, [`rev09`](https://github.com/PabloSoage/kv260-ias2rf/releases/tag/rev09) (each older tag has its own, and the scripts below rebuild them), and the books open in the [online reader](https://pablosoage.github.io/kv260-ias2rf/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf).
+The PDFs and the high-resolution files are not in the repository: the links below open the last release, [`rev09.1`](https://github.com/PabloSoage/kv260-ias2rf/releases/tag/rev09.1) (each older tag has its own, and the scripts below rebuild them), and the books open in the [online reader](https://pablosoage.github.io/kv260-ias2rf/pdf.html?file=docs/KV260-IAS2RF_Documentation.pdf).
 
-- **[Schematic, all 12 sheets including full wired overview (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_schematic.pdf)** · [High-res SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#1-schematics-sch))
-- **[Layout, all 8 copper layers + combined + transparent tracks (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_layout.pdf)** · [Per-layer SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#2-8-layer-pcb-layout-layout))
-- **[Complete Project Documentation Book (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_Documentation.pdf)**, and the same book lighter, with the normal renders instead of the 4K ones: [Lite PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_Documentation-Lite.pdf) (both reproducible locally via [`export_documentation.py`](export_documentation.py), `--lite` for the second)
+- **[Schematic, all 12 sheets including full wired overview (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_schematic.pdf)** · [High-res SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#1-schematics-sch))
+- **[Layout, all 8 copper layers + combined + transparent tracks (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_layout.pdf)** · [Per-layer SVGs & 4K PNGs](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip) ([index](docs/img/highres/README.md#2-8-layer-pcb-layout-layout))
+- **[Complete Project Documentation Book (PDF)](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_Documentation.pdf)**, and the same book lighter, with the normal renders instead of the 4K ones: [Lite PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_Documentation-Lite.pdf) (both reproducible locally via [`export_documentation.py`](export_documentation.py), `--lite` for the second)
 - KiCad 10 sources: [`KV260-IAS2RF.kicad_pro`](KV260-IAS2RF.kicad_pro), the root
   schematic and [`sheets/`](sheets/) (twelve hierarchical sheets), the 8-layer board
   [`KV260-IAS2RF.kicad_pcb`](KV260-IAS2RF.kicad_pcb), and custom libraries in
@@ -161,7 +161,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 
 ![Full wired circuit overview (all sheets connected)](docs/img/sch/ROOT.png)
 
-> *High-resolution vector PDF (`sch/FULL_CIRCUIT.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_highres.zip)) and 4K schematic PNGs are indexed in [docs/img/highres/README.md](docs/img/highres/README.md).*
+> *High-resolution vector PDF (`sch/FULL_CIRCUIT.pdf` in the [high-res archive](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_highres.zip)) and 4K schematic PNGs are indexed in [docs/img/highres/README.md](docs/img/highres/README.md).*
 
 ---
 
@@ -208,7 +208,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 | [docs/FPGA_GATEWARE.md](docs/FPGA_GATEWARE.md) | **Dual-FPGA Gateware.** Artix-7 + Kria K26 RTL, Vivado 2026.1 utilization/timing/floorplans/schematics, CSR map, wideband SDR & AERIS-10 radar DSP, and XSim e2e simulation |
 | [docs/HMI.md](docs/HMI.md) | **In-car HMI.** The ten touchscreen screens, a Slint application in Rust that runs on the KV260 (Linux KMS), a PC or a phone's browser, its data service and the PL's result streams behind it, and which job runs on the PL, the A53s, the R5F cores, the GPU and the VCU |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | **Possible integrations.** USB GPS, a 77 GHz radar over CAN, engine live data through opendash (measured against an emulated ECU), a 3D LiDAR, their behaviour in fog, and `kria_bev_grid`, a fusion occupancy grid for the PL |
-| [KV260-IAS2RF_Documentation.pdf](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_Documentation.pdf) (release asset) | **Unified Offline Book.** Every document of the project in one PDF, with the vector Vivado floorplans, the 14-page schematic (12 sheets), the 10-page 8-layer layout, the PSU board's schematic and 5-page 4-layer layout, 4K renders, and simulations (generated via [`export_documentation.py`](export_documentation.py)) |
+| [KV260-IAS2RF_Documentation.pdf](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_Documentation.pdf) (release asset) | **Unified Offline Book.** Every document of the project in one PDF, with the vector Vivado floorplans, the 14-page schematic (12 sheets), the 10-page 8-layer layout, the PSU board's schematic and 5-page 4-layer layout, 4K renders, and simulations (generated via [`export_documentation.py`](export_documentation.py)) |
 | [docs/SHOPPING_LIST.md](docs/SHOPPING_LIST.md) | Parts and checklist per stage, with indicative costs |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Master system architecture and BOM |
 | [docs/BLOCKERS_AND_RISKS.md](docs/BLOCKERS_AND_RISKS.md) | Engineering blockers closed, with evidence and sources, plus open risks |
@@ -224,7 +224,7 @@ The PDFs and the high-resolution files are not in the repository: the links belo
 | [docs/JLCPCB_QUOTE.md](docs/JLCPCB_QUOTE.md) | Itemized JLCPCB board, assembly, and LCSC BOM pricing |
 | [docs/img/highres/README.md](docs/img/highres/README.md) | Index of all 4K PNG renders and lossless SVG/PDF vector schematics, layouts, heatsinks, and Vivado FPGA views |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Staged development plan and exit criteria |
-| [docs/history/README.md](docs/history/README.md) | **Revision Archive.** Preserved engineering audit notes and stack/revision milestones (`rev01` to `rev09`) |
+| [docs/history/README.md](docs/history/README.md) | **Revision Archive.** Preserved engineering audit notes and stack/revision milestones (`rev01` to `rev09.1`) |
 
 ---
 
@@ -365,6 +365,8 @@ Simulated on the routed Rev09 board: full-wave extraction of the copper, the mak
 | Temperature in the sealed housing `[E]` | K26 at 84.5 °C with 56 °C outside, against its 85 °C limit; published limit 54 °C outside |
 | Shock, 50 g `[E]` | The PSU board needs the housing's isolators; the main board passes without them |
 
+**Still to repeat:** the housing's shielding, the current injection and the temperatures were simulated on the housing as it was before its last changes, small in size ([ENCLOSURE_G4 §6](docs/ENCLOSURE_G4.md)).
+
 ![Eye width and height of every lane over three corners](docs/sim/rev09/eyes.png)
 
 ![Supply impedance at the FPGA and at the converters](docs/sim/rev09/pdn_impedance.png)
@@ -401,7 +403,7 @@ LM5177 four-switch buck-boost to 12.0 V, and one TPS26631 eFuse per output (2.0 
 the KV260's `J12`). Both boards keep running through ISO 16750-2 Load Dump A and B, a 24 V jump start and cranking
 Levels I, II and IV; with two cables, the BM20 link carries 38 mA a contact at the worst load instead of 132 mA.
 Design values, simulations (steady state, loop, input filter, vehicle events, thermal, conducted noise), layout and
-installation: [docs/PSU_SPEC.md](docs/PSU_SPEC.md); schematic [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_PSU_schematic.pdf) and 4-layer layout [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09/KV260-IAS2RF_PSU_layout.pdf) (also in the 3-D explorer's Layers tab); KiCad project in `psu/`.
+installation: [docs/PSU_SPEC.md](docs/PSU_SPEC.md); schematic [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_PSU_schematic.pdf) and 4-layer layout [PDF](https://github.com/PabloSoage/kv260-ias2rf/releases/download/rev09.1/KV260-IAS2RF_PSU_layout.pdf) (also in the 3-D explorer's Layers tab); KiCad project in `psu/`.
 
 ![The PSU board, 3D render](docs/img/psu/psu_iso.png)
 
@@ -439,13 +441,15 @@ to the KV260's `J12`, or the PSU board with its own cable to each ([BOARD_MANUAL
 
 ## The Rev09 housing
 
-The vehicle version goes into a sealed aluminium housing with the KV260: a tray, a finned lid that takes the heat of the hottest parts and of the K26, and three panels that slide over the board's connectors. It is a concept, checked for interference on the model; the panels' seals are still open ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)). The round holes take cable glands and sealed feed-throughs, which are not drawn.
+The vehicle version goes into a sealed aluminium housing with the KV260: a tray, a finned lid that takes the heat of the hottest parts and of the K26, and three panels that close round the board's connectors. It is a concept: on the model nothing interferes, it can be assembled and every connector's seal closes; no housing has been made or spray tested ([ENCLOSURE_G4.md](docs/ENCLOSURE_G4.md)). The round holes take cable glands and sealed feed-throughs, which are not drawn.
 
 ![The Rev09 housing, closed](docs/img/case_g4_closed.jpg)
 
 | Lid off: the KV260 and the adapter in the tray | From the back |
 |---|---|
 | ![Housing without its lid](docs/img/case_g4_open.jpg) | ![Housing from the back](docs/img/case_g4_back.jpg) |
+
+![The west panel lifted: its slots take the connectors' flanges in sealant](docs/img/case_g4_seal.jpg)
 
 ---
 

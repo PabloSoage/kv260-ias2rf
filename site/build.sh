@@ -134,7 +134,7 @@ echo "[7/7] Copying doc figures..."
 mkdir -p "$SITE_DIR/assets/img/sim" "$SITE_DIR/assets/img/integrations"
 cp -f "$ROOT_DIR"/docs/img/sim/*.png "$SITE_DIR/assets/img/sim/"
 cp -f "$ROOT_DIR"/docs/img/integrations/*.png "$SITE_DIR/assets/img/integrations/"
-cp -f "$ROOT_DIR"/docs/img/board_{top,bottom,iso,connectors}.png "$ROOT_DIR"/docs/img/case_g4_{closed,open,back}.jpg "$SITE_DIR/assets/img/"
+cp -f "$ROOT_DIR"/docs/img/board_{top,bottom,iso,connectors}.png "$ROOT_DIR"/docs/img/case_g4_{closed,open,back,seal}.jpg "$SITE_DIR/assets/img/"
 cp -f "$ROOT_DIR"/docs/img/case_v2_closed.jpg "$ROOT_DIR"/docs/img/case_v2_open.jpg "$SITE_DIR/assets/img/"
 
 echo "Build complete. Asset sizes:"

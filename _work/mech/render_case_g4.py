@@ -48,6 +48,7 @@ VIEWS = {
     "back": ((250, 460, 230), (5, 55, 12), 0),
     "open": ((-260, -270, 300), (0, 50, 5), None),
     "west": ((-330, -40, 90), (-90, 45, 12), 0),
+    "seal": ((-300, -60, 190), (-108, 48, 10), "exploded"),        # the west panel lifted, the lid off
 }
 lid = bpy.data.objects["g4_lid"]
 extra = [o for o in (bpy.data.objects.get("g4_gap_pads"),) if o]
@@ -57,8 +58,9 @@ for v in views:
     cam.location = [k * MM for k in pos]
     tgt.location = [k * MM for k in t]
     for o in [lid] + extra:
-        o.hide_render = lift is None
-    lid.location.z = z0 + (lift or 0) * MM
+        o.hide_render = lift in (None, "exploded")
+    lid.location.z = z0 + (lift if isinstance(lift, int) else 0) * MM
+    bpy.data.objects["g4_panel_west"].location.z = 38 * MM if lift == "exploded" else 0
     sc.render.filepath = os.path.join(OUT, f"case_g4_{v}.png")
     bpy.ops.render.render(write_still=True)
     print("written", sc.render.filepath)

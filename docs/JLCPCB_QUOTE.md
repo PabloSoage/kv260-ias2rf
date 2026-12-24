@@ -426,7 +426,7 @@ attrition, at least its minimum. Links go to JLCPCB's part page (code) and LCSC'
 | none |  |  | HFM AMS24D-40MZ5-C |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
 | none |  |  | HFM AMS24D-40MZ5-D |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
 | none |  |  | HFM AMS24A-40MZ5-E |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
-| none |  |  | H-MTD E6S24A-40MT5 |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
+| none |  |  | H-MTD E6S24A-40MT5-Z |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
 | none |  |  | TC1-1-13M+ |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
 | none |  |  | Si549 LVPECL 3V3 pinout C |  | 1 |  | 2 / n/a / n/a | 5 / n/a / n/a |
 | | **Total** | | | | | | **1673.31** | **3971.73** |

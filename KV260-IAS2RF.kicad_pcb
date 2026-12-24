@@ -381298,7 +381298,7 @@
 		(attr through_hole)
 		(property "Reference" "J1201" (at 0 -4 0) (layer "F.SilkS")
 			(hide yes) (uuid "11dae797-c6b9-4046-96c9-3530129b792c") (effects (font (size 1 1) (thickness 0.15))))
-		(property "Value" "H-MTD E6S24A-40MT5" (at 0 12 0) (layer "F.Fab") (uuid "20583809-3400-4d1e-8278-ea44d1e7d1ba") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Value" "H-MTD E6S24A-40MT5-Z" (at 0 12 0) (layer "F.Fab") (uuid "20583809-3400-4d1e-8278-ea44d1e7d1ba") (effects (font (size 1 1) (thickness 0.15))))
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")

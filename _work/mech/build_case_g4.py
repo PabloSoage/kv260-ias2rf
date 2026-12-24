@@ -30,7 +30,7 @@ sc = bpy.context.scene
 # ---- heights ------------------------------------------------------------------------------------------
 Z_BOT, Z_FLOOR = -11.0, -8.0       # 3 mm floor
 CARRIER_BOT, ADAPTER_BOT, ADAPTER_TOP = -1.59, 0.8, 2.4
-Z_J = 21.5                         # the joint: above every board-edge housing (HFM 20.2, H-MTD 18.7)
+Z_J = 25.0                         # the joint: above every board-edge housing (HFM 20.2, H-MTD 18.7) and the quads' sealant slots
 Z_TOP_IN = 32.75                   # 4 mm over the KV260's fan (28.75)
 Z_TOP = 36.25                      # 3.5 mm lid plate
 FIN_H, FIN_T, FIN_P = 10.0, 2.0, 8.0     # outside fins [E] (F5 sizes them)
@@ -52,7 +52,6 @@ YM, WX1, EX0 = 116.5, -32.5, -1.5          # notch: seal face, west and east inn
 P = [(X0, Y0), (NX0, Y0), (NX0, NY0), (NX1, NY0), (NX1, Y0), (X1, Y0), (X1, YB), (EX0, YB), (EX0, YM),
      (WX1, YM), (WX1, YB), (X0, YB)]
 NOTCH_EDGES = (7, 8, 9)
-X_HFM_SEAL = X0
 
 
 def k2m(x, y):
@@ -246,7 +245,7 @@ def perimeter_points(d, pitch=60.0, skip=NOTCH_EDGES):
 
 
 # screws: M4 in bosses on the outside of the wall, outside the gasket; blind threads [E]. On the west wall
-# they stay clear of the connector panel (the lid's two M3 into the panel's top take its share)
+# the four over the connector panel (WEST_SCREWS) go through the lid and the panel into the tray's sill
 SCREWS = [p for p in perimeter_points(WALL + 4.0) if not (p[0] < X0 and -20.0 < p[1] < 140.0)]
 SCREWS += [(X0 - WALL - 4.0, 120.0)]
 # the back wall east of the notch: between its feed-throughs, not in front of them
@@ -271,13 +270,13 @@ union(tray, posts)
 cut(tray, [cyl(f"ph{i}", p, "z", 1.25, Z_FLOOR, 5) for i, p in enumerate(CARRIER_HOLES + ADAPTER_SUP)])
 
 # ---- the board-edge connectors: removable connector panels with closed windows ---------------------------------
-# The HFM and H-MTD housings seal with their own flanges on a flat face round a closed cut-out. A U-slot open to
+# The HFM single and the H-MTD seal with their own flanges on a flat face round a closed cut-out. A U-slot open to
 # the joint cannot give that: the HFM flange narrows above mid-height (AMS24D front view), so the slot's sides
 # there would be outside the flange's seal. So the tray has an opening open to the joint at each place, the
 # boards drop in, and a panel slides on from outside over the heads until its inside face meets the flanges.
 # Each panel fills its opening (wall thickness), has a 2 mm lip outside on a die-cut gasket against the
-# tray's outer face, M3 screws through the lip [E], and its top in the joint plane under the lid's gasket;
-# two or one M3 from the lid into each panel's top. Windows: the head + 0.3 mm round [E].
+# tray's outer face [E], and its top in the joint plane under the lid's gasket; one M3 from the lid into a short boss
+# outside the wall, over the cable plug, holds it. Windows: the head + 0.3 mm round [E].
 PANELS, OPENINGS, LID_PANEL_SCREWS = [], [], []
 
 
@@ -308,23 +307,34 @@ def panel(name, axis, plane, sign, lo, hi, zlo, windows, lip=6.0):
     return plate
 
 
-# west: the three HFM quads. The window follows the head: the shell 17.7 wide from 1.95 below to 15.65 over the
-# board top, its side ribs to 19.6 wide, the latch guides and ramp to 17.15 and the foot to 3.0 below. The flange
-# (3.0 below to 17.75) then overlaps the panel by 0.3 mm over the ramp and by nothing under the foot: its seal
-# cannot be this face all the way round (docs/ENCLOSURE_G4.md, open items)
+# west: the three HFM quads. Their flange is a trapezoid, wider at its base: made to be taken by a tapered slot from
+# above, in sealant, not to be pressed on a gasket from the front (there it stands 0.3 mm proud of the head over the latch
+# ramp and not at all at the foot). So this panel comes down from above, before the lid:
+#   * the tray has a sill with a ledge behind the flanges; the boards go in and the flanges' bases stand in front of it;
+#   * the panel's three slots close over the flanges' sides and top, and its ends are wedges (they come down without
+#     scraping the bead). Slot, sill and ends make one closed groove for a dispensed silicone (RTV) bead, SEAL_GAP thick
+#     round the flange, with a lip behind the flange all the way round;
+#   * four M3 screws outside the seal go through the lid and the panel into the tray, short of the mating faces so
+#     that they stay clear of the cable plugs (J901 and J902 are 29.4 mm apart).
 quads = []
 for ref in ("J903", "J902", "J901"):
     b = part(ref)
     quads.append((ref, (b[1] + b[4]) / 2))
-G = 0.3                                                        # clearance round each head [E]
+SEAL_GAP = 0.7                                                 # sealant round the flange [E]
+FL_F, FL_R = X0, X0 + 1.6                                      # the flange's front and rear faces
+GR0, GR1 = FL_F - SEAL_GAP, FL_R + SEAL_GAP                    # the slot
+XO, XI = X0 - WALL, X0 + 4.8                                   # the panel's outer and inner faces (board edge at X0 + 7.3)
+Z_SILL = ADAPTER_TOP - 3.0 - SEAL_GAP                          # under the flanges' base
+Z_LEDGE = ADAPTER_TOP - 0.3                                    # under the collars behind the flanges
+Y_END = (quads[0][1] - 18.6, quads[-1][1] + 18.6)              # the panel's ends at the sill
+DRAFT = math.tan(math.radians(5.0))
+FIT = 0.1                                                      # between the panel and the tray [E]
 
 
-def rounded(name, yc, hw, z0, z1, r):
-    """A rounded-rectangle cutter along X through the west panel; z over the board's top face."""
-    pts = [(yc + sy * (hw - r) + r * math.cos(math.radians(a)), (z0 + z1) / 2 + sz * ((z1 - z0) / 2 - r) + r * math.sin(math.radians(a)))
-           for sy, sz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in range(a0, a0 + 91, 10)]
+def yz(name, pts, x0, x1):
+    """A prism along X from its outline in (y, z)."""
     bm = bmesh.new()
-    va, vb = ([bm.verts.new((x * MM, y * MM, (ADAPTER_TOP + z) * MM)) for y, z in pts] for x in (X0 - WALL - 3, X0 + 1))
+    va, vb = ([bm.verts.new((x * MM, y * MM, z * MM)) for y, z in pts] for x in (x0, x1))
     bm.faces.new(va)
     bm.faces.new(list(reversed(vb)))
     for i in range(len(pts)):
@@ -335,24 +345,75 @@ def rounded(name, yc, hw, z0, z1, r):
     return _obj(name, bm, ALU)
 
 
-win = []
-for r, yc in quads:
-    win.append(rounded(f"w_{r}", yc, 9.35 + G, -1.95 - G, 15.65 + G, 5.0))
-    for k, (y0, y1, z0, z1) in enumerate(((-9.8, 9.8, 4.95, 8.75), (-4.05, 4.05, 10.0, 17.15), (-0.7, 0.7, -3.0, 0.0))):
-        win.append(box(f"w_{r}_{k}", X0 - WALL - 3, X0 + 1, yc + y0 - G, yc + y1 + G, ADAPTER_TOP + z0 - G, ADAPTER_TOP + z1 + G))
-wy0, wy1 = quads[0][1] - 14.42 - 2.0, quads[-1][1] + 14.42 + 2.0      # the flanges' base (28.84) inside it
-panel("g4_panel_west", "x", X0, -1, wy0, wy1, ADAPTER_TOP - 3.3 - 4.0, win)
-LID_PANEL_SCREWS += [(X0 - 3.0, (quads[i][1] + quads[i + 1][1]) / 2) for i in range(2)]
-print("west panel Y", round(wy0, 1), "to", round(wy1, 1), "windows at", [round(yc, 1) for _, yc in quads])
+def arch(name, yc, half, x0, x1, zlo=-6.0):
+    """A notch open downwards: half = [(half width, z over the board)] from the bottom up, never widening."""
+    assert all(a[0] >= b[0] for a, b in zip(half, half[1:])), name
+    right = [(half[0][0], zlo)] + half
+    pts = [(yc + w, ADAPTER_TOP + z) for w, z in right] + [(yc - w, ADAPTER_TOP + z) for w, z in reversed(right)]
+    return yz(name, pts, x0, x1)
+
+
+def wedge(name, x0, x1, z0, z1, d=0.0):
+    """The panel's outline between the tray's jambs, d smaller at both ends."""
+    a, b = (z0 - Z_SILL) * DRAFT, (z1 - Z_SILL) * DRAFT
+    return yz(name, [(Y_END[0] - a + d, z0), (Y_END[1] + a - d, z0), (Y_END[1] + b - d, z1), (Y_END[0] - b + d, z1)], x0, x1)
+
+
+def west_panel():
+    # the tray's side: sill, ledge and jambs, 8.8 mm deep, then the opening above them
+    for b in ((Y_END[0] - 3.0, Y_END[1] + 6.0, Z_LEDGE), (Y0 - 0.5, Y_END[0] + 1.0, Z_J), (Y_END[1] - 1.0, Y_END[1] + 6.0, Z_J)):
+        union(tray, [box("sill", X0 - 0.5, XI, b[0], b[1], Z_FLOOR - 0.5, b[2])])           # one by one, they overlap
+    cut(tray, [wedge("op0", XO - 1, GR1, Z_SILL, Z_J + 1)], "EXACT")
+    cut(tray, [wedge("op1", GR1 - 0.5, XI + 1, Z_LEDGE, Z_J + 1, 0.05)], "EXACT")     # 0.05: not coplanar with the first
+    o = wedge("g4_panel_west", XO, XI, Z_SILL, Z_J, FIT)
+    cutters = [box("ledge", GR1 - FIT, XI + 1, Y_END[0] - 9, Y_END[1] + 9, Z_SILL - 1, Z_LEDGE + FIT),
+               box("groove", GR0, GR1 + 0.5, Y_END[0] - 9, Y_END[1] + 9, Z_SILL - 1, Z_SILL + SEAL_GAP)]
+    for s, ye in ((-1, Y_END[0]), (1, Y_END[1])):              # the ends' grooves, wider at the top, under the lid's bead
+        g = [(ye, Z_SILL - 0.1), (ye + s * (Z_J + 1 - Z_SILL) * DRAFT, Z_J + 1)]
+        ring = [g[0], g[1], (g[1][0] - s * (SEAL_GAP + FIT), g[1][1]), (g[0][0] - s * (SEAL_GAP + FIT), g[0][1])]
+        cutters.append(yz("endgroove", [(y + (s * 1.0 if k < 2 else 0.0), z) for k, (y, z) in enumerate(ring)], GR0, GR1))
+        yt = ye + s * (Z_J - Z_SILL) * DRAFT
+        cutters.append(box("corner", XO + 0.8, GR1, *sorted((yt + s * 1.0, yt - s * 2.0)), Z_J - 1.5, Z_J + 1))
+    fw = lambda z: 14.42 - (z + 3.0) * 7.22 / 20.75            # the flange's half width
+    side = SEAL_GAP * math.hypot(1, 7.22 / 20.75)
+    for ref, yc in quads:
+        cutters += [arch(f"flange_{ref}", yc, [(fw(-3.0) + side, -3.0), (fw(15.6) + side, 15.6), (fw(17.75) - 1.3, 17.75 + SEAL_GAP)], GR0, GR1),
+                    arch(f"collar_{ref}", yc, [(12.05, 0.05), (6.65, 14.96), (5.1, 16.05)], GR1 - 0.5, XI + 1),
+                    # the head: side ribs, corner ribs, shell, latch guides and ramp, 0.4 round
+                    arch(f"head_{ref}", yc, [(10.2, 9.2), (9.65, 12.4), (8.9, 14.1), (4.5, 16.4), (4.5, 17.55)], XO - 1, GR0 + 0.5),
+                    # room for the cable plug's latch: the lip in front of the flange is 1.4 thick here
+                    box(f"latch_{ref}", XO - 1, GR0 - 1.4, yc - 13.0, yc + 13.0, Z_SILL - 1, ADAPTER_TOP + 20.4)]
+    for c in cutters:
+        v = volume(o)
+        cut(o, [c])
+        assert volume(o) < v - 1e-4, "a cutter of the west panel cut nothing"
+    for k, (x, y) in enumerate(WEST_SCREWS):                   # bosses outside, off the wall, on a web
+        union(o, [cyl("b", (x, y), "z", 3.5, Z_SILL, Z_J)])
+        union(o, [box("w", x, XO + 0.5, y - 1.8, y + 1.8, Z_SILL, Z_J)])
+        cut(o, [cyl("h", (x, y), "z", 1.7, Z_SILL - 1, Z_J + 1)])
+        union(tray, [cyl("b", (x, y), "z", 3.5, Z_BOT, Z_SILL)])
+        union(tray, [box("w", x, XO + 0.5, y - 1.8, y + 1.8, Z_BOT, Z_SILL)])
+        cut(tray, [cyl("h", (x, y), "z", 1.25, Z_SILL - 8.0, Z_SILL + 1)])
+    o.name = "g4_panel_west"
+    PANELS.append(o)
+
+
+ym = [yc for _, yc in quads]
+WEST_SCREWS = [(X0 - WALL - 3.7, y) for y in (ym[0] - 16.5, (ym[0] + ym[1]) / 2, (ym[1] + ym[2]) / 2, ym[2] + 16.5)]
+west_panel()
+print("west panel Y", [round(y, 1) for y in Y_END], "quads at", [round(y, 1) for y in ym], "screws at", [round(y, 1) for _, y in WEST_SCREWS])
 
 # J961 on the notch's front wall (head 10.6 wide, 13.7 high from 0.5 below the board top). The opening takes
 # the whole flange (26 at the base); the notch outside (21 wide) leaves no room for a lip, so this panel seals
 # on its edges, a cord in a groove round them pressed into the opening's sides [E], screwed from the lid
 b = part("J961")
 xc961 = (b[0] + b[3]) / 2
-win = [box("w_J961", xc961 - 5.6, xc961 + 5.6, YM - 1, YM + WALL + 3, ADAPTER_TOP - 0.8, ADAPTER_TOP + 13.5)]
+w = arch("w_J961", 0.0, [(5.6, 9.5), (4.95, 11.0), (3.6, 12.75), (1.9, 13.55)], -(YM + WALL + 3), -(YM - 1), -0.8)
+for v in w.data.vertices:                                      # the same outline, turned to look along Y; its corners follow the
+    v.co = Vector((xc961 * MM + v.co.y, -v.co.x, v.co.z))      # head's, so the flange has the panel in front of it all the way round
+win = [w]
 panel("g4_panel_j961", "y", YM, 1, xc961 - 13.5, xc961 + 13.5, ADAPTER_TOP - 2.5 - 3.0, win, lip=0)
-LID_PANEL_SCREWS.append((xc961, YM + 3.0))
+LID_PANEL_SCREWS.append((xc961, YM + WALL + 3.7, YM + WALL - 0.5))
 
 # J1201 on the nose: head dia 17 (its rim) on an axis 6.3 over the board, flange dia 20 inside (E6S24A-40MT5-Y page 1:
 # the flange's top 16.3 over the board; 8.2 is the metal body's height)
@@ -361,7 +422,7 @@ xc1201 = (b[0] + b[3]) / 2
 zax = ADAPTER_TOP + 6.3
 win = [cyl("w_J1201", (xc1201, zax), "y", 8.8, NY0 - WALL - 3, NY0 + 1)]
 panel("g4_panel_nose", "y", NY0, -1, xc1201 - 10.5, xc1201 + 10.5, zax - 8.8 - 2.5, win, lip=3.0)
-LID_PANEL_SCREWS.append((xc1201, NY0 - 3.0))
+LID_PANEL_SCREWS.append((xc1201, NY0 - WALL - 3.7, NY0 - WALL + 0.5))
 print(f"J961 panel at X {xc961:.1f}, nose panel at X {xc1201:.1f}, axis z {zax:.2f}")
 cut(tray, OPENINGS)
 
@@ -408,6 +469,9 @@ for nm, (c, z), r, wall in (("gland", GLAND, 8.1, "back"), ("ADAR", ADAR_BH, 8.1
 lid = plan(WALL, Z_J, Z_TOP, "g4_lid")
 cut(lid, [plan(0.0, Z_J - 1, Z_TOP_IN, "lid_cav")], "EXACT")
 union(lid, [cyl(f"lboss{i}", p, "z", 5.0, Z_J, Z_J + 8.0) for i, p in enumerate(SCREWS)])
+for x, y in WEST_SCREWS:
+    union(lid, [cyl("b", (x, y), "z", 3.5, Z_J, Z_J + 8.0)])
+    union(lid, [box("w", x, XO + 0.5, y - 1.8, y + 1.8, Z_J, Z_J + 8.0)])
 # pedestals onto the adapter's hot parts (A9 heat list), each through a 1.0 mm gap pad [E: F5 confirms]
 HOT = ["U1101", "U501", "U401", "Y401", "U601", "U1006", "U1001", "U1005", "U1002", "U1003", "U1201"]
 peds, pads = [], []
@@ -429,9 +493,13 @@ union(lid, [cyl(f"kb{i}", p, "z", 3.0, Z_TOP_IN - 2.0, Z_TOP_IN + 0.5) for i, p 
 cut(lid, [cyl(f"kbh{i}", p, "z", 1.25, Z_TOP_IN - 3.0, Z_TOP_IN + 2.0) for i, p in enumerate(K26_BOSSES)])
 gap_pads = join(pads, "g4_gap_pads") if pads else None
 cut(lid, [cyl(f"lh{i}", p, "z", 2.2, Z_J - 1, Z_J + 9) for i, p in enumerate(SCREWS)]
-      + [cyl(f"lp{i}", p, "z", 1.7, Z_J - 1, Z_TOP + FIN_H + 1) for i, p in enumerate(LID_PANEL_SCREWS)])
-for pnl in PANELS:
-    cut(pnl, [cyl(f"pp{i}", p, "z", 1.25, Z_J - 6.0, Z_J + 1) for i, p in enumerate(LID_PANEL_SCREWS)])
+      + [cyl(f"lw{i}", p, "z", 1.7, Z_J - 1, Z_J + 9) for i, p in enumerate(WEST_SCREWS)]
+)
+for (x, y, yw), pnl in zip(LID_PANEL_SCREWS, PANELS[1:]):      # J961's and the nose's: a boss on the panel and one on the lid
+    for o, z0, z1, r in ((pnl, Z_J - 4.0, Z_J, 1.25), (lid, Z_J, Z_J + 8.0, 1.7)):
+        union(o, [cyl("b", (x, y), "z", 3.5, z0, z1)])
+        union(o, [box("w", x - 1.8, x + 1.8, *sorted((y, yw)), z0, z1)])
+        cut(o, [cyl("h", (x, y), "z", r, z0 - 1, z1 + 1)])
 # fins along X over the cavity, clear of the notch [E: F5 sizes them]
 fins = []
 for k in range(int((YB - Y0 - FIN_T) // FIN_P) + 1):
@@ -439,8 +507,7 @@ for k in range(int((YB - Y0 - FIN_T) // FIN_P) + 1):
     spans = [(X0, X1)] if y + FIN_T < YM else [(X0, WX1), (EX0, X1)]
     fins += [box(f"fin{k}_{j}", a, c, y, y + FIN_T, Z_TOP - 0.01, Z_TOP + FIN_H) for j, (a, c) in enumerate(spans)]
 union(lid, [join(fins, "fins")])
-# a stiffening rib along the west wall, over the connector panel, where the lid's own screws are 140 mm apart
-# (two M3 into the panel's top between them) [E: check the bead's compression there in the mock-up]
+# a stiffening rib along the west wall, over the connector panel
 union(lid, [box("rib_west", X0 - WALL, X0 + 10.0, Y0, YB, Z_TOP - 0.01, Z_TOP + FIN_H)])
 
 # ---- outputs --------------------------------------------------------------------------------------------------------
@@ -451,7 +518,10 @@ op = offset(P, WALL)
 print(f"outside: X {min(p[0] for p in op):.1f} to {max(p[0] for p in op):.1f}, "
       f"Y {min(p[1] for p in op):.1f} to {max(p[1] for p in op):.1f}, Z {Z_BOT} to {Z_TOP + FIN_H} (ears and bosses apart)")
 for o in [tray, lid] + PANELS:                    # every large face of this housing is square to the axes
-    tilted = [p for p in o.data.polygons if max(abs(c) for c in p.normal) < 0.9995 and p.area * 1e6 > 60]
+    tilted = [p for p in o.data.polygons if max(abs(c) for c in p.normal) < 0.9995 and p.area * 1e6 > 60
+              and not (o in (tray, PANELS[0]) and abs(p.normal.x) < 1e-3 and p.center.x < (XI + 1) * MM)]      # its wedges and slots
+    for f in tilted:
+        print("tilted:", [round(c, 4) for c in f.normal], [round(c / MM, 1) for c in f.center], round(f.area * 1e6))
     bm = bmesh.new()
     bm.from_mesh(o.data)
     nm = sum(1 for e in bm.edges if not e.is_manifold)
@@ -469,7 +539,7 @@ print("volumes cm3", {k: round(v, 1) for k, v in vol.items()},
 import json
 json.dump({"P": P, "WALL": WALL, "YM": YM, "Z": [Z_BOT, Z_FLOOR, Z_J, Z_TOP_IN, Z_TOP], "GLAND": GLAND, "DP_BH": DP_BH,
            "ADAR_BH": ADAR_BH,
-           "USB_BH": USB_BH, "USB_EAST": USB_EAST, "CAN_BH": CAN_BH, "VENT": VENT, "SCREWS": SCREWS},
+           "USB_BH": USB_BH, "USB_EAST": USB_EAST, "CAN_BH": CAN_BH, "VENT": VENT, "SCREWS": SCREWS + WEST_SCREWS, "WEST": [GR0, GR1, FL_F, FL_R, Z_SILL, Z_LEDGE], "QUADS": quads, "XC961": xc961, "XC1201": xc1201},
           open(os.path.join(D, "case_g4.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(D, "case_g4.blend"))
 print("saved", os.path.join(D, "case_g4.blend"))

@@ -1457,6 +1457,7 @@ each: 12.95 mm and 3.770 pF of copper on `CANH`, 13.17 mm and 3.750 pF on `CANL`
 123 mA with it. `R1558`, `R1559`
 (2.2 kΩ, 1206) and `C1553` (4.7 nF) are footprints only; fitted, they raise 118 mA to 135 mA. The new diode takes
 1.5 A of 8/20 µs surge against 7 A for the old one. The script is `_work/rev09_can_bci.py`.
+**To repeat:** the housing in this model, the current's ground return, is the one before 24 December ([ENCLOSURE_G4](ENCLOSURE_G4.md) §6).
 
 ![Injected current the CAN port tolerates, by clamp position and protection](sim/rev09/bci_can.png)
 
@@ -1518,6 +1519,8 @@ highest of three points:
 - **Around 0.9 to 1.3 GHz the box hardly shields:** 4.8 dB at 904 MHz and −6.8 dB at 1320 MHz. The empty box's first
   resonance, near 1.05 GHz, was not solved and may be worse; the boards inside add loss that is not modelled.
 - The printed enclosure does not shield at all.
+- **To repeat:** this box is the housing before 24 December. Its west panel, seams and screws have changed since
+  ([ENCLOSURE_G4](ENCLOSURE_G4.md) §6).
 - These figures do not reduce the harness emissions of §9.15: the harness radiates outside the box.
 
 **ESD, IEC 61000-4-2 contact discharge, 8 kV, on the nine external connectors `[E]`.** The pass depends on each connector's shell

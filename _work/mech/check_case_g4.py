@@ -11,6 +11,7 @@
 Frame as build_mount.py (mm, Z = 0 on the carrier's top face).
 """
 import json
+import math
 import os
 
 import bmesh
@@ -89,14 +90,10 @@ print("board meshes", len(board_meshes))
 
 # ---- 1. the case against the boards --------------------------------------------------------------------------
 SEAL = {"J1201": "the H-MTD flange on the nose panel's inside face (the seal)",
-        "J961": "the HFM single's flange on the J961 panel's inside face (the seal)",
-        "J901": "the quad's flange on the west panel's inside face (the seal)",
-        "J902": "the quad's flange on the west panel's inside face (the seal)",
-        "J903": "the quad's flange on the west panel's inside face (the seal)"}
+        "J961": "the HFM single's flange on the J961 panel's inside face (the seal)"}      # the quads float in sealant
 POSTS = [((-5, -5), -1.59), ((-5, 104), -1.59), ((125, -5), -1.59), ((125, 104), -1.59),
          (k2m(93.0, 209.75), 0.8), (k2m(148.5, 192.5), 0.8), (k2m(204.0, 209.75), 0.8)]
-WALLS = {"J1201": (1, min(p[1] for p in G["P"])), "J961": (1, G["YM"]), "J901": (0, min(p[0] for p in G["P"])),
-         "J902": (0, min(p[0] for p in G["P"])), "J903": (0, min(p[0] for p in G["P"]))}      # (axis, inside face)
+WALLS = {"J1201": (1, min(p[1] for p in G["P"])), "J961": (1, G["YM"])}      # (axis, inside face)
 
 
 def crossings(a, b, pairs):
@@ -145,6 +142,83 @@ for o in board_meshes:
 for kind, n, g, name, np_, c, why in sorted(hits, key=lambda h: (h[0], h[1], h[2])):
     print(f"{kind:6s} {n:8s} x {g[:16]:16s} [{name[:24]:24s}] {np_:5d} tri pairs near ({c.x:7.1f}, {c.y:7.1f}, {c.z:6.2f}) {why}")
 print("case x boards:", {k: sum(1 for h in hits if h[0] == k) for k in ("CHECK", "seal", "post")})
+
+# ---- the seals: is there metal in front of the flange all the way round, and how thick is the sealant? ---------------------
+def ring(pts, inset, step=0.5):
+    """Points along a closed convex outline (counter-clockwise), inset from it, with the outward normal of each."""
+    out, n = [], len(pts)
+    for i in range(n):
+        a, b = Vector(pts[i]), Vector(pts[(i + 1) % n])
+        d = (b - a).normalized()
+        nr = Vector((d.y, -d.x))
+        k = max(1, int((b - a).length / step))
+        out += [(a + (b - a) * (j + 0.5) / k - nr * inset, nr) for j in range(k)]
+    return out
+
+
+def look(trees, p, d, far):
+    """Distance (mm) from p along d to the housing, or None."""
+    h = [t.ray_cast(Vector(p) * MM, Vector(d), far * MM)[3] for t in trees]
+    h = [x / MM for x in h if x is not None]
+    return min(h) if h else None
+
+
+def trapezoid(yc, w0, w1, z0, z1, r):
+    """The flange's outline (AMS24D-40MZ5-Y, AMS24A-40MZ5-Y), its top corners rounded: a bevel stands for the radius."""
+    s = (w0 - w1) / (z1 - z0)
+    q = [(w0, z0), (w1 + s * r * 0.75, z1 - r * 0.75), (w1 - r * 0.55, z1)]
+    return [(yc - w0, ADAPTER_TOP + z0)] + [(yc + w, ADAPTER_TOP + z) for w, z in q] + [(yc - w, ADAPTER_TOP + z) for w, z in reversed(q[1:])]
+
+
+gr0, gr1, ff, fr, zs, zl = G["WEST"]
+trees = [case["g4_panel_west"][0], case["g4_tray"][0]]
+ok = True
+for ref, yc in G["QUADS"]:
+    out = trapezoid(yc, 14.42, 7.2, -3.0, 17.75, 4.0)
+    back = [look(trees, (fr + 0.01, p.x, p.y), (1, 0, 0), 1.5) for p, _ in ring(out, 0.8)]
+    edge = [(look(trees, ((ff + fr) / 2, p.x, p.y), (0, n.x, n.y), 6.0), p) for p, n in ring(out, 0.0)]
+    # J901 and J902 stand 0.6 mm apart at their bases: there the sealant joins both, with no metal between
+    near = [min((abs(p.x - y2) - 14.42 + (p.y - ADAPTER_TOP + 3.0) * 7.22 / 20.75) for r2, y2 in G["QUADS"] if r2 != ref) for _, p in edge]
+    wall = [d for (d, _), g in zip(edge, near) if g > 2.4]
+    miss = sum(1 for d in back if d is None)
+    good = miss <= 0.02 * len(back) and None not in wall and min(wall) > 0.4 and max(wall) < 1.6
+    ok &= good
+    print(f"seal {ref}: lip behind the flange at {len(back) - miss} of {len(back)} points, sealant {min(d for d in back if d):.2f} to "
+          f"{max(d for d in back if d):.2f} mm behind, {min(d for d in wall if d):.2f} to {max(d for d in wall if d):.2f} mm round the edge "
+          f"({len(edge) - len(wall)} of {len(edge)} edge points face the next flange) {'ok' if good else 'NOT CLOSED'}")
+# the groove from sill to lid at the panel's ends and between the quads: open and continuous
+gx = (gr0 + gr1) / 2
+ys = [yc for _, yc in G["QUADS"]]
+floor = [look([case["g4_tray"][0]], (gx, y / 2, zs + 0.3), (0, 0, -1), 1.0) for y in range(int(2 * min(ys)) - 36, int(2 * max(ys)) + 36)]
+good = None not in floor and max(floor) < 0.35
+ok &= good
+print(f"seal, sill groove: tray under it at every {len(floor)} points: {'ok' if good else 'NOT CLOSED'}")
+for ref, ax, face, d, tr, pts, inset in (
+        ("J961", 1, G["YM"], 1, "g4_panel_j961", trapezoid(G["XC961"], 12.9, 6.0, -2.5, 15.05, 4.0), 0.8),
+        ("J1201", 1, min(p[1] for p in G["P"]), -1, "g4_panel_nose",
+         [(G["XC1201"] + 10.0 * math.cos(a / 18 * math.pi), ADAPTER_TOP + 6.3 + 10.0 * math.sin(a / 18 * math.pi)) for a in range(36)], 0.6)):
+    f = [look([case[tr][0]], (p.x, face - d * 0.2, p.y), (0, d, 0), 0.5) for p, _ in ring(pts, inset)]
+    miss = sum(1 for v in f if v is None)
+    ok &= miss == 0
+    print(f"seal {ref}: panel in front of the flange at {len(f) - miss} of {len(f)} points {'ok' if not miss else 'NOT CLOSED'}")
+print("SEALS", "ok" if ok else "NOT CLOSED")
+
+# ---- assembly: the boards go down into the tray, then the west panel comes down over the quads, 1 mm at a time -----------
+def moved(o, dz):
+    m = o.evaluated_get(dg).data
+    return BVHTree.FromPolygons([o.matrix_world @ v.co + Vector((0, 0, dz * MM)) for v in m.vertices], polys(o))
+
+
+edge = [o for o in board_meshes if o.name in btrees and top_group(o).split(".")[0] in ("J901", "J902", "J903", "J961", "J1201")]
+panel_w = bpy.data.objects["g4_panel_west"]
+stops = []
+for dz in [0.05] + list(range(1, 41)):                         # 0.05: also in place, but for the faces that rest on each other
+    if any(case["g4_tray"][0].overlap(moved(o, dz)) for o in edge):
+        stops.append(f"boards at {dz} mm")
+    tp = moved(panel_w, dz)
+    if any(tp.overlap(btrees[o.name][0]) for o in edge) or tp.overlap(case["g4_tray"][0]):
+        stops.append(f"west panel at {dz} mm")
+print("assembly:", "COLLIDES, " + "; ".join(stops) if stops else f"boards and west panel come down 40 mm free ({len(edge)} connector meshes)")
 
 # ---- 2. envelopes ----------------------------------------------------------------------------------------------------
 def part_bb(ref):

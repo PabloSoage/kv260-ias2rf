@@ -155,7 +155,7 @@ def main():
     p = s.inst("Filter:Choke_CommonMode_FerriteCore_1243", "L1201", "DLW32MH101XT2L",
                "kv260-ias2rf:L_CMC_Murata_DLW32MH_3225", X0 + 45.72, Y0 - 25.4)
     for num, net in CMC.items(): s.connect(p[num], net)
-    p = s.inst("Connector_Generic_Shielded:Conn_01x02_Shielded", "J1201", "H-MTD E6S24A-40MT5",
+    p = s.inst("Connector_Generic_Shielded:Conn_01x02_Shielded", "J1201", "H-MTD E6S24A-40MT5-Z",
                "kv260-ias2rf:HMTD_Rosenberger_E6S24A_RA", X0 + 91.44, Y0 - 25.4)
     for num, net in JACK.items(): s.connect(p[num], net)
     fx, fy = X0 + 60.96, Y0 - 50.8
