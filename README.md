@@ -523,6 +523,11 @@ allocations that are **not** free to use in every country. See the compliance se
 [ARCHITECTURE.md](ARCHITECTURE.md). Staying within the applicable law is the responsibility of
 whoever builds and operates the equipment.
 
+## Support
+
+This is made in spare time and given away. If it is useful to you, you can
+[buy me a coffee on Ko-fi](https://ko-fi.com/pablosoage). Nothing is locked behind it.
+
 ## Licence
 
 Licensed under the **Apache License 2.0**; see [`LICENSE`](LICENSE). Third-party MIT notices for the inherited Allied Vision CSI-2 adapter reference (`2023`) and verbatim `AERIS-10 / PLFM_RADAR` DSP modules (`fpga/third_party/aeris/`) are preserved in [`LICENSE`](LICENSE).
