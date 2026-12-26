@@ -529,6 +529,9 @@ This is made in spare time and given away. If it is useful to you, you can
 [buy me a coffee on Ko-fi](https://ko-fi.com/pablosoage) or
 [sponsor me on GitHub](https://github.com/sponsors/PabloSoage). Nothing is locked behind it.
 
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF6433?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/pablosoage)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/PabloSoage)
+
 ## Licence
 
 Licensed under the **Apache License 2.0**; see [`LICENSE`](LICENSE). Third-party MIT notices for the inherited Allied Vision CSI-2 adapter reference (`2023`) and verbatim `AERIS-10 / PLFM_RADAR` DSP modules (`fpga/third_party/aeris/`) are preserved in [`LICENSE`](LICENSE).
